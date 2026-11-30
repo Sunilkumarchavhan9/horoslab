@@ -29,7 +29,7 @@ jobs:
       PRISMA_DB_PUSH_ON_START: "true"
       MEM0_API_KEY: ${{ secrets.MEM0_API_KEY }}
       MEMORY_STORE_PROVIDER: mem0
-      JWT_SECRET: ci-test-secret
+      JWT_SECRET: ci-test-secret-min-16-characters-key
       JWT_ISSUER: memoryos-ci
       JWT_AUDIENCE: memoryos-api
       CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
@@ -59,6 +59,7 @@ jobs:
           PRISMA_DB_PUSH_ON_START: "true"
           MEMORY_STORE_PROVIDER: local
           MEMORY_STORE_BACKEND: sqlite
+          JWT_SECRET: ci-test-secret-min-16-characters-key
           CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
         run: |
           npm run dev > .tmp-phase1-api.log 2>&1 &
