@@ -10,7 +10,23 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: memoryos
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/memoryos?schema=public
+      PRISMA_DB_PUSH_ON_START: "true"
       MEM0_API_KEY: ${{ secrets.MEM0_API_KEY }}
       MEMORY_STORE_PROVIDER: mem0
       JWT_SECRET: ci-test-secret
@@ -31,11 +47,16 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Push Prisma Schema
+        run: npx prisma db push --accept-data-loss --skip-generate
+
       - name: Generate Epoch V12 Contract Artifact
         run: npm run epoch:v12:contract
 
       - name: Start API For Phase 1 Gate
         env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/memoryos?schema=public
+          PRISMA_DB_PUSH_ON_START: "true"
           MEMORY_STORE_PROVIDER: local
           MEMORY_STORE_BACKEND: sqlite
           CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
