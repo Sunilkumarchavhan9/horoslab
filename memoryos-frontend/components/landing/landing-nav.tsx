@@ -1,4 +1,4 @@
-import { MemoryStarLogo } from "./memory-star-logo";
+import Link from "next/link";
 import { HorosLogo } from "@/components/horos/primitives/horos-logo";
 import { NavMegaDropdown } from "./nav-mega-dropdown";
 import { Globe, Box, Code, ShieldCheck, Lock, FileText, Brain, Network, Dna, Activity, Zap, Store, Wrench, Cpu, Shield, Terminal, FileCheck, Rocket, Search, Bot, CheckCircle, ClipboardList, BookOpen, FileCode2, GitBranch, Webhook, Package, Database, Lightbulb, Gamepad2, Layers, ExternalLink, Cloud, PlayCircle, Eye, ScrollText, Microscope, Book, Rss, History, Map, Users, HelpCircle, Briefcase, ImageIcon } from "lucide-react";
@@ -522,9 +522,9 @@ export function LandingNav() {
     <header className="relative z-50 bg-white border-b border-slate-100">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-2 sm:px-[120px] lg:h-[60px] lg:px-16 lg:py-0 xl:px-20">
         <div className="flex items-center shrink-0">
-          <a href="/" className="flex items-center hover:opacity-90 transition-opacity">
+          <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
             <HorosLogo variant="wordmark" size="3xl" className="text-black" />
-          </a>
+          </Link>
         </div>
 
         <nav className="hidden lg:flex flex-wrap items-center justify-center gap-2 text-[14px] font-medium text-[#101827] lg:flex-nowrap lg:gap-3 xl:gap-6">

@@ -167,7 +167,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.horoslab.org/v1",
-    api_key="horos_live_xxxxxxxxxxxxxxxx"
+    api_key="replace_with_horos_live_key"
 )
 
 # Call first-party HOROS physical policy or frontier reasoning models

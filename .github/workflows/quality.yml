@@ -16,6 +16,7 @@ jobs:
       JWT_SECRET: ci-test-secret
       JWT_ISSUER: memoryos-ci
       JWT_AUDIENCE: memoryos-api
+      CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
 
     steps:
       - name: Checkout
@@ -37,6 +38,7 @@ jobs:
         env:
           MEMORY_STORE_PROVIDER: local
           MEMORY_STORE_BACKEND: sqlite
+          CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
         run: |
           npm run dev > .tmp-phase1-api.log 2>&1 &
           echo "PHASE1_API_PID=$!" >> $GITHUB_ENV

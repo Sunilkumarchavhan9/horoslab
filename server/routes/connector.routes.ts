@@ -162,10 +162,15 @@ function emitConnectorEvent(event: ConnectorRealtimeEvent): void {
   }
 }
 
-if (!process.env.CONNECTOR_OAUTH_STATE_SECRET) {
+const STATE_SECRET =
+  process.env.CONNECTOR_OAUTH_STATE_SECRET ||
+  (process.env.NODE_ENV !== "production"
+    ? "dev-oauth-state-secret-12345678901234567890123456789012"
+    : undefined);
+
+if (!STATE_SECRET) {
   throw new Error("CONNECTOR_OAUTH_STATE_SECRET is required");
 }
-const STATE_SECRET = process.env.CONNECTOR_OAUTH_STATE_SECRET;
 const DB_RETRY_COOLDOWN_MS = 30_000;
 const CONNECTOR_SYNC_LOCK_MS = 5 * 60 * 1000;
 let dbUnavailableUntil = 0;
