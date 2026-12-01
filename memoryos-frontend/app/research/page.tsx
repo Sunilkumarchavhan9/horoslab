@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { FooterCtaSection } from "@/components/landing/footer-cta-section";
 import { HorosIcon } from "@/components/horos/primitives/horos-logo";
@@ -36,7 +36,7 @@ function LinkedInIcon({ className = "w-3 h-3" }: { className?: string }) {
 }
 
 interface SocialLink {
-  platform: "x" | "linkedin" | "github";
+  platform: "x" | "linkedin" | "github" | "email";
   label?: string;
   url: string;
 }
@@ -103,6 +103,11 @@ const RESEARCH_DATA: ResearchCategory[] = [
           {
             platform: "linkedin",
             url: "https://www.linkedin.com/in/sunil-kumar-chavhan-269195299/",
+          },
+          {
+            platform: "email",
+            label: "sunil@horoslab.org",
+            url: "mailto:sunil@horoslab.org",
           },
         ],
         title: "HOROS PROBE-1: Uncertainty-Aware Safe Adaptation for Multifingered Grasping Under Nonstationary Contacts",
@@ -265,25 +270,39 @@ export default function ResearchPage() {
                             {paper.socials && (
                               <div className="flex items-center gap-1.5">
                                 {paper.socials.map((social, sIdx) => (
-                                  <Link
-                                    key={sIdx}
-                                    href={social.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    title={social.platform === "x" ? "X (@FrostbytHitsuG)" : "LinkedIn"}
-                                    aria-label={social.platform === "x" ? "X profile" : "LinkedIn profile"}
-                                    className="w-6 h-6 flex items-center justify-center rounded-none border border-dashed border-[#3d3d3d] hover:border-[#a3e635] bg-[#141414] hover:bg-[#1a1a1a] text-[#C8C7BA] hover:text-[#a3e635] transition-colors group/social shrink-0"
-                                  >
-                                    <div className="text-[#C8C7BA] group-hover/social:text-[#a3e635] transition-colors">
-                                      {social.platform === "x" ? (
-                                        <XIcon className="w-3 h-3" />
-                                      ) : social.platform === "linkedin" ? (
-                                        <LinkedInIcon className="w-3 h-3" />
-                                      ) : (
-                                        <GithubIcon className="w-3 h-3" />
-                                      )}
-                                    </div>
-                                  </Link>
+                                    <Link
+                                      key={sIdx}
+                                      href={social.url}
+                                      target={social.platform === "email" ? undefined : "_blank"}
+                                      rel={social.platform === "email" ? undefined : "noopener noreferrer"}
+                                      title={
+                                        social.platform === "x"
+                                          ? "X (@FrostbytHitsuG)"
+                                          : social.platform === "linkedin"
+                                            ? "LinkedIn"
+                                            : social.label || "sunil@horoslab.org"
+                                      }
+                                      aria-label={
+                                        social.platform === "x"
+                                          ? "X profile"
+                                          : social.platform === "linkedin"
+                                            ? "LinkedIn profile"
+                                            : "Email sunil@horoslab.org"
+                                      }
+                                      className="w-6 h-6 flex items-center justify-center rounded-none border border-dashed border-[#3d3d3d] hover:border-[#a3e635] bg-[#141414] hover:bg-[#1a1a1a] text-[#C8C7BA] hover:text-[#a3e635] transition-colors group/social shrink-0"
+                                    >
+                                      <div className="text-[#C8C7BA] group-hover/social:text-[#a3e635] transition-colors">
+                                        {social.platform === "x" ? (
+                                          <XIcon className="w-3 h-3" />
+                                        ) : social.platform === "linkedin" ? (
+                                          <LinkedInIcon className="w-3 h-3" />
+                                        ) : social.platform === "email" ? (
+                                          <Mail className="w-3 h-3" />
+                                        ) : (
+                                          <GithubIcon className="w-3 h-3" />
+                                        )}
+                                      </div>
+                                    </Link>
                                 ))}
                               </div>
                             )}
