@@ -12,16 +12,7 @@ import {
   MetaLogo,
   MistralLogo,
   NvidiaLogo,
-  MicrosoftLogo,
-  OneXLogo,
-  HuggingFaceLogo,
-  OpenAILogo,
-  AnthropicLogo,
   GoogleLogo,
-  TeslaLogo,
-  BAAILogo,
-  FluxLogo,
-  DiffusersLogo,
 } from "@/components/horos/primitives/brand-icons";
 
 interface LandingNavbarProps {
