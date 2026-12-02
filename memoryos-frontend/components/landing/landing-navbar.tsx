@@ -34,133 +34,79 @@ interface LandingNavbarProps {
 
 const USE_CASES = [
   {
-    title: "Voice AI",
-    desc: "Speech recognition, perception, and generation.",
-    icons: [OpenAILogo, QwenLogo, NvidiaLogo],
-    href: "/use-cases/voice-ai",
-  },
-  {
-    title: "Language Models",
-    desc: "Instruction following, dialogue, and tool use.",
-    icons: [MetaLogo, QwenLogo, MistralLogo],
-    href: "/use-cases/language-models",
-  },
-  {
-    title: "Code Intelligence",
-    desc: "Code generation, debugging, and verification.",
-    icons: [QwenLogo, DeepSeekLogo, MistralLogo],
-    href: "/use-cases/code-intelligence",
-  },
-  {
-    title: "Research AI",
-    desc: "Research, experiments, and model development.",
-    icons: [DeepSeekLogo, QwenLogo, MistralLogo],
-    href: "/use-cases/research-ai",
-  },
-  {
-    title: "Vision AI",
-    desc: "Visual understanding, objects, and motion.",
-    icons: [QwenLogo, MetaLogo, NvidiaLogo],
-    href: "/use-cases/vision-ai",
-  },
-  {
-    title: "Multimodal AI",
-    desc: "Reason across text, images, audio, and video.",
-    icons: [QwenLogo, MetaLogo, MistralLogo],
-    href: "/use-cases/multimodal-ai",
-  },
-  {
-    title: "Reasoning AI",
-    desc: "Solve difficult problems with measurable correctness.",
-    icons: [DeepSeekLogo, QwenLogo, MistralLogo],
-    href: "/use-cases/reasoning-ai",
-  },
-  {
-    title: "World Models",
-    desc: "Predict physical dynamics and future states.",
+    title: "Spatial Intelligence",
+    desc: "3D scene understanding, geometry, and persistent world representations.",
     icons: [NvidiaLogo, GoogleLogo, MetaLogo],
     href: "/use-cases/world-models",
   },
   {
-    title: "Engineering Intelligence",
-    desc: "Solve complex engineering and optimization problems.",
-    icons: [QwenLogo, MetaLogo, NvidiaLogo],
-    href: "/use-cases/engineering-intelligence",
+    title: "Humanoid Robotics",
+    desc: "Task execution, contact dynamics, and physical interaction.",
+    icons: [NvidiaLogo, GoogleLogo],
+    href: "/use-cases/robotics",
   },
   {
-    title: "Autonomous Agents",
-    desc: "Agents that plan, use tools, execute tasks, and adapt from feedback.",
-    icons: [MetaLogo, QwenLogo, DeepSeekLogo],
-    href: "/use-cases/autonomous-agents",
-  },
-  {
-    title: "Autonomous Systems",
-    desc: "Systems that perceive, decide, and act.",
-    icons: [NvidiaLogo, MetaLogo, QwenLogo],
-    href: "/use-cases/autonomous-systems",
-  },
-  {
-    title: "Scientific AI",
-    desc: "Scientific modeling, simulation, and discovery.",
-    icons: [DeepSeekLogo, QwenLogo, NvidiaLogo],
-    href: "/use-cases/scientific-ai",
-  },
-  {
-    title: "Physical AI",
-    desc: "Learn and predict how the physical world behaves.",
+    title: "Physical Prediction",
+    desc: "Predict physical dynamics and future states under actions.",
     icons: [NvidiaLogo, QwenLogo, MetaLogo],
     href: "/use-cases/physical-ai",
   },
   {
-    title: "Synthetic Reality",
-    desc: "Generate environments for training and evaluation.",
-    icons: [NvidiaLogo, GoogleLogo, MetaLogo],
-    href: "/use-cases/synthetic-reality",
+    title: "Aerospace Engineering",
+    desc: "Aerodynamic field prediction and physics-constrained modelling.",
+    icons: [QwenLogo, MetaLogo, NvidiaLogo],
+    href: "/use-cases/engineering-intelligence",
   },
   {
-    title: "Robotics",
-    desc: "Deploy and evaluate intelligence on robots.",
-    icons: [NvidiaLogo, GoogleLogo],
-    href: "/use-cases/robotics",
+    title: "Scientific ML",
+    desc: "Machine learning for spatial and physical systems.",
+    icons: [DeepSeekLogo, QwenLogo, NvidiaLogo],
+    href: "/use-cases/scientific-ai",
+  },
+  {
+    title: "Research Infrastructure",
+    desc: "Data, experiments, reproducibility, evaluation, and compute.",
+    icons: [DeepSeekLogo, QwenLogo, MistralLogo],
+    href: "/use-cases/research-ai",
   },
 ];
 
 const RESOURCES = [
   {
-    title: "Capabilities Graph",
-    desc: "Discover supported models, runtimes, and physical sensors.",
-    icon: <Box size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "/capabilities",
+    title: "Research programmes",
+    desc: "Explore MANIFOLD, IMPULSE, PROBE-1, and AEROPROBE-1.",
+    icon: <Newspaper size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/research",
   },
   {
-    title: "Economics & Cost",
-    desc: "Analyze TCO, $/request, and data center power projections.",
+    title: "Evidence and benchmarks",
+    desc: "Research papers, experiment protocols, and evaluation artifacts.",
     icon: <Calculator size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "/economics",
+    href: "/research#evidence",
+  },
+  {
+    title: "Shared infrastructure",
+    desc: "Data, model development, evaluation, and compute systems.",
+    icon: <Box size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/#infrastructure",
   },
   {
     title: "Documentation",
-    desc: "Core architecture, execution APIs, and adapter schemas.",
+    desc: "Technical guides and developer interfaces.",
     icon: <BookOpen size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "#documentation",
+    href: "/docs",
   },
   {
-    title: "Changelog",
-    desc: "Continuous updates to the Reality Intelligence Runtime.",
+    title: "Capabilities",
+    desc: "Inspect supported runtimes and infrastructure interfaces.",
     icon: <Clock size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "#changelog",
+    href: "/capabilities",
   },
   {
-    title: "Startups & Scaleups",
-    desc: "Execution credits, plus hands-on integration engineering.",
+    title: "HOROS on GitHub",
+    desc: "Browse research dossiers, experiments, and code.",
     icon: <Rocket size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "#startups-scaleups",
-  },
-  {
-    title: "Research & Evidence",
-    desc: "Empirical benchmarks and intelligence evolution papers.",
-    icon: <Newspaper size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "#research-evidence",
+    href: "https://github.com/Sunilkumarchavhan9/horoslab",
   },
 ];
 
@@ -284,7 +230,7 @@ export function LandingNavbar({
       >
         <div className="h-[34px] px-4 flex items-center justify-center">
           <Link
-            href="/pricing?apply=founding"
+            href="/research"
             onClick={(e) => {
               if (onOpenFoundingCohort) {
                 e.preventDefault();
@@ -293,9 +239,9 @@ export function LandingNavbar({
             }}
             className="group inline-flex items-center gap-1.5 text-xs text-[#b8b7a9] hover:text-[#F0EFE2] transition-colors cursor-pointer"
           >
-            <span className="font-normal">Founding compute cohort is open.</span>
+            <span className="font-normal">Research collaborations in robotics and aerospace.</span>
             <span className="text-[#76b900] font-medium inline-flex items-center gap-1 group-hover:underline ml-1">
-              Apply now
+              Explore programmes
               <ArrowRight
                 size={12}
                 strokeWidth={2.5}
@@ -325,61 +271,8 @@ export function LandingNavbar({
           }}
         />
 
-        {/* Animated Marquee Background */}
-        <div
-          className={`absolute inset-0 z-0 flex items-center pointer-events-none opacity-60 transition-all duration-500 overflow-hidden`}
-        >
-          <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#151515] to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#151515] to-transparent z-10" />
-
-          <div
-            className="flex items-center gap-4 whitespace-nowrap will-change-transform"
-            style={{ animation: "marquee-nav 400s linear infinite" }}
-          >
-            {[...Array(2)].map((_, i) => (
-              <div key={i} className="flex items-center gap-4 shrink-0">
-                {Array(16)
-                  .fill([
-                    { name: "Qwen3-1.7B", detail: "1.7B", val: "526", icon: QwenLogo },
-                    { name: "Ornith-1.0-9B", detail: "H100", val: "3.9M", icon: HuggingFaceLogo },
-                    { name: "DeepSeek-V3", detail: "FP8", val: "1.2M", icon: DeepSeekLogo },
-                    { name: "Llama-3.1-405B", detail: "H200", val: "892", icon: MetaLogo },
-                    { name: "Pixtral-12B", detail: "Vision", val: "450", icon: MistralLogo },
-                    { name: "Mistral-Large", detail: "V2", val: "120", icon: MistralLogo },
-                    { name: "GPT-4o", detail: "Omni", val: "12k", icon: OpenAILogo },
-                    { name: "Claude-3.5", detail: "Sonnet", val: "8k", icon: AnthropicLogo },
-                    { name: "Gemini-1.5", detail: "Pro", val: "2M", icon: GoogleLogo },
-                    { name: "NV-Embed-v2", detail: "Embed", val: "18k", icon: NvidiaLogo },
-                    { name: "Cosmos-1.0", detail: "Video", val: "90", icon: MicrosoftLogo },
-                    { name: "1X NEO", detail: "Physical", val: "12", icon: OneXLogo },
-                    { name: "FSD v12", detail: "World", val: "36", icon: TeslaLogo },
-                    { name: "BGE-M3", detail: "Embed", val: "8k", icon: BAAILogo },
-                    { name: "FLUX.1", detail: "Image", val: "4 steps", icon: FluxLogo },
-                    { name: "Stable-Diff", detail: "Video", val: "24", icon: DiffusersLogo },
-                  ])
-                  .flat()
-                  .map((item, j) => (
-                    <div key={j} className="flex items-center gap-3 px-3 py-1.5 rounded-[4px]">
-                      <div className="flex items-center justify-center text-[#C8C7BA]">
-                        <item.icon size={14} />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-xs font-bold text-[#C8C7BA] leading-tight">
-                          {item.name}
-                        </span>
-                        <div className="flex items-center gap-1.5 text-[10px] text-[#666] leading-tight">
-                          <span className="flex items-center gap-0.5">
-                            <span className="w-1 h-1 rounded-full bg-[#75bf00]" /> {item.detail}
-                          </span>
-                          <span className="font-semibold text-[#888]">↓ {item.val}</span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Keep the navigation backdrop neutral; remove unqualified throughput figures. */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none border-b border-dashed border-[#282828]" />
 
         <div className="w-full flex justify-center h-14 relative z-10 pointer-events-none">
           <div className="flex items-center justify-between w-[94%] md:w-[84%] lg:w-[80%] xl:w-[72%] 2xl:w-[64%] 2xl:max-w-7xl mx-auto bg-[#151515] shadow-[0_0_20px_10px_rgba(21,21,21,1)] border-x border-dashed border-[#333333] pointer-events-auto px-3 sm:px-4 lg:px-6">
@@ -572,7 +465,7 @@ export function LandingNavbar({
                 onClick={handleSignUpClick}
                 className="hidden sm:flex items-center justify-center gap-1 border border-[#2a2a2a] bg-[#161616] hover:border-[#444] text-[#cccccc] hover:text-[#F0EFE2] px-5 sm:px-6 py-1.5 min-h-[32px] min-w-[88px] rounded-none transition-colors cursor-pointer text-xs font-semibold whitespace-nowrap"
               >
-                <span>Sign up</span>
+                <span>Lab access</span>
               </button>
 
               <a
@@ -581,7 +474,7 @@ export function LandingNavbar({
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1 bg-[#75bf00] hover:bg-[#86dc00] text-black font-semibold px-5 sm:px-6 py-1.5 min-h-[32px] min-w-[80px] rounded-none transition-all cursor-pointer text-xs whitespace-nowrap shadow-sm"
               >
-                <span>Demo</span>
+                <span>Research call</span>
               </a>
 
               {/* Mobile Hamburger Menu Button */}
