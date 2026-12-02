@@ -28,37 +28,37 @@ const USE_CASES = [
     title: "Spatial Intelligence",
     desc: "3D scene understanding, geometry, and persistent world representations.",
     icons: [NvidiaLogo, GoogleLogo, MetaLogo],
-    href: "/use-cases/world-models",
+    href: "/research#manifold",
   },
   {
     title: "Humanoid Robotics",
     desc: "Task execution, contact dynamics, and physical interaction.",
     icons: [NvidiaLogo, GoogleLogo],
-    href: "/use-cases/robotics",
+    href: "/research#probe-1",
   },
   {
     title: "Physical Prediction",
     desc: "Predict physical dynamics and future states under actions.",
     icons: [NvidiaLogo, QwenLogo, MetaLogo],
-    href: "/use-cases/physical-ai",
+    href: "/research#probe-1",
   },
   {
     title: "Aerospace Engineering",
     desc: "Aerodynamic field prediction and physics-constrained modelling.",
     icons: [QwenLogo, MetaLogo, NvidiaLogo],
-    href: "/use-cases/engineering-intelligence",
+    href: "/research#aeroprobe-1",
   },
   {
     title: "Scientific ML",
     desc: "Machine learning for spatial and physical systems.",
     icons: [DeepSeekLogo, QwenLogo, NvidiaLogo],
-    href: "/use-cases/scientific-ai",
+    href: "/research",
   },
   {
     title: "Research Infrastructure",
     desc: "Data, experiments, reproducibility, evaluation, and compute.",
     icons: [DeepSeekLogo, QwenLogo, MistralLogo],
-    href: "/use-cases/research-ai",
+    href: "/#infrastructure",
   },
 ];
 
