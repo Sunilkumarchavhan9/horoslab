@@ -35,15 +35,15 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.horoslab.org"),
   title: {
-    default: "HOROS | Frontier AI Research & Physical Intelligence Infrastructure",
+    default: "HOROS | Frontier AI Research for Physical Intelligence",
     template: "HOROS | %s",
   },
   description:
-    "High-throughput model endpoints, autonomous post-training loops, and physical AI compute for humanoid robotics and aerospace.",
+    "HOROS researches spatial intelligence, embodied intelligence, and predictive models of physical systems across robotics and aerospace, supported by reproducible research infrastructure.",
   openGraph: {
-    title: "HOROS | Frontier AI Research & Physical Intelligence Infrastructure",
+    title: "HOROS | Frontier AI Research for Physical Intelligence",
     description:
-      "High-throughput model endpoints, autonomous post-training loops, and physical AI compute for humanoid robotics and aerospace.",
+      "HOROS researches spatial intelligence, embodied intelligence, and predictive models of physical systems across robotics and aerospace, supported by reproducible research infrastructure.",
     url: "https://www.horoslab.org",
     siteName: "HOROS Lab",
     images: [
@@ -59,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HOROS | Frontier AI Research & Physical Intelligence Infrastructure",
+    title: "HOROS | Frontier AI Research for Physical Intelligence",
     description:
-      "High-throughput model endpoints, autonomous post-training loops, and physical AI compute for humanoid robotics and aerospace.",
+      "HOROS researches spatial intelligence, embodied intelligence, and predictive models of physical systems across robotics and aerospace, supported by reproducible research infrastructure.",
     images: ["/og-image.png"],
   },
   icons: {
