@@ -3,16 +3,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
-import { SectionDivider } from "@/components/landing/section-divider";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
-import { HardwareDeploymentSection } from "@/components/landing/hardware-deployment-section";
-import { DeploymentOptionsSection } from "@/components/landing/deployment-options-section";
-import { SupportedStackSection } from "@/components/landing/supported-stack-section";
-import { FaqSection } from "@/components/landing/faq-section";
-import { FooterCtaSection } from "@/components/landing/footer-cta-section";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
@@ -260,29 +254,6 @@ export default function Home() {
 
         {/* 4. MANIFOLD Spatial World Model Showcase */}
         <ManifoldShowcaseSection />
-
-        
-          <div className="w-full relative z-20"><SectionDivider position="top" /></div>
-          {/* 5. Hardware Deployment Section */}
-        <HardwareDeploymentSection />
-
-        
-          <div className="w-full relative z-20"><SectionDivider position="top" /></div>
-          {/* 6. Deployment Options Section */}
-        <DeploymentOptionsSection />
-
-        
-          <div className="w-full relative z-20"><SectionDivider position="top" /></div>
-          {/* 7. Supported Stack Section */}
-        <SupportedStackSection />
-        
-        
-          <div className="w-full relative z-20"><SectionDivider position="top" /></div>
-          {/* 8. FAQ Section */}
-        <FaqSection />
-
-        {/* 9. Footer CTA & Footer */}
-        <FooterCtaSection />
       </main>
 
       {/* Global Floating Composer that appears on scroll and docks using GSAP */}
