@@ -30,6 +30,7 @@ interface ModelFrameProps {
   experimentLabel: string;
   videoSrc: string;
   videoClassName?: string;
+  trimEndSeconds?: number;
   headerControls?: React.ReactNode;
 }
 
@@ -38,8 +39,22 @@ function ModelFrame({
   experimentLabel,
   videoSrc,
   videoClassName = "w-full h-full object-cover object-center",
+  trimEndSeconds = 0,
   headerControls,
 }: ModelFrameProps) {
+  const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (!trimEndSeconds) return;
+    const video = e.currentTarget;
+    if (
+      Number.isFinite(video.duration) &&
+      video.duration > trimEndSeconds &&
+      video.currentTime >= video.duration - trimEndSeconds
+    ) {
+      video.currentTime = 0;
+      void video.play();
+    }
+  };
+
   return (
     <div className="relative border border-white/10 bg-[#0b0b0b]">
       {/* Precision Corner Calibration Brackets */}
@@ -81,10 +96,11 @@ function ModelFrame({
         <video
           key={videoSrc}
           autoPlay
-          loop
+          loop={!trimEndSeconds}
           muted
           playsInline
           preload="metadata"
+          onTimeUpdate={handleTimeUpdate}
           className={videoClassName}
         >
           <source src={videoSrc} type="video/mp4" />
@@ -329,6 +345,7 @@ export function ManifoldShowcaseSection() {
                 experimentId="IMPULSE-001"
                 experimentLabel="Embodied Control"
                 videoSrc="/video/humanoidrobo.mp4"
+                trimEndSeconds={3.5}
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
