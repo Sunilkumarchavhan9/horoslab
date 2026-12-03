@@ -9,7 +9,7 @@ interface LandingHeroProps {
 
 export function LandingHero({}: LandingHeroProps) {
   return (
-    <section className="group relative w-full min-h-[calc(100vh-84px)] mt-[84px] flex items-center overflow-hidden bg-[#151515] text-[#F0EFE2] font-sans">
+    <section className="group relative w-full min-h-[calc(100vh-84px)] mt-[84px] flex items-center overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans">
       {/* Full-Width Background Video */}
       <video
         autoPlay
