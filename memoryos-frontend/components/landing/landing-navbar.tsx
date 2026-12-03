@@ -250,11 +250,11 @@ export function LandingNavbar({
           bannerDismissed ? "top-0" : "top-[28px]"
         } ${
           isScrolled
-            ? "bg-[#151515]/70 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-            : "bg-[#151515] border-b border-[#262626]"
+            ? "bg-[#151515]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+            : "bg-[#151515]"
         }`}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
           <div className="flex items-center gap-5 xl:gap-7 min-w-0">
             <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap">
@@ -294,7 +294,7 @@ export function LandingNavbar({
                 {activeDropdown === "models" && (
                   <div
                     className={`fixed left-0 right-0 z-[99] bg-[#111111]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
-                      bannerDismissed ? "top-12" : "top-[76px]"
+                      bannerDismissed ? "top-14" : "top-[84px]"
                     }`}
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
@@ -307,7 +307,7 @@ export function LandingNavbar({
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/15 bg-[#0b110d] hover:border-[#75bf00]/80 hover:shadow-[0_0_24px_rgba(117,191,0,0.35)] transition-all duration-300"
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-models-card-bg.jpg"
