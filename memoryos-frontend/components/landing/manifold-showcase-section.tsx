@@ -160,7 +160,7 @@ export function ManifoldShowcaseSection() {
                   muted
                   playsInline
                   preload="auto"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center scale-[1.15] origin-top-left"
                 >
                   <source src={manifoldVideo} type="video/mp4" />
                 </video>
