@@ -64,7 +64,7 @@ export function ManifoldShowcaseSection() {
   };
 
   return (
-    <section className="relative w-full bg-[#151515] text-[#F0EFE2] font-sans">
+    <section className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[152px_1fr] items-start">
           {/* Left Sticky Gutter Rail */}
@@ -78,7 +78,7 @@ export function ManifoldShowcaseSection() {
                   onClick={() => scrollToBlock(item.id)}
                   className={`text-left pl-3 py-0.5 border-l transition-colors cursor-pointer ${
                     isActive
-                      ? "border-[#F0EFE2] text-[#F0EFE2]"
+                      ? "border-[#FFFFFF] text-[#FFFFFF]"
                       : "border-transparent text-[#5f5f58] hover:text-[#a8a79c]"
                   }`}
                 >
@@ -99,13 +99,13 @@ export function ManifoldShowcaseSection() {
             >
               <div className="max-w-[540px] lg:pr-10">
                 <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#F0EFE2] text-[#151515] font-semibold text-[9px]">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
                     1
                   </span>
                   <span>MANIFOLD</span>
                 </div>
                 <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                  <span className="text-[#F0EFE2]">
+                  <span className="text-[#FFFFFF]">
                     Spatial intelligence for persistent 3D worlds.
                   </span>{" "}
                   Reconstruct, represent, and reason about 3D environments from
@@ -116,7 +116,7 @@ export function ManifoldShowcaseSection() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 <div className="lg:col-span-5 flex flex-col gap-7 pt-2">
                   <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 text-[#F0EFE2]">
+                    <div className="flex items-center gap-2 text-[#FFFFFF]">
                       <Box size={14} className="text-[#8e8e86]" />
                       <span className="font-sans text-[13px] font-normal">
                         3D Scene Reconstruction
@@ -128,7 +128,7 @@ export function ManifoldShowcaseSection() {
                     </p>
                     <Link
                       href="/research#manifold"
-                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#F0EFE2] mt-1 w-fit transition-colors"
+                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit transition-colors"
                     >
                       <span>Explore MANIFOLD</span>
                       <ArrowRight
@@ -140,7 +140,7 @@ export function ManifoldShowcaseSection() {
 
                   <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#F0EFE2]">
+                      <div className="flex items-center gap-2 text-[#FFFFFF]">
                         <Compass size={14} className="text-[#8e8e86]" />
                         <span className="font-sans text-[13px] font-normal">
                           Scene Memory
@@ -153,7 +153,7 @@ export function ManifoldShowcaseSection() {
                       <button
                         type="button"
                         onClick={() => setManifoldVideo("/video/spatial2.mp4")}
-                        className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#F0EFE2] mt-1 w-fit cursor-pointer transition-colors"
+                        className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit cursor-pointer transition-colors"
                       >
                         <span>View Scene Memory</span>
                         <ArrowRight
@@ -164,7 +164,7 @@ export function ManifoldShowcaseSection() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#F0EFE2]">
+                      <div className="flex items-center gap-2 text-[#FFFFFF]">
                         <Layers size={14} className="text-[#8e8e86]" />
                         <span className="font-sans text-[13px] font-normal">
                           Hybrid Geometry
@@ -177,7 +177,7 @@ export function ManifoldShowcaseSection() {
                       <button
                         type="button"
                         onClick={() => setManifoldVideo("/video/spatial.mp4")}
-                        className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#F0EFE2] mt-1 w-fit cursor-pointer transition-colors"
+                        className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit cursor-pointer transition-colors"
                       >
                         <span>View Reconstruction</span>
                         <ArrowRight
@@ -212,7 +212,7 @@ export function ManifoldShowcaseSection() {
                         <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
                           Experiment
                         </div>
-                        <div className="text-[#F0EFE2] uppercase tracking-wider">
+                        <div className="text-[#FFFFFF] uppercase tracking-wider">
                           MANIFOLD-001
                         </div>
                       </div>
@@ -235,7 +235,7 @@ export function ManifoldShowcaseSection() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <div className="font-sans text-[13px] font-normal text-[#F0EFE2] mb-1">
+                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
                       ScanNet &amp; ScanNet++
                     </div>
                     <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
@@ -244,7 +244,7 @@ export function ManifoldShowcaseSection() {
                     </p>
                   </div>
                   <div>
-                    <div className="font-sans text-[13px] font-normal text-[#F0EFE2] mb-1">
+                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
                       Objaverse &amp; Habitat Lab
                     </div>
                     <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
@@ -265,13 +265,13 @@ export function ManifoldShowcaseSection() {
             >
               <div className="max-w-[540px] lg:pr-10">
                 <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#F0EFE2] text-[#151515] font-semibold text-[9px]">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
                     2
                   </span>
                   <span>IMPULSE</span>
                 </div>
                 <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                  <span className="text-[#F0EFE2]">
+                  <span className="text-[#FFFFFF]">
                     General-purpose robotic intelligence across embodiments.
                   </span>{" "}
                   Understand task instructions and multimodal observations,
@@ -283,7 +283,7 @@ export function ManifoldShowcaseSection() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 <div className="lg:col-span-5 flex flex-col gap-7 pt-2">
                   <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 text-[#F0EFE2]">
+                    <div className="flex items-center gap-2 text-[#FFFFFF]">
                       <Bot size={14} className="text-[#8e8e86]" />
                       <span className="font-sans text-[13px] font-normal">
                         Hierarchical Skill Planning
@@ -295,7 +295,7 @@ export function ManifoldShowcaseSection() {
                     </p>
                     <Link
                       href="/research#impulse"
-                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#F0EFE2] mt-1 w-fit transition-colors"
+                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit transition-colors"
                     >
                       <span>Explore IMPULSE</span>
                       <ArrowRight
@@ -307,7 +307,7 @@ export function ManifoldShowcaseSection() {
 
                   <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#F0EFE2]">
+                      <div className="flex items-center gap-2 text-[#FFFFFF]">
                         <Cpu size={14} className="text-[#8e8e86]" />
                         <span className="font-sans text-[13px] font-normal">
                           Embodiment Interface
@@ -320,7 +320,7 @@ export function ManifoldShowcaseSection() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#F0EFE2]">
+                      <div className="flex items-center gap-2 text-[#FFFFFF]">
                         <ShieldCheck size={14} className="text-[#8e8e86]" />
                         <span className="font-sans text-[13px] font-normal">
                           Closed-Loop Recovery
@@ -354,7 +354,7 @@ export function ManifoldShowcaseSection() {
                         <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
                           Experiment
                         </div>
-                        <div className="text-[#F0EFE2] uppercase tracking-wider">
+                        <div className="text-[#FFFFFF] uppercase tracking-wider">
                           IMPULSE-001
                         </div>
                       </div>
@@ -377,7 +377,7 @@ export function ManifoldShowcaseSection() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <div className="font-sans text-[13px] font-normal text-[#F0EFE2] mb-1">
+                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
                       Open X-Embodiment &amp; BridgeData V2
                     </div>
                     <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
@@ -386,7 +386,7 @@ export function ManifoldShowcaseSection() {
                     </p>
                   </div>
                   <div>
-                    <div className="font-sans text-[13px] font-normal text-[#F0EFE2] mb-1">
+                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
                       NVIDIA Isaac Lab &amp; MuJoCo
                     </div>
                     <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
@@ -407,13 +407,13 @@ export function ManifoldShowcaseSection() {
             >
               <div className="max-w-[540px] lg:pr-10">
                 <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#F0EFE2] text-[#151515] font-semibold text-[9px]">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
                     3
                   </span>
                   <span>PROBE-1</span>
                 </div>
                 <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                  <span className="text-[#F0EFE2]">
+                  <span className="text-[#FFFFFF]">
                     Action-conditioned physical prediction for humanoids.
                   </span>{" "}
                   Estimate future pose, joint states, contact transitions,
@@ -424,7 +424,7 @@ export function ManifoldShowcaseSection() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 <div className="lg:col-span-5 flex flex-col gap-7 pt-2">
                   <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 text-[#F0EFE2]">
+                    <div className="flex items-center gap-2 text-[#FFFFFF]">
                       <Activity size={14} className="text-[#8e8e86]" />
                       <span className="font-sans text-[13px] font-normal">
                         Contact &amp; Force Forecasting
@@ -436,7 +436,7 @@ export function ManifoldShowcaseSection() {
                     </p>
                     <Link
                       href="/research#probe-1"
-                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#F0EFE2] mt-1 w-fit transition-colors"
+                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit transition-colors"
                     >
                       <span>Explore PROBE-1</span>
                       <ArrowRight
@@ -448,7 +448,7 @@ export function ManifoldShowcaseSection() {
 
                   <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#F0EFE2]">
+                      <div className="flex items-center gap-2 text-[#FFFFFF]">
                         <Gauge size={14} className="text-[#8e8e86]" />
                         <span className="font-sans text-[13px] font-normal">
                           Calibrated Uncertainty
@@ -460,7 +460,7 @@ export function ManifoldShowcaseSection() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#F0EFE2]">
+                      <div className="flex items-center gap-2 text-[#FFFFFF]">
                         <ShieldCheck size={14} className="text-[#8e8e86]" />
                         <span className="font-sans text-[13px] font-normal">
                           Pre-Execution Safety
@@ -494,7 +494,7 @@ export function ManifoldShowcaseSection() {
                         <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
                           Experiment
                         </div>
-                        <div className="text-[#F0EFE2] uppercase tracking-wider">
+                        <div className="text-[#FFFFFF] uppercase tracking-wider">
                           PROBE-1-001
                         </div>
                       </div>
@@ -522,13 +522,13 @@ export function ManifoldShowcaseSection() {
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
                 <div className="max-w-[540px]">
                   <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#F0EFE2] text-[#151515] font-semibold text-[9px]">
+                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
                       4
                     </span>
                     <span>AEROPROBE-1</span>
                   </div>
                   <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#F0EFE2]">
+                    <span className="text-[#FFFFFF]">
                       Scientific ML for aircraft aerodynamic fields.
                     </span>{" "}
                     Predict pressure, velocity, lift, and drag from geometry and
@@ -540,7 +540,7 @@ export function ManifoldShowcaseSection() {
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href="/research#aeroprobe-1"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-white text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
                   >
                     <span>Explore AEROPROBE-1</span>
                     <ArrowRight size={11} strokeWidth={2.2} />
@@ -566,7 +566,7 @@ export function ManifoldShowcaseSection() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
                 <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
                   <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
-                  <div className="flex items-center gap-2 text-[#F0EFE2]">
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Wind size={14} className="text-[#8e8e86]" />
                     <span className="font-sans text-[13px] font-normal">
                       Flow-Field Prediction
@@ -580,7 +580,7 @@ export function ManifoldShowcaseSection() {
 
                 <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
                   <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
-                  <div className="flex items-center gap-2 text-[#F0EFE2]">
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Gauge size={14} className="text-[#8e8e86]" />
                     <span className="font-sans text-[13px] font-normal">
                       Uncertainty &amp; Validity
@@ -594,7 +594,7 @@ export function ManifoldShowcaseSection() {
 
                 <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
                   <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
-                  <div className="flex items-center gap-2 text-[#F0EFE2]">
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Globe size={14} className="text-[#8e8e86]" />
                     <span className="font-sans text-[13px] font-normal">
                       Solver Provenance
