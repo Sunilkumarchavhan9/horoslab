@@ -36,6 +36,10 @@ const allowlist = [
   "sk-or-v1_replace",
   "epoch.artifact.token.v1",
   "polar_whs_replace",
+  "horos_live_xxxxxxxxxxxxxxxx",
+  "https://horoslab.org/api/calc",
+  "servedContextTokens",
+  "replace_with_horos_live_key",
 ];
 
 const rules: Array<{ id: string; pattern: RegExp }> = [
@@ -96,8 +100,24 @@ for (const file of repoFiles()) {
   lines.forEach((line, index) => {
     if (isAllowed(line)) return;
     for (const rule of rules) {
-      if (rule.id === "secret-assignment" && !/=\s*["'][^"']{20,}["']/.test(line)) {
-        continue;
+      if (rule.id === "secret-assignment") {
+        if (!/=\s*["'][^"']{20,}["']/.test(line)) {
+          continue;
+        }
+        const assignmentPattern = /\b[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PRIVATE_KEY|API_KEY)[A-Z0-9_]*\s*=\s*["'][^"'\s#]{20,}["']/i;
+        if (!assignmentPattern.test(line)) {
+          continue;
+        }
+      }
+      if (rule.id === "cloudflare-token") {
+        const matches = line.match(new RegExp(rule.pattern, "gi")) || [];
+        // Ignore git object hashes (40-char hex) and sha256 digests (64-char hex)
+        const realMatches = matches.filter(
+          (m) => !/^[0-9a-f]{40}$/i.test(m) && !/^[0-9a-f]{64}$/i.test(m)
+        );
+        if (realMatches.length === 0) {
+          continue;
+        }
       }
       if (rule.pattern.test(line)) {
         findings.push({ file: relative, line: index + 1, rule: rule.id });

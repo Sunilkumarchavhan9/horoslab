@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import { makeToken } from "./helpers/authToken";
 import { createMemoryOsApp } from "../server/app";
@@ -17,6 +17,10 @@ describe("Runtime API Route Contracts", () => {
     "desktop_status",
     "desktop_preview_url",
   ]);
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
   const app = createMemoryOsApp();
   const authUserId = "u_auth_runtime";
   let authHeader = "";
@@ -461,10 +465,16 @@ describe("Runtime API Route Contracts", () => {
         .send({});
       expect(enqueueRes.status).toBe(202);
 
-      const blockedThreadRes = await request(app)
+      let blockedThreadRes = await request(app)
         .get(`/api/runtime/threads/${threadId}`)
         .set("authorization", authHeader);
       expect(blockedThreadRes.status).toBe(200);
+      for (let attempt = 0; attempt < 30 && blockedThreadRes.body.data.thread.executionState.workerStatus !== "blocked"; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        blockedThreadRes = await request(app)
+          .get(`/api/runtime/threads/${threadId}`)
+          .set("authorization", authHeader);
+      }
       expect(blockedThreadRes.body.data.thread.executionState.workerStatus).toBe("blocked");
       expect(blockedThreadRes.body.data.thread.executionState.blockedReason).toBe("blocked_on_github");
 
@@ -616,6 +626,7 @@ describe("Runtime API Route Contracts", () => {
   }, 15000);
 
   it("supports desktop lifecycle start/status/stop with os persistence", async () => {
+    vi.stubEnv("MEMORYOS_DESKTOP_SANDBOX_URL", "http://desktop.test");
     const createRes = await request(app)
       .post("/api/runtime/threads")
       .set("authorization", authHeader)

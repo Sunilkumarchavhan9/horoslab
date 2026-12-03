@@ -240,7 +240,9 @@ export default function PricingPage() {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.get("apply") === "founding") {
-        openModal("Founding Cohort Track");
+        setTimeout(() => {
+          openModal("Founding Cohort Track");
+        }, 0);
       }
     }
   }, []);
@@ -453,7 +455,7 @@ export default function PricingPage() {
                   </div>
 
                   <div className="mb-6">
-                    <h3 className="font-bold text-xs sm:text-sm text-[#F0EFE2] mb-3">What's included</h3>
+                    <h3 className="font-bold text-xs sm:text-sm text-[#F0EFE2] mb-3">What&apos;s included</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-[#bbb]">
                       <div className="flex items-start gap-2">
                         <Check size={13} className="text-[#76b900] mt-0.5 shrink-0" />

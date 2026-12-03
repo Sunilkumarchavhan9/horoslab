@@ -408,8 +408,9 @@ describe("Mission Control Epoch backend", () => {
       });
 
     expect(smoke.status).toBe(201);
+      await prisma.epochQueueJob.deleteMany({ where: { workspaceId: workspace.id } });
 
-    await request(app)
+      await request(app)
       .post(`/api/epoch/workspaces/${workspace.id}/queue/enqueue`)
       .set("authorization", `Bearer ${token}`)
       .send({ type: "plan" });

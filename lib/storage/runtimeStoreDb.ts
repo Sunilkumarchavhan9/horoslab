@@ -204,25 +204,32 @@ export async function listTimelineEventsFromDb(
   return rows.map(toTimelineEventFromPrisma);
 }
 
-export async function insertRevisionEventInDb(event: RevisionEvent): Promise<void> {
-  await prisma.revisionEvent.create({
-    data: {
-      id: event.id,
-      userId: event.userId,
-      memoryId: event.memoryId,
-      version: event.version,
-      changedAt: event.changedAt,
-      changedBy: event.changedBy,
-      reason: event.reason,
-      changesJson: JSON.stringify(event.changes),
-    },
+export async function insertRevisionEventInDb(
+  event: Omit<RevisionEvent, "version">,
+): Promise<RevisionEvent> {
+  return prisma.$transaction(async (transaction) => {
+    await transaction.$queryRaw`
+      SELECT pg_advisory_xact_lock(hashtextextended(${`revision:${event.memoryId}`}, 0)) IS NULL
+    `;
+    const version =
+      (await transaction.revisionEvent.count({
+        where: { memoryId: event.memoryId },
+      })) + 1;
+    const versionedEvent = { ...event, version };
+    await transaction.revisionEvent.create({
+      data: {
+        id: versionedEvent.id,
+        userId: versionedEvent.userId,
+        memoryId: versionedEvent.memoryId,
+        version: versionedEvent.version,
+        changedAt: versionedEvent.changedAt,
+        changedBy: versionedEvent.changedBy,
+        reason: versionedEvent.reason,
+        changesJson: JSON.stringify(versionedEvent.changes),
+      },
+    });
+    return versionedEvent;
   });
-}
-
-export async function countRevisionEventsForMemoryInDb(
-  memoryId: string,
-): Promise<number> {
-  return prisma.revisionEvent.count({ where: { memoryId } });
 }
 
 export async function upsertMemoryEmbeddingInDb(

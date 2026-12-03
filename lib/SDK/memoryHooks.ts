@@ -5,6 +5,13 @@ import { runResumeFlowLangGraph } from "../workflows/resumeGraphLangGraph";
 import { createActionMemory, createExecutionOutcome } from "../memory/actionMemoryStore";
 import { persistExperienceGraphMemory } from "../companyBrain/experienceGraph";
 import { recordSkillOutcome, selectApprovedExecutableSkills } from "../companyBrain/skillGraph";
+import {
+  buildConnectorPermissionDiagnostics,
+  connectorPermissionBlockerMessage,
+  connectorTypeFromSourceRef,
+  type ConnectorPermissionDiagnostics,
+} from "../integrations/connectorPermissions";
+import { prisma } from "../storage/prismaClient";
 import type {
   AfterModelInput as SdkAfterModelInput,
   AfterModelResult,
@@ -262,6 +269,134 @@ function buildOutcomeContract(): MemoryIgnitionOutcomeContract {
   };
 }
 
+type MemoryIgnitionSourceTrust = {
+  status: "allowed" | "blocked";
+  reason?: string;
+  permissions?: ConnectorPermissionDiagnostics;
+};
+
+const MEMORY_IGNITION_CONNECTOR_TYPES = new Set([
+  "github",
+  "notion",
+  "google_drive",
+  "onedrive",
+  "gmail",
+  "slack",
+  "local_files",
+  "ide_chats",
+  "cursor_chats",
+  "vs_code_chats",
+  "codex_chats",
+  "chatgpt_chats",
+  "windsurf_chats",
+  "devin_chats",
+  "ci_cd_logs",
+  "deployment_errors",
+  "zendesk",
+  "jira",
+  "linear",
+]);
+
+const MEMORY_IGNITION_WORKSPACE_CONNECTOR_TYPES = new Set([
+  "local_files",
+  "ide_chats",
+  "cursor_chats",
+  "vs_code_chats",
+  "codex_chats",
+  "chatgpt_chats",
+  "windsurf_chats",
+  "devin_chats",
+  "ci_cd_logs",
+  "deployment_errors",
+]);
+
+function parseConnectorConfig(configJson: string | null): Record<string, unknown> {
+  if (!configJson) return {};
+  try {
+    const config: unknown = JSON.parse(configJson);
+    return config && typeof config === "object" && !Array.isArray(config)
+      ? config as Record<string, unknown>
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+async function loadMemoryIgnitionSourceTrust(
+  input: BeforeModelInput,
+  memories: MemoryIgnitionMemory[],
+): Promise<Map<string, MemoryIgnitionSourceTrust>> {
+  const sourceTypes = new Map<string, string>();
+  for (const memory of memories) {
+    const type = connectorTypeFromSourceRef(memory.source_ref);
+    if (type && MEMORY_IGNITION_CONNECTOR_TYPES.has(type)) {
+      sourceTypes.set(memory.id, type);
+    }
+  }
+  if (sourceTypes.size === 0) return new Map();
+
+  const connectorTypes = Array.from(new Set(sourceTypes.values()));
+  let connectors: Array<{
+    type: string;
+    status: string;
+    configJson: string | null;
+  }>;
+  try {
+    connectors = await prisma.connector.findMany({
+      where: {
+        userId: input.userId,
+        orgId: input.orgId ?? input.org_id ?? null,
+        type: { in: connectorTypes },
+      },
+      select: { type: true, status: true, configJson: true },
+    });
+  } catch {
+    return new Map(Array.from(sourceTypes, ([memoryId]) => [
+      memoryId,
+      { status: "blocked", reason: "Source permissions could not be verified." },
+    ]));
+  }
+
+  const connectorByType = new Map(connectors.map((connector) => [connector.type, connector]));
+  const trustByMemory = new Map<string, MemoryIgnitionSourceTrust>();
+  for (const [memoryId, type] of sourceTypes) {
+    const connector = connectorByType.get(type);
+    if (!connector) {
+      trustByMemory.set(memoryId, {
+        status: "blocked",
+        reason: "The source connector is no longer connected.",
+      });
+      continue;
+    }
+    if (connector.status !== "connected" && connector.status !== "syncing") {
+      trustByMemory.set(memoryId, {
+        status: "blocked",
+        reason: "The source connector is not connected.",
+      });
+      continue;
+    }
+    const config = parseConnectorConfig(connector.configJson);
+    const isWorkspaceConnector = MEMORY_IGNITION_WORKSPACE_CONNECTOR_TYPES.has(type);
+    const permissions = buildConnectorPermissionDiagnostics({
+      type,
+      allowed: true,
+      config,
+      status: connector.status,
+      apiBackedEngineeringSignal: isWorkspaceConnector && typeof config.provider === "string",
+      isWorkspaceConnector,
+      orgId: input.orgId ?? input.org_id,
+    });
+    const reason = connectorPermissionBlockerMessage({ type, permissions }) ??
+      (permissions.requiredScopes.length > 0 && permissions.scopeVerification === "token_present"
+        ? `${type} source permissions could not be verified.`
+        : null);
+    trustByMemory.set(memoryId, reason
+      ? { status: "blocked", reason, permissions }
+      : { status: "allowed", permissions });
+  }
+  return trustByMemory;
+}
+
 async function buildBeforeResult(input: BeforeModelInput, source: "retrieve" | "resume", memories: MemoryItem[], resume?: ResumeFlowResult): Promise<BeforeModelResult> {
   const now = new Date().toISOString();
   const allMemories = memories.map((memory) => toIgnitionMemory(memory as MemoryItem & Record<string, unknown>));
@@ -270,7 +405,11 @@ async function buildBeforeResult(input: BeforeModelInput, source: "retrieve" | "
     /^Skill status:/im.test(memory.content) ||
     /^Skill:/im.test(memory.content);
   const companyBrainMemories = allMemories.filter((memory) => !isSkillRegistryMemory(memory));
-  const relevantMemories = companyBrainMemories.filter((memory) => memory.freshness?.status !== "stale");
+  const sourceTrustByMemory = await loadMemoryIgnitionSourceTrust(input, companyBrainMemories);
+  const allowedMemories = companyBrainMemories.filter(
+    (memory) => sourceTrustByMemory.get(memory.id)?.status !== "blocked",
+  );
+  const relevantMemories = allowedMemories.filter((memory) => memory.freshness?.status !== "stale");
   const selectedSkills = await selectApprovedExecutableSkills({
     userId: input.userId,
     orgId: input.orgId ?? input.org_id ?? null,
@@ -380,7 +519,20 @@ async function buildBeforeResult(input: BeforeModelInput, source: "retrieve" | "
           files: [],
         }))),
   ];
-  const readiness = companyBrainMemories.map(buildReadiness);
+  const readiness = companyBrainMemories.map((memory) => {
+    const memoryReadiness = buildReadiness(memory);
+    const sourceTrust = sourceTrustByMemory.get(memory.id);
+    return sourceTrust?.status === "blocked"
+      ? {
+          ...memoryReadiness,
+          status: "blocked" as const,
+          nextAction: sourceTrust.reason ?? "Source permissions block inheritance.",
+          steps: memoryReadiness.steps.map((step) => step.id === "source"
+            ? { ...step, ok: false, detail: sourceTrust.reason ?? "Source permissions block inheritance." }
+            : step),
+        }
+      : memoryReadiness;
+  });
   const readinessById = new Map(readiness.map((item) => [item.memoryId, item]));
   const inheritedMemories: MemoryIgnitionGatedMemory[] = [];
   const reviewMemories: MemoryIgnitionGatedMemory[] = relevantMemories
@@ -392,19 +544,35 @@ async function buildBeforeResult(input: BeforeModelInput, source: "retrieve" | "
   const blockedMemories: MemoryIgnitionGatedMemory[] = companyBrainMemories
     .map((memory) => {
       const memoryReadiness = readinessById.get(memory.id) ?? buildReadiness(memory);
+      const sourceTrust = sourceTrustByMemory.get(memory.id);
+      if (sourceTrust?.status === "blocked") {
+        return {
+          memory,
+          readiness: memoryReadiness,
+          reason: sourceTrust.reason ?? "Source permissions block inheritance.",
+        };
+      }
       return { memory, readiness: memoryReadiness, reason: memoryReadiness.nextAction };
     })
     .filter((item) => item.readiness.status === "blocked");
   const inheritanceGate: MemoryIgnitionInheritanceGate = {
     version: "phase5.inheritance_gate.v1",
-    status: reviewMemories.length || blockedMemories.length ? "review_required" : "open",
+    status: relevantMemories.length === 0 && blockedMemories.length > 0
+      ? "blocked"
+      : reviewMemories.length || blockedMemories.length
+        ? "review_required"
+        : "open",
     can_inherit: relevantMemories.length > 0,
     inherited_count: inheritedMemories.length,
     review_count: reviewMemories.length,
     blocked_count: blockedMemories.length,
     withheld_count: blockedMemories.length,
     policy: "ready_and_review_only",
-    next_actions: reviewMemories.length ? ["Review memories missing source proof before prompt injection."] : ["Use inherited memories in the brief."],
+    next_actions: blockedMemories.length
+      ? ["Reconnect source permissions before using withheld memories."]
+      : reviewMemories.length
+        ? ["Review memories missing source proof before prompt injection."]
+        : ["Use inherited memories in the brief."],
   };
   const relatedExperiences = relevantMemories
     .map(toRelatedExperience)
@@ -674,6 +842,7 @@ async function buildBeforeResult(input: BeforeModelInput, source: "retrieve" | "
     withheld_memories: blockedMemories.map(({ memory, readiness, reason }) => ({
       id: memory.id,
       source_ref: memory.source_ref,
+      source_permissions: sourceTrustByMemory.get(memory.id)?.permissions ?? null,
       status: readiness.status,
       reason,
       failed_steps: readiness.steps.filter((step) => !step.ok).map(({ id, label, detail }) => ({ id, label, detail })),
@@ -701,7 +870,7 @@ async function buildBeforeResult(input: BeforeModelInput, source: "retrieve" | "
     total: readiness.length,
     ready: readiness.filter((item) => item.status === "ready").length,
     review: readiness.filter((item) => item.status === "review").length,
-    blocked: 0,
+    blocked: readiness.filter((item) => item.status === "blocked").length,
     readyRatio: readiness.length ? readiness.filter((item) => item.status === "ready").length / readiness.length : 0,
     status: blockedMemories.length ? "blocked" : reviewMemories.length ? "review" : "ready",
     nextActions: inheritanceGate.next_actions,

@@ -10,12 +10,29 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: memoryos
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/memoryos?schema=public
+      PRISMA_DB_PUSH_ON_START: "true"
       MEM0_API_KEY: ${{ secrets.MEM0_API_KEY }}
       MEMORY_STORE_PROVIDER: mem0
-      JWT_SECRET: ci-test-secret
+      JWT_SECRET: ci-test-secret-min-16-characters-key
       JWT_ISSUER: memoryos-ci
       JWT_AUDIENCE: memoryos-api
+      CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
 
     steps:
       - name: Checkout
@@ -30,13 +47,20 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Push Prisma Schema
+        run: npx prisma db push --accept-data-loss --skip-generate
+
       - name: Generate Epoch V12 Contract Artifact
         run: npm run epoch:v12:contract
 
       - name: Start API For Phase 1 Gate
         env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/memoryos?schema=public
+          PRISMA_DB_PUSH_ON_START: "true"
           MEMORY_STORE_PROVIDER: local
           MEMORY_STORE_BACKEND: sqlite
+          JWT_SECRET: ci-test-secret-min-16-characters-key
+          CONNECTOR_OAUTH_STATE_SECRET: ci-test-oauth-state-secret-12345678901234567890123456789012
         run: |
           npm run dev > .tmp-phase1-api.log 2>&1 &
           echo "PHASE1_API_PID=$!" >> $GITHUB_ENV
@@ -61,8 +85,21 @@ jobs:
           PHASE1_GATE_TOKEN: ${{ env.PHASE1_GATE_TOKEN }}
         run: npm run phase1:e2e:gate
 
+      - name: Prepare isolated test database
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host=localhost --username=postgres memoryos_test
+          echo "DATABASE_URL=${DATABASE_URL%memoryos\?schema=public}memoryos_test?schema=public" >> "$GITHUB_ENV"
+
+      - name: Push Prisma Schema For Tests
+        run: npx prisma db push --accept-data-loss --skip-generate
+
       - name: Lint (Shipping Surfaces)
         run: npm run lint:ci
+
+      - name: Benchmark Report Gate
+        run: npm run eval:benchmark
 
       - name: Unit and E2E Tests
         run: npm run test
@@ -72,9 +109,6 @@ jobs:
 
       - name: Retrieval Baseline Compare
         run: npm run eval:compare
-
-      - name: Benchmark Report Gate
-        run: npm run eval:benchmark
 
       - name: Company Brain Scenario Dataset Gate
         run: npm run eval:company-brain:scenario-gate

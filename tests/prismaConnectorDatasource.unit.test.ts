@@ -44,6 +44,7 @@ describe("Prisma connector datasource compatibility", () => {
 
   it("keeps connector background schedulers inactive when datasource is unsupported", async () => {
     vi.stubEnv("DATABASE_URL", "");
+    vi.stubEnv("CONNECTOR_AUTO_SYNC_ENABLED", "true");
 
     const autoSync = await import("../lib/integrations/connectorAutoSyncScheduler");
     const liveWatcher = await import("../lib/integrations/engineeringSignalLiveWatcher");

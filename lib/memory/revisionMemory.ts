@@ -1,7 +1,6 @@
 import { randomUUID } from "crypto";
 import type { Memory, RevisionChange, RevisionEvent } from "./types";
 import {
-  countRevisionEventsForMemoryInDb,
   insertRevisionEventInDb,
   listRevisionEventsFromDb,
 } from "../storage/runtimeStoreDb";
@@ -71,20 +70,17 @@ export async function recordRevisionEvent(input: {
     return null;
   }
 
-  const version = (await countRevisionEventsForMemoryInDb(input.after.id)) + 1;
-  const event: RevisionEvent = {
+  const event: Omit<RevisionEvent, "version"> = {
     id: randomUUID(),
     userId: input.after.userId,
     memoryId: input.after.id,
-    version,
     changedAt: new Date().toISOString(),
     changedBy: input.changedBy ?? "system",
     reason: input.reason,
     changes,
   };
 
-  await insertRevisionEventInDb(event);
-  return event;
+  return insertRevisionEventInDb(event);
 }
 
 export async function listRevisionEvents(filters?: {

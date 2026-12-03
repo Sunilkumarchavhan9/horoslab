@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   persistExperienceGraphMemory: vi.fn(),
   selectApprovedExecutableSkills: vi.fn(),
   recordSkillOutcome: vi.fn(),
+  findConnectors: vi.fn(),
 }));
 
 vi.mock("../lib/workflows/retrieveGraphLangGraph", () => ({
@@ -38,6 +39,14 @@ vi.mock("../lib/companyBrain/skillGraph", () => ({
   recordSkillOutcome: mocks.recordSkillOutcome,
 }));
 
+vi.mock("../lib/storage/prismaClient", () => ({
+  prisma: {
+    connector: {
+      findMany: mocks.findConnectors,
+    },
+  },
+}));
+
 describe("MemoryIgnition Phase 1 hooks contract", () => {
   beforeEach(() => {
     mocks.runRetrieveFlowLangGraph.mockReset();
@@ -49,6 +58,25 @@ describe("MemoryIgnition Phase 1 hooks contract", () => {
     mocks.selectApprovedExecutableSkills.mockReset();
     mocks.selectApprovedExecutableSkills.mockResolvedValue({ skills: [], traceProof: [] });
     mocks.recordSkillOutcome.mockReset();
+    mocks.findConnectors.mockReset();
+    mocks.findConnectors.mockResolvedValue([
+      {
+        type: "github",
+        status: "connected",
+        configJson: JSON.stringify({
+          accessToken: "test-token",
+          scopes: "repo workflow read:org read:user user:email",
+        }),
+      },
+      {
+        type: "slack",
+        status: "connected",
+        configJson: JSON.stringify({
+          accessToken: "test-token",
+          scopes: "channels:history groups:history channels:read groups:read",
+        }),
+      },
+    ]);
   });
 
   it("beforeModel returns the Phase 1 MemoryIgnition contract for retrieval", async () => {
@@ -385,6 +413,80 @@ describe("MemoryIgnition Phase 1 hooks contract", () => {
       agentId: "codex",
     }));
     expect(result.executable_skills).toEqual([]);
+  });
+
+  it("withholds memories whose source connector is disconnected", async () => {
+    mocks.runRetrieveFlowLangGraph.mockResolvedValue({
+      memories: [{
+        id: "m-disconnected-source",
+        memory: "A previously connected source memory.",
+        memoryType: "project",
+        finalScore: 0.9,
+        metadata: { sourceRef: "github:pull/99" },
+      }],
+      debug: [],
+    });
+    mocks.findConnectors.mockResolvedValue([
+      { type: "github", status: "error", configJson: null },
+    ]);
+
+    const result = await beforeModel({
+      userId: "u_disconnected_source",
+      question: "Can I use this source?",
+    });
+
+    expect(result.relevant_memories.map((memory) => memory.id)).not.toContain("m-disconnected-source");
+    expect(result.trace_proof.map((proof) => proof.memory_id)).not.toContain("m-disconnected-source");
+    expect(result.standard_inheritance_package.gates.memory).toMatchObject({
+      status: "blocked",
+      can_inherit: false,
+      blocked_count: 1,
+    });
+    expect(result.standard_inheritance_package.withheld_memories).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "m-disconnected-source",
+          status: "blocked",
+          source_permissions: null,
+        }),
+      ]),
+    );
+  });
+
+  it("blocks connector memories when required scopes were not recorded", async () => {
+    mocks.runRetrieveFlowLangGraph.mockResolvedValue({
+      memories: [{
+        id: "m-unverified-source",
+        memory: "A source memory with unverified permissions.",
+        memoryType: "project",
+        finalScore: 0.9,
+        metadata: { sourceRef: "github:pull/100" },
+      }],
+      debug: [],
+    });
+    mocks.findConnectors.mockResolvedValue([
+      {
+        type: "github",
+        status: "connected",
+        configJson: JSON.stringify({ accessToken: "test-token" }),
+      },
+    ]);
+
+    const result = await beforeModel({
+      userId: "u_unverified_source",
+      question: "Can I use this source?",
+    });
+
+    expect(result.relevant_memories.map((memory) => memory.id)).not.toContain("m-unverified-source");
+    expect(result.standard_inheritance_package.withheld_memories).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "m-unverified-source",
+          status: "blocked",
+          reason: expect.stringContaining("permissions could not be verified"),
+        }),
+      ]),
+    );
   });
 
   it("beforeModel injects approved executable skills with trace proof", async () => {

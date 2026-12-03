@@ -196,5 +196,17 @@ export function connectorTypeFromSourceRef(sourceRef: string | null | undefined)
   if (normalized === "devin_session" || normalized === "devin") return "devin_chats";
   if (normalized === "codex") return "codex_chats";
   if (normalized === "chatgpt") return "chatgpt_chats";
+  const engineeringSignalTypes: Record<string, string> = {
+    ide_chat: "ide_chats",
+    cursor_chat: "cursor_chats",
+    vs_code_chat: "vs_code_chats",
+    codex_chat: "codex_chats",
+    chatgpt_chat: "chatgpt_chats",
+    windsurf_chat: "windsurf_chats",
+    devin_chat: "devin_chats",
+    ci_cd: "ci_cd_logs",
+    deployment_error: "deployment_errors",
+  };
+  if (engineeringSignalTypes[normalized]) return engineeringSignalTypes[normalized];
   return normalized;
 }

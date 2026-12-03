@@ -65,7 +65,7 @@ describe("Continue and resume checkpoint contract", () => {
     });
 
     expect(loadCheckpoint).toHaveBeenCalledWith({
-      key: "continue:u-continue-key:ws1:memoryos:t7",
+      key: "continue:u-continue-key:ws1:memoryos:t7:default:default:default:default",
     });
     expect(mocks.planContinuity).toHaveBeenCalledWith({
       userId: "u-continue-key",
@@ -77,7 +77,7 @@ describe("Continue and resume checkpoint contract", () => {
     });
     expect(saveCheckpoint).toHaveBeenCalledWith(
       expect.objectContaining({
-        key: "continue:u-continue-key:ws1:memoryos:t7",
+        key: "continue:u-continue-key:ws1:memoryos:t7:default:default:default:default",
       }),
     );
   });
@@ -92,7 +92,7 @@ describe("Continue and resume checkpoint contract", () => {
       debug: { project: "memoryos", retrieval: [] },
     });
 
-    const previous = { stage: "retrieval", at: "before" };
+    const previous = { result: { stage: "retrieval", at: "before" } };
     const saveCheckpoint = vi
       .fn<WorkflowStateAdapter["saveCheckpoint"]>()
       .mockResolvedValue(undefined);
