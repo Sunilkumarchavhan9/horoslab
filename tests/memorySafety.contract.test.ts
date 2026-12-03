@@ -1,14 +1,22 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import { createMemoryOsApp } from "../server/app";
 import { makeToken } from "./helpers/authToken";
 import { __resetRateLimitForTests } from "../server/middleware/rateLimit";
+
+vi.hoisted(() => {
+  process.env.MEMORYOS_RATE_LIMIT_MAX ??= "60";
+});
 
 describe("Memory API safety contracts", () => {
   const app = createMemoryOsApp();
 
   beforeEach(() => {
     __resetRateLimitForTests();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it("adds x-request-id header on responses", async () => {
@@ -27,6 +35,7 @@ describe("Memory API safety contracts", () => {
   });
 
   it("rate limits /api/memory routes per user", async () => {
+    vi.stubEnv("NODE_ENV", "production");
     const token = await makeToken("u_safety_limit");
 
     let lastStatus = 200;

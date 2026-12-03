@@ -8,6 +8,7 @@ import { MEMORYOS_ORG_ID_HEADER } from "../lib/auth/orgScope";
 import type { Memory } from "../lib/memory/types";
 import { createEpochClient } from "../packages/epoch-sdk/src";
 import { makeToken } from "./helpers/authToken";
+import { prisma } from "../lib/storage/prismaClient";
 
 function buildMemory(input: Partial<Memory> & Pick<Memory, "id" | "userId" | "content" | "summary">): Memory {
   const now = new Date().toISOString();
@@ -44,6 +45,33 @@ describe("Standard Inheritance Package access compatibility", () => {
     const authHeader = `Bearer ${await makeToken(userId)}`;
     const now = new Date().toISOString();
     const store = getMemoryStoreAdapter();
+
+    await prisma.connector.createMany({
+      data: [
+        {
+          userId,
+          orgId,
+          name: "Test GitHub",
+          type: "github",
+          status: "connected",
+          configJson: JSON.stringify({
+            accessToken: "test-token",
+            scopes: "repo workflow read:org read:user user:email",
+          }),
+        },
+        {
+          userId,
+          orgId,
+          name: "Test Slack",
+          type: "slack",
+          status: "connected",
+          configJson: JSON.stringify({
+            accessToken: "test-token",
+            scopes: "channels:history groups:history channels:read groups:read",
+          }),
+        },
+      ],
+    });
 
     await store.saveMemory({
       memory: buildMemory({

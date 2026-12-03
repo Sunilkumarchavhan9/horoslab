@@ -60,22 +60,22 @@ describe("Retrieve checkpoint contract", () => {
     });
 
     expect(loadCheckpoint).toHaveBeenNthCalledWith(1, {
-      key: "retrieve:u_ckpt:ws1:memoryos:t1",
+      key: "retrieve:u_ckpt:ws1:memoryos:t1:default:default:default:default",
     });
     expect(loadCheckpoint).toHaveBeenNthCalledWith(2, {
-      key: "retrieve:u_ckpt:ws1:memoryos:t2",
+      key: "retrieve:u_ckpt:ws1:memoryos:t2:default:default:default:default",
     });
 
     expect(saveCheckpoint).toHaveBeenNthCalledWith(
       1,
       expect.objectContaining({
-        key: "retrieve:u_ckpt:ws1:memoryos:t1",
+        key: "retrieve:u_ckpt:ws1:memoryos:t1:default:default:default:default",
       }),
     );
     expect(saveCheckpoint).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({
-        key: "retrieve:u_ckpt:ws1:memoryos:t2",
+        key: "retrieve:u_ckpt:ws1:memoryos:t2:default:default:default:default",
       }),
     );
   });
@@ -109,7 +109,7 @@ describe("Retrieve checkpoint contract", () => {
 
     expect(saveCheckpoint).toHaveBeenCalledWith(
       expect.objectContaining({
-        key: "retrieve:u_ckpt_prev:default:memoryos:thread-a",
+        key: "retrieve:u_ckpt_prev:default:memoryos:thread-a:default:default:default:default",
         state: expect.objectContaining({
           previousCheckpoint: previous,
           input: expect.objectContaining({
@@ -125,4 +125,3 @@ describe("Retrieve checkpoint contract", () => {
     );
   });
 });
-

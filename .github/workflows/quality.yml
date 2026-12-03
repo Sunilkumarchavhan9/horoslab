@@ -85,8 +85,21 @@ jobs:
           PHASE1_GATE_TOKEN: ${{ env.PHASE1_GATE_TOKEN }}
         run: npm run phase1:e2e:gate
 
+      - name: Prepare isolated test database
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host=localhost --username=postgres memoryos_test
+          echo "DATABASE_URL=${DATABASE_URL%memoryos\?schema=public}memoryos_test?schema=public" >> "$GITHUB_ENV"
+
+      - name: Push Prisma Schema For Tests
+        run: npx prisma db push --accept-data-loss --skip-generate
+
       - name: Lint (Shipping Surfaces)
         run: npm run lint:ci
+
+      - name: Benchmark Report Gate
+        run: npm run eval:benchmark
 
       - name: Unit and E2E Tests
         run: npm run test
@@ -96,9 +109,6 @@ jobs:
 
       - name: Retrieval Baseline Compare
         run: npm run eval:compare
-
-      - name: Benchmark Report Gate
-        run: npm run eval:benchmark
 
       - name: Company Brain Scenario Dataset Gate
         run: npm run eval:company-brain:scenario-gate

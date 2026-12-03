@@ -4,6 +4,7 @@ import {
   invokeMemoryTool,
   type InvokeMemoryToolError,
 } from "../../lib/memory/MCP";
+import { readOrgIdFromRequest } from "../../lib/auth/orgScope";
 import { buildMcpWorkspaceSnapshot } from "../lib/mcp/mcpIntrospection";
 import { asyncHandler } from "../middleware/asyncHandler";
 import { McpInvokeRequestSchema } from "../schemas/mcp.schema";
@@ -314,6 +315,7 @@ mcpRouter.post(
     const result = await invokeMemoryTool(parsed.data.name, {
       ...parsed.data.input,
       userId: req.authUserId,
+      orgId: readOrgIdFromRequest(req) ?? req.authOrgId,
     });
 
     if (isInvokeMemoryToolError(result)) {
