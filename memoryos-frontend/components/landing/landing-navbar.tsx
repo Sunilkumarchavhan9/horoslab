@@ -265,7 +265,6 @@ export function LandingNavbar({
             <nav className="hidden lg:flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
               {/* Models dropdown (Hover + Click) */}
               <div
-                className="relative"
                 onMouseEnter={() => handleMouseEnter("models")}
                 onMouseLeave={handleMouseLeave}
               >
@@ -293,16 +292,11 @@ export function LandingNavbar({
 
                 {activeDropdown === "models" && (
                   <div
-                    className={`fixed left-0 right-0 z-[99] bg-[#111111]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
-                      bannerDismissed ? "top-14" : "top-[84px]"
-                    }`}
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    {/* Invisible hover bridge */}
-                    <div className="absolute -top-2 left-0 right-0 h-2 bg-transparent" />
-
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Column 1: Featured Visual Card */}
                       <Link
                         href="/research"
@@ -440,7 +434,6 @@ export function LandingNavbar({
 
               {/* Infrastructure dropdown (Hover + Click) */}
               <div
-                className="relative"
                 onMouseEnter={() => handleMouseEnter("infrastructure")}
                 onMouseLeave={handleMouseLeave}
               >
@@ -468,16 +461,11 @@ export function LandingNavbar({
 
                 {activeDropdown === "infrastructure" && (
                   <div
-                    className={`fixed left-0 right-0 z-[99] bg-[#111111]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
-                      bannerDismissed ? "top-14" : "top-[84px]"
-                    }`}
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    {/* Invisible hover bridge */}
-                    <div className="absolute -top-2 left-0 right-0 h-2 bg-transparent" />
-
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Column 1: Featured Visual Card */}
                       <Link
                         href="/horos"
