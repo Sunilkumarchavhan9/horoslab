@@ -41,7 +41,7 @@ export function ResultInspectionSection({
           {/* Right: Description + Two Actions */}
           <div className="lg:col-span-5 lg:col-start-8 flex flex-col items-start gap-6">
             <p className="font-sans text-[15px] sm:text-[16px] leading-[1.6] text-white/95 font-normal max-w-md">
-              MANIFOLD, IMPULSE, PROBE-1, and AEROPROBE-1—four specialized
+              MANIFOLD, IMPULSE, PROBE-1, and AEROPROBE-1, four specialized
               research programs united by shared, reproducible infrastructure.
             </p>
 

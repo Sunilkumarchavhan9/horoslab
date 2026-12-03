@@ -35,7 +35,7 @@ export function LabThesisSection() {
                 HOROS is building specialized world models
               </span>{" "}
               for spatial environments, embodied robotics, humanoid dynamics, and
-              aircraft aerodynamics—grounded in reproducible science and real
+              aircraft aerodynamics, grounded in reproducible science and real
               physical evidence.
             </p>
 

@@ -51,7 +51,7 @@ export function LandingHero({}: LandingHeroProps) {
             <p className="font-sans text-[15px] sm:text-[16px] leading-[1.65] text-white/95 font-normal">
               HOROS is a frontier AI research lab building specialized world
               models for spatial intelligence, embodied robotics, humanoid
-              dynamics, and aircraft aerodynamics—powered by shared,
+              dynamics, and aircraft aerodynamics, powered by shared,
               reproducible research infrastructure.
             </p>
           </div>
