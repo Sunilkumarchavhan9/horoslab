@@ -250,11 +250,11 @@ export function LandingNavbar({
           bannerDismissed ? "top-0" : "top-[28px]"
         } ${
           isScrolled
-            ? "bg-[#151515]/70 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-            : "bg-[#151515] border-b border-[#262626]"
+            ? "bg-[#151515]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+            : "bg-[#151515]"
         }`}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
           <div className="flex items-center gap-5 xl:gap-7 min-w-0">
             <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap">
@@ -294,7 +294,7 @@ export function LandingNavbar({
                 {activeDropdown === "models" && (
                   <div
                     className={`fixed left-0 right-0 z-[99] bg-[#111111]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
-                      bannerDismissed ? "top-12" : "top-[76px]"
+                      bannerDismissed ? "top-14" : "top-[84px]"
                     }`}
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
@@ -307,7 +307,7 @@ export function LandingNavbar({
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/15 bg-[#0b110d] hover:border-[#75bf00]/80 hover:shadow-[0_0_24px_rgba(117,191,0,0.35)] transition-all duration-300"
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-models-card-bg.jpg"
@@ -468,38 +468,214 @@ export function LandingNavbar({
 
                 {activeDropdown === "infrastructure" && (
                   <div
-                    className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
+                    className={`fixed left-0 right-0 z-[99] bg-[#111111]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
+                      bannerDismissed ? "top-14" : "top-[84px]"
+                    }`}
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
+                    {/* Invisible hover bridge */}
+                    <div className="absolute -top-2 left-0 right-0 h-2 bg-transparent" />
 
-                    <div className="w-[min(720px,94vw)] border border-dashed border-[#333] bg-[#151515]/90 backdrop-blur-xl shadow-2xl text-left font-sans normal-case tracking-tight grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 whitespace-normal">
-                      {INFRASTRUCTURE.map((item, i) => (
-                        <Link
-                          key={item.title}
-                          href={item.href}
-                          onClick={handleItemClick}
-                          className={`relative min-h-[140px] p-5 hover:bg-[#1a1a1a] cursor-pointer transition-colors group flex flex-col gap-3 ${
-                            i % 3 !== 2 ? "md:border-r border-dashed border-[#333]" : ""
-                          } ${i < 3 ? "border-b border-dashed border-[#333]" : ""}`}
-                        >
-                          <div className="flex items-center justify-center w-8 h-8 border border-dashed border-[#333] bg-[#0a0a0a] rounded-sm group-hover:border-[#555] transition-colors">
-                            {item.icon}
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                      {/* Column 1: Featured Visual Card */}
+                      <Link
+                        href="/horos"
+                        onClick={handleItemClick}
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                      >
+                        <img
+                          src="/images/horos-infra-card-bg.jpg"
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                        <div className="relative z-10">
+                          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
+                            HOROS INFRASTRUCTURE
                           </div>
-                          <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <ArrowUpRight size={16} className="text-[#75bf00]" />
+                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
+                            The research engine that trains, verifies, and scales physical AI.
                           </div>
-                          <div className="flex flex-col gap-1 mt-auto relative z-10">
-                            <div className="font-medium text-[14px] text-[#F0EFE2] tracking-tight w-fit px-1 -ml-1 group-hover:bg-[#75bf00] group-hover:text-black transition-colors">
-                              {item.title}
+                          <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                            <span>Explore Architecture</span>
+                            <ArrowRight
+                              size={12}
+                              className="transition-transform group-hover:translate-x-0.5"
+                            />
+                          </div>
+                        </div>
+                      </Link>
+
+                      {/* Column 2: Research Engine */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Research Engine
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/capabilities"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <GitBranch
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Intelligence Graph
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Traceability across reality, models, datasets, experiments, and lineage.
+                              </span>
                             </div>
-                            <div className="text-[12px] text-[#C8C7BA] group-hover:text-[#e5e5e5] transition-colors leading-snug pr-2">
-                              {item.desc}
+                          </Link>
+
+                          <Link
+                            href="/research#simulation"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Box
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Simulation &amp; RL
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Synthetic reality, versioned task contracts, and Sim2Real validation.
+                              </span>
                             </div>
-                          </div>
-                        </Link>
-                      ))}
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Column 3: Verification & Runtime */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Verification &amp; Runtime
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/research#evaluation"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <ShieldCheck
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Evaluation &amp; Verifiers
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Independent benchmarks, leakage detection, and promotion gates.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/economics"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Cpu
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Inference Harness
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Controlled runtime profiling, hardware co-design, and economics.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/horos"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Layers
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Active Data Engine
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Ground truth factory, provenance, and failure-driven curation.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/horos"
+                            onClick={handleItemClick}
+                            className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] hover:text-white transition-colors pt-1"
+                          >
+                            <span>View all systems</span>
+                            <ArrowRight
+                              size={12}
+                              className="transition-transform group-hover:translate-x-0.5"
+                            />
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Column 4: Governance & Roadmap */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Governance &amp; Roadmap
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/research#roadmap"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Compass
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Research Roadmap
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Phase 0–4 milestones from baselines to external pilots.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#safety"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <ArrowUpRight
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Safety &amp; Boundaries
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Sim-to-real separation, validity domains, and physical controls.
+                              </span>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
