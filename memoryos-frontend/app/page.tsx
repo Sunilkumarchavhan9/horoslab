@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { SectionDivider } from "@/components/landing/section-divider";
 import { LandingHero } from "@/components/landing/landing-hero";
+import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { FeatureShowcase } from "@/components/landing/feature-showcase";
 import { ModelApisSection } from "@/components/landing/model-apis-section";
@@ -237,7 +238,7 @@ export default function Home() {
 
       {/* Main Landing Sections */}
       <main>
-        {/* 1. Hero Section with Natural Language Token Composer */}
+        {/* 1. Hero Section */}
         <LandingHero
           onLaunchPrompt={(params) => {
             setAuthModalMode("sign-in");
@@ -246,8 +247,10 @@ export default function Home() {
           dark={true}
         />
 
-        
-          {/* 2. Reality & Capability Architecture Canvas Section */}
+        {/* 2. Lab Thesis & NVIDIA Inception Ecosystem Section */}
+        <LabThesisSection />
+
+        {/* 3. HOROS Models Aurora Banner */}
         <ResultInspectionSection
           onOpenSignIn={() => {
             setAuthModalMode("sign-in");
