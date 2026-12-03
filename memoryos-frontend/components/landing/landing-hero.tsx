@@ -9,7 +9,7 @@ interface LandingHeroProps {
 
 export function LandingHero({}: LandingHeroProps) {
   return (
-    <section className="relative w-full min-h-[calc(100vh-84px)] mt-[84px] flex items-center overflow-hidden bg-[#151515] text-[#F0EFE2] font-sans">
+    <section className="group relative w-full min-h-[calc(100vh-84px)] mt-[84px] flex items-center overflow-hidden bg-[#151515] text-[#F0EFE2] font-sans">
       {/* Full-Width Background Video */}
       <video
         autoPlay
@@ -40,7 +40,9 @@ export function LandingHero({}: LandingHeroProps) {
             <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-normal tracking-[-0.03em] leading-[1.02] text-white">
               World Models.
               <br />
-              Physical Reality.
+              <span className="horos-heatmap-hover-text transition-colors duration-300">
+                Physical Reality.
+              </span>
             </h1>
           </div>
 
