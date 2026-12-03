@@ -484,7 +484,7 @@ export function ManifoldShowcaseSection() {
                       preload="metadata"
                       className="w-full h-full object-cover object-center"
                     >
-                      <source src="/herosection.video.mp4" type="video/mp4" />
+                      <source src="/video/probe-001.mp4" type="video/mp4" />
                     </video>
                   </div>
 
