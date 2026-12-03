@@ -317,12 +317,12 @@ export function LandingNavbar({
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-stretch text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Column 1: Featured Visual Card */}
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative h-full min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-models-card-bg.jpg"
@@ -486,12 +486,12 @@ export function LandingNavbar({
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-stretch text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Column 1: Featured Visual Card */}
                       <Link
                         href="/horos"
                         onClick={handleItemClick}
-                        className="group relative min-h-[260px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative h-full min-h-[260px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-infra-card-bg.jpg"
@@ -749,12 +749,12 @@ export function LandingNavbar({
                     onMouseEnter={() => handleMouseEnter("research")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-stretch text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Column 1: Featured Visual Card */}
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative h-full min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-research-card-bg.jpg"
