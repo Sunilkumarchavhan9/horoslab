@@ -322,7 +322,7 @@ export function LandingNavbar({
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-models-card-bg.jpg"
@@ -491,7 +491,7 @@ export function LandingNavbar({
                       <Link
                         href="/horos"
                         onClick={handleItemClick}
-                        className="group relative min-h-[260px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-infra-card-bg.jpg"
@@ -754,7 +754,7 @@ export function LandingNavbar({
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-research-card-bg.jpg"
