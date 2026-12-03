@@ -456,6 +456,25 @@ def test_dataloader_refuses_audit_manifest_and_reinserted_seed(tmp_path: Path) -
         ProductionTrainingDataloader(training)
 
 
+def test_holdout_quarantine_verifier_checks_path_sample_id_and_archive(tmp_path: Path) -> None:
+    from world_model_vnext import (
+        is_compromised_holdout_file_content,
+        is_compromised_holdout_path,
+        is_compromised_holdout_sample_id,
+    )
+
+    assert is_compromised_holdout_path(tmp_path / "stage35_final_holdout" / "data.npz")
+    assert is_compromised_holdout_sample_id("stage35_final_holdout_sample")
+
+    archive = tmp_path / "training.npz"
+    np.savez_compressed(archive, sample_id="stage35_final_holdout_sample")
+    assert is_compromised_holdout_file_content(archive)
+
+    clean_archive = tmp_path / "clean.npz"
+    np.savez_compressed(clean_archive, sample_id="ab" * 32)
+    assert not is_compromised_holdout_file_content(clean_archive)
+
+
 def test_dataloader_validates_next_states_pair(tmp_path: Path) -> None:
     training = tmp_path / "training"
     training.mkdir()
@@ -587,5 +606,4 @@ def test_jamming_label_rejects_nan_values() -> None:
     assert jamming_label_is_physically_valid(
         int(ContactMode.JAMMING), stratum=3, depth_mm=6.0, lateral_force_n=20.0, tilt_deg=float("nan")
     ) is False
-
 
