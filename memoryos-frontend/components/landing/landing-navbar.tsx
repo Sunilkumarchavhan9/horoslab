@@ -43,7 +43,7 @@ const MODELS = [
   {
     title: "IMPULSE",
     tag: "Robotic Intelligence",
-    desc: "General-purpose skills, planning, and cross-embodiment robot control.",
+    desc: "General-purpose robot skills, task planning, and cross-embodiment control.",
     experiment: "IMPULSE-001",
     icon: Bot,
     href: "/research#impulse",
@@ -51,7 +51,7 @@ const MODELS = [
   {
     title: "PROBE-1",
     tag: "Humanoid Physical Model",
-    desc: "Action-conditioned dynamics, contact transitions, forces, and failure risk.",
+    desc: "Action-conditioned physical prediction, contact, forces, and failure risk.",
     experiment: "PROBE-1-001",
     icon: Activity,
     href: "/research#probe-1",
@@ -59,7 +59,7 @@ const MODELS = [
   {
     title: "AEROPROBE-1",
     tag: "Aerodynamics World Model",
-    desc: "Neural operator flow-field prediction, lift/drag, and calibrated uncertainty.",
+    desc: "Aerodynamic field prediction, pressure, velocity, lift/drag, and uncertainty.",
     experiment: "AEROPROBE-1-001",
     icon: Wind,
     href: "/research#aeroprobe-1",
@@ -69,39 +69,57 @@ const MODELS = [
 const INFRASTRUCTURE = [
   {
     title: "Intelligence Graph",
-    desc: "Traceability across reality, models, datasets, experiments, and lineage.",
+    desc: "Reality, models, datasets, experiments, evidence, and lineage.",
     icon: <GitBranch size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
     href: "/capabilities",
   },
   {
-    title: "Simulation & RL",
-    desc: "Synthetic reality, versioned task contracts, and Sim2Real gap analysis.",
+    title: "Data & Ground Truth",
+    desc: "Data acquisition, curation, validation, and provenance.",
+    icon: <Layers size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/research#data",
+  },
+  {
+    title: "Model Development & Training",
+    desc: "Architecture, pretraining, fine-tuning, post-training, and RL.",
+    icon: <Compass size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/horos#training",
+  },
+  {
+    title: "Simulation & Environments",
+    desc: "Synthetic worlds, RL environments, and Sim2Real research.",
     icon: <Box size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
     href: "/research#simulation",
   },
   {
-    title: "Evaluation & Verifiers",
-    desc: "Independent benchmarks, leakage detection, and model promotion gates.",
+    title: "Experiment Orchestration",
+    desc: "Experiment manifests, compute scheduling, checkpoints, and rollouts.",
+    icon: <Activity size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/horos#orchestration",
+  },
+  {
+    title: "Evaluation & Verification",
+    desc: "Benchmarks, verifiers, integrity checks, and model promotion.",
     icon: <ShieldCheck size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
     href: "/research#evaluation",
   },
   {
-    title: "Inference Harness",
-    desc: "Controlled runtime profiling, hardware co-design, and compute economics.",
+    title: "Compute & Inference",
+    desc: "Runtime optimization, profiling, kernels, and hardware co-design.",
     icon: <Cpu size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
     href: "/economics",
   },
   {
-    title: "Research Roadmap",
-    desc: "Phased milestones from reproducible baselines to external pilots.",
-    icon: <Compass size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "/research#roadmap",
+    title: "Deployment & Physical Systems",
+    desc: "Inference, deployment, and integration with physical systems.",
+    icon: <Bot size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/horos#deployment",
   },
   {
-    title: "HOROS Architecture",
-    desc: "Shared research engine and physical execution boundaries.",
-    icon: <Layers size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
-    href: "/horos",
+    title: "Observation & Model Improvement",
+    desc: "Evidence, failure analysis, lessons, and model evolution.",
+    icon: <Globe size={16} className="text-[#888] group-hover:text-[#F0EFE2] transition-colors" />,
+    href: "/horos#evolution",
   },
 ];
 
@@ -228,7 +246,7 @@ export function LandingNavbar({
               className="group inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
             >
               <span className="font-normal truncate">
-                Introducing HOROS: Frontier World Models for the Physical World.
+                Introducing HOROS: Frontier World Models and the Research Infrastructure Behind Them.
               </span>
               <span className="font-semibold underline underline-offset-4 decoration-[#151515]/70 group-hover:decoration-[#151515] shrink-0">
                 Read Research Thesis
@@ -473,7 +491,7 @@ export function LandingNavbar({
                       <Link
                         href="/horos"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                        className="group relative min-h-[260px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
                           src="/images/horos-infra-card-bg.jpg"
@@ -484,13 +502,13 @@ export function LandingNavbar({
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="relative z-10">
                           <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
-                            HOROS INFRASTRUCTURE
+                            HOROS RESEARCH INFRASTRUCTURE
                           </div>
                           <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
-                            The research engine that trains, verifies, and scales physical AI.
+                            The shared systems behind frontier model research.
                           </div>
                           <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                            <span>Explore Architecture</span>
+                            <span>Explore the complete research architecture</span>
                             <ArrowRight
                               size={12}
                               className="transition-transform group-hover:translate-x-0.5"
@@ -499,10 +517,10 @@ export function LandingNavbar({
                         </div>
                       </Link>
 
-                      {/* Column 2: Research Engine */}
+                      {/* Column 2: Research Foundation */}
                       <div>
                         <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
-                          Research Engine
+                          Research Foundation
                         </div>
                         <div className="flex flex-col gap-5">
                           <Link
@@ -519,11 +537,57 @@ export function LandingNavbar({
                                 Intelligence Graph
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Traceability across reality, models, datasets, experiments, and lineage.
+                                Reality, models, datasets, experiments, evidence, and lineage.
                               </span>
                             </div>
                           </Link>
 
+                          <Link
+                            href="/research#data"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Layers
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Data &amp; Ground Truth
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Data acquisition, curation, validation, and provenance.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/horos#training"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Compass
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Model Development &amp; Training
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Architecture, pretraining, fine-tuning, post-training, and RL.
+                              </span>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Column 3: Experimentation & Validation */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Experimentation &amp; Validation
+                        </div>
+                        <div className="flex flex-col gap-5">
                           <Link
                             href="/research#simulation"
                             onClick={handleItemClick}
@@ -535,22 +599,33 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                                Simulation &amp; RL
+                                Simulation &amp; Environments
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Synthetic reality, versioned task contracts, and Sim2Real validation.
+                                Synthetic worlds, RL environments, and Sim2Real research.
                               </span>
                             </div>
                           </Link>
-                        </div>
-                      </div>
 
-                      {/* Column 3: Verification & Runtime */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
-                          Verification &amp; Runtime
-                        </div>
-                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/horos#orchestration"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Activity
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Experiment Orchestration
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Experiment manifests, compute scheduling, checkpoints, and rollouts.
+                              </span>
+                            </div>
+                          </Link>
+
                           <Link
                             href="/research#evaluation"
                             onClick={handleItemClick}
@@ -562,14 +637,22 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                                Evaluation &amp; Verifiers
+                                Evaluation &amp; Verification
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Independent benchmarks, leakage detection, and promotion gates.
+                                Benchmarks, verifiers, integrity checks, and model promotion.
                               </span>
                             </div>
                           </Link>
+                        </div>
+                      </div>
 
+                      {/* Column 4: Optimization & Evolution */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Optimization &amp; Evolution
+                        </div>
+                        <div className="flex flex-col gap-5">
                           <Link
                             href="/economics"
                             onClick={handleItemClick}
@@ -581,87 +664,48 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                                Inference Harness
+                                Compute &amp; Inference
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Controlled runtime profiling, hardware co-design, and economics.
+                                Runtime optimization, profiling, kernels, and hardware co-design.
                               </span>
                             </div>
                           </Link>
 
                           <Link
-                            href="/horos"
+                            href="/horos#deployment"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Layers
+                            <Bot
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                                Active Data Engine
+                                Deployment &amp; Physical Systems
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Ground truth factory, provenance, and failure-driven curation.
+                                Inference, deployment, and integration with physical systems.
                               </span>
                             </div>
                           </Link>
 
                           <Link
-                            href="/horos"
-                            onClick={handleItemClick}
-                            className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] hover:text-white transition-colors pt-1"
-                          >
-                            <span>View all systems</span>
-                            <ArrowRight
-                              size={12}
-                              className="transition-transform group-hover:translate-x-0.5"
-                            />
-                          </Link>
-                        </div>
-                      </div>
-
-                      {/* Column 4: Governance & Roadmap */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
-                          Governance &amp; Roadmap
-                        </div>
-                        <div className="flex flex-col gap-5">
-                          <Link
-                            href="/research#roadmap"
+                            href="/horos#evolution"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Compass
+                            <Globe
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                                Research Roadmap
+                                Observation &amp; Model Improvement
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Phase 0–4 milestones from baselines to external pilots.
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/research#safety"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
-                            <ArrowUpRight
-                              size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
-                            />
-                            <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                                Safety &amp; Boundaries
-                              </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Sim-to-real separation, validity domains, and physical controls.
+                                Evidence, failure analysis, lessons, and model evolution.
                               </span>
                             </div>
                           </Link>
@@ -713,7 +757,7 @@ export function LandingNavbar({
                         className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
                         <img
-                          src="/images/horos-models-card-bg.jpg"
+                          src="/images/horos-research-card-bg.jpg"
                           alt=""
                           aria-hidden="true"
                           className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -820,10 +864,10 @@ export function LandingNavbar({
                         </div>
                       </div>
 
-                      {/* Column 3: Research Fabric */}
+                      {/* Column 3: Frontier Research */}
                       <div>
                         <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
-                          Research Fabric
+                          Frontier Research
                         </div>
                         <div className="flex flex-col gap-5">
                           <Link
@@ -885,10 +929,10 @@ export function LandingNavbar({
                         </div>
                       </div>
 
-                      {/* Column 4: Rigor & Reproducibility */}
+                      {/* Column 4: Scientific Method */}
                       <div>
                         <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
-                          Rigor &amp; Reproducibility
+                          Scientific Method
                         </div>
                         <div className="flex flex-col gap-5">
                           <Link
