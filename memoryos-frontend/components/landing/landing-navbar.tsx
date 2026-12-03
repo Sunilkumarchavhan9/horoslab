@@ -478,23 +478,21 @@ export function LandingNavbar({
                     <div className="absolute -top-2 left-0 right-0 h-2 bg-transparent" />
 
                     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
-                      {/* Column 1: Featured Visual Card (Warm Amber / Gold Ripple) */}
+                      {/* Column 1: Featured Visual Card */}
                       <Link
                         href="/horos"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#1a0f06]"
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
                       >
-                        <div
+                        <img
+                          src="/images/horos-infra-card-bg.jpg"
+                          alt=""
                           aria-hidden="true"
-                          className="absolute inset-0 transition-transform duration-500 group-hover:scale-105 bg-[radial-gradient(circle_at_55%_42%,_#d99b43_0%,_#9b5f1c_36%,_#4b290b_70%,_#180d05_100%)]"
+                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 opacity-45 transition-transform duration-500 group-hover:scale-105 bg-[repeating-radial-gradient(circle_at_55%_42%,_rgba(255,224,166,0.22)_0px,_rgba(255,224,166,0.22)_1px,_transparent_14px,_transparent_32px)]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="relative z-10">
-                          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#f3d19c] mb-2">
+                          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
                             HOROS INFRASTRUCTURE
                           </div>
                           <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
