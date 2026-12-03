@@ -219,15 +219,15 @@ export function LandingNavbar({
       {/* Top Research Announcement Banner (Fixed, light bar with dismiss) */}
       {!bannerDismissed && (
         <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515] border-b border-[#e5e5e5]">
-          <div className="relative h-[24px] px-10 flex items-center justify-center">
+          <div className="relative h-[28px] px-10 flex items-center justify-center">
             <Link
               href="/research"
-              className="group inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
+              className="group inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
             >
               <span className="font-normal truncate">
                 Introducing HOROS: Frontier World Models for the Physical World.
               </span>
-              <span className="font-semibold underline underline-offset-2 decoration-[#151515]/70 group-hover:decoration-[#151515] shrink-0">
+              <span className="font-semibold underline underline-offset-4 decoration-[#151515]/70 group-hover:decoration-[#151515] shrink-0">
                 Read Research Thesis
               </span>
             </Link>
@@ -236,9 +236,9 @@ export function LandingNavbar({
               type="button"
               onClick={() => setBannerDismissed(true)}
               aria-label="Dismiss announcement"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-[#666] hover:text-[#151515] transition-colors cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#666] hover:text-[#151515] transition-colors cursor-pointer"
             >
-              <X size={12} />
+              <X size={13} />
             </button>
           </div>
         </div>
@@ -247,22 +247,22 @@ export function LandingNavbar({
       <header
         ref={navbarRef}
         className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-300 ${
-          bannerDismissed ? "top-0" : "top-[24px]"
+          bannerDismissed ? "top-0" : "top-[28px]"
         } ${
           isScrolled
             ? "bg-[#151515]/70 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
             : "bg-[#151515] border-b border-[#262626]"
         }`}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
           <div className="flex items-center gap-5 xl:gap-7 min-w-0">
             <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap">
-              <HorosLogo variant="wordmark" size="md" className="text-[#F0EFE2]" />
+              <HorosLogo variant="wordmark" size="lg" className="text-[#F0EFE2]" />
             </Link>
 
             {/* Primary Boxed Tabs (Desktop) */}
-            <nav className="hidden lg:flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.06em] uppercase whitespace-nowrap">
+            <nav className="hidden lg:flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
               {/* Models dropdown (Hover + Click) */}
               <div
                 className="relative"
@@ -273,7 +273,7 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "models")}
                   aria-expanded={activeDropdown === "models"}
-                  className={`h-7 min-w-[142px] xl:min-w-[158px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-7 min-w-[140px] xl:min-w-[156px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "models"
                       ? "bg-[#2a2a2a] text-white"
                       : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
@@ -294,7 +294,7 @@ export function LandingNavbar({
                 {activeDropdown === "models" && (
                   <div
                     className={`fixed left-0 right-0 z-[99] bg-[#111111]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
-                      bannerDismissed ? "top-10" : "top-[64px]"
+                      bannerDismissed ? "top-12" : "top-[76px]"
                     }`}
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
@@ -307,7 +307,7 @@ export function LandingNavbar({
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/15 bg-[#0b110d] hover:border-[#38bdf8]/70 hover:shadow-[0_0_28px_rgba(56,189,248,0.28)] transition-all duration-300"
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/15 bg-[#0b110d] hover:border-[#75bf00]/80 hover:shadow-[0_0_24px_rgba(117,191,0,0.35)] transition-all duration-300"
                       >
                         <img
                           src="/images/horos-models-card-bg.jpg"
@@ -448,7 +448,7 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "infrastructure")}
                   aria-expanded={activeDropdown === "infrastructure"}
-                  className={`h-7 min-w-[150px] xl:min-w-[166px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-7 min-w-[148px] xl:min-w-[164px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "infrastructure"
                       ? "bg-[#2a2a2a] text-white"
                       : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
@@ -474,7 +474,7 @@ export function LandingNavbar({
                   >
                     <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
 
-                    <div className="w-[min(720px,94vw)] border border-white/10 bg-[#111111]/90 backdrop-blur-xl shadow-2xl text-left font-sans normal-case tracking-tight grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 whitespace-normal">
+                    <div className="w-[min(720px,94vw)] border border-dashed border-[#333] bg-[#151515]/90 backdrop-blur-xl shadow-2xl text-left font-sans normal-case tracking-tight grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 whitespace-normal">
                       {INFRASTRUCTURE.map((item, i) => (
                         <Link
                           key={item.title}
@@ -507,7 +507,7 @@ export function LandingNavbar({
 
               <Link
                 href="/research"
-                className="h-7 min-w-[138px] xl:min-w-[154px] px-3 flex items-center justify-between gap-3 bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white rounded-none transition-colors whitespace-nowrap"
+                className="h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white rounded-none transition-colors whitespace-nowrap"
               >
                 <span className="font-medium">Research</span>
                 <ArrowUpRight size={12} strokeWidth={1.75} className="text-[#9a9a92] shrink-0" />
@@ -517,7 +517,7 @@ export function LandingNavbar({
 
           {/* Right: Lab Links & Actions (No theme toggle) */}
           <div className="flex items-center gap-3 xl:gap-5 shrink-0 whitespace-nowrap">
-            <div className="hidden lg:flex items-center gap-4 xl:gap-5 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#C8C7BA]">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-5 font-mono text-[10px] tracking-[0.06em] uppercase text-[#C8C7BA]">
               <Link
                 href="/research#safety"
                 className="hover:text-[#F0EFE2] transition-colors whitespace-nowrap"
@@ -547,7 +547,7 @@ export function LandingNavbar({
               <button
                 type="button"
                 onClick={handleSignUpClick}
-                className="hidden sm:flex items-center justify-center border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] px-3 h-7 rounded-none transition-colors cursor-pointer font-mono text-[10.5px] tracking-[0.06em] uppercase whitespace-nowrap"
+                className="hidden sm:flex items-center justify-center border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] px-3 h-7 rounded-none transition-colors cursor-pointer font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
                 <span>Early Access</span>
               </button>
@@ -556,10 +556,10 @@ export function LandingNavbar({
                 href="https://cal.com/vegito"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-3.5 h-7 rounded-none transition-colors cursor-pointer text-[10.5px] tracking-[0.06em] uppercase whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-3.5 h-7 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
                 <span>Partner</span>
-                <ArrowRight size={12} strokeWidth={2.2} />
+                <ArrowRight size={11} strokeWidth={2.2} />
               </a>
 
               {/* Mobile Hamburger Menu Button */}
