@@ -349,11 +349,11 @@ export function LandingNavbar({
                       </Link>
 
                       {/* Column 2: Spatial & Embodied */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
                           Spatial &amp; Embodied
                         </div>
-                        <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
                           {MODELS.slice(0, 2).map((model) => {
                             const Icon = model.icon;
                             return (
@@ -361,12 +361,11 @@ export function LandingNavbar({
                                 key={model.title}
                                 href={model.href}
                                 onClick={handleItemClick}
-                                className="group flex items-start gap-3"
+                                className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                               >
-                                <Icon
-                                  size={16}
-                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
-                                />
+                                <div className="p-1.5 bg-[#1b1b1b] border border-[#2a2a2a] group-hover:border-[#444] text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0">
+                                  <Icon size={14} />
+                                </div>
                                 <div className="flex flex-col">
                                   <div className="flex items-center gap-2">
                                     <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
@@ -387,11 +386,11 @@ export function LandingNavbar({
                       </div>
 
                       {/* Column 3: Physical Prediction */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
                           Physical Prediction
                         </div>
-                        <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
                           {MODELS.slice(2, 4).map((model) => {
                             const Icon = model.icon;
                             return (
@@ -399,12 +398,11 @@ export function LandingNavbar({
                                 key={model.title}
                                 href={model.href}
                                 onClick={handleItemClick}
-                                className="group flex items-start gap-3"
+                                className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                               >
-                                <Icon
-                                  size={16}
-                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
-                                />
+                                <div className="p-1.5 bg-[#1b1b1b] border border-[#2a2a2a] group-hover:border-[#444] text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0">
+                                  <Icon size={14} />
+                                </div>
                                 <div className="flex flex-col">
                                   <div className="flex items-center gap-2">
                                     <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
@@ -518,15 +516,15 @@ export function LandingNavbar({
                       </Link>
 
                       {/* Column 2: Research Foundation */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
                           Research Foundation
                         </div>
-                        <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
                           <Link
                             href="/capabilities"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <GitBranch
                               size={16}
@@ -545,7 +543,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#data"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Layers
                               size={16}
@@ -564,7 +562,7 @@ export function LandingNavbar({
                           <Link
                             href="/horos#training"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Compass
                               size={16}
@@ -583,15 +581,15 @@ export function LandingNavbar({
                       </div>
 
                       {/* Column 3: Experimentation & Validation */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
                           Experimentation &amp; Validation
                         </div>
-                        <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
                           <Link
                             href="/research#simulation"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Box
                               size={16}
@@ -610,7 +608,7 @@ export function LandingNavbar({
                           <Link
                             href="/horos#orchestration"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Activity
                               size={16}
@@ -629,7 +627,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#evaluation"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <ShieldCheck
                               size={16}
@@ -656,7 +654,7 @@ export function LandingNavbar({
                           <Link
                             href="/economics"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Cpu
                               size={16}
@@ -675,7 +673,7 @@ export function LandingNavbar({
                           <Link
                             href="/horos#deployment"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Bot
                               size={16}
@@ -694,7 +692,7 @@ export function LandingNavbar({
                           <Link
                             href="/horos#evolution"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Globe
                               size={16}
@@ -781,15 +779,15 @@ export function LandingNavbar({
                       </Link>
 
                       {/* Column 2: Initial Experiments */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
                           Initial Experiments
                         </div>
-                        <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
                           <Link
                             href="/research#manifold"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Globe
                               size={16}
@@ -808,7 +806,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#impulse"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Bot
                               size={16}
@@ -827,7 +825,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#probe-1"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Activity
                               size={16}
@@ -846,7 +844,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#aeroprobe-1"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Wind
                               size={16}
@@ -865,15 +863,15 @@ export function LandingNavbar({
                       </div>
 
                       {/* Column 3: Frontier Research */}
-                      <div>
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
                           Frontier Research
                         </div>
-                        <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
                           <Link
                             href="/research#fabric"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Layers
                               size={16}
@@ -892,7 +890,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#world-compute"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Cpu
                               size={16}
@@ -911,7 +909,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#autonomous"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <GitBranch
                               size={16}
@@ -938,7 +936,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#evaluation"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <ShieldCheck
                               size={16}
@@ -957,7 +955,7 @@ export function LandingNavbar({
                           <Link
                             href="/research#reproducibility"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3"
+                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
                           >
                             <Box
                               size={16}
