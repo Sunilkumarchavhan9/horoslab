@@ -78,6 +78,7 @@ export async function runResumeFlowLangGraph(
     state: {
       updatedAt: new Date().toISOString(),
       input,
+      previousCheckpoint,
       result: result.result,
     },
   });

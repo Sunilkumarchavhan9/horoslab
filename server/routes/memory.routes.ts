@@ -3682,9 +3682,9 @@ async function buildInheritanceSpine(input: {
   });
   const apiKeys = await listApiKeysForUser(input.userId);
   const activeApiKeys = apiKeys.filter((key) => key.status === "active");
-  const sdkPackageExists = existsSync(path.join(process.cwd(), "packages", "sdk", "package.json"));
-  const mcpPackageExists = existsSync(path.join(process.cwd(), "packages", "mcp-server", "package.json"));
-  const mcpBuildExists = existsSync(path.join(process.cwd(), "packages", "mcp-server", "dist", "stdio.js"));
+  const sdkPackageExists = existsSync(path.join(process.cwd(), "packages", "epoch-sdk", "package.json"));
+  const mcpPackageExists = existsSync(path.join(process.cwd(), "packages", "epoch-mcp", "package.json"));
+  const mcpBuildExists = existsSync(path.join(process.cwd(), "packages", "epoch-mcp", "dist", "stdio.js"));
   const ignitionRelevantMemories = Array.isArray(ignition.relevant_memories) ? ignition.relevant_memories : [];
   const ignitionTraceProof = Array.isArray(ignition.trace_proof) ? ignition.trace_proof : [];
   const ignitionOutcomeHooks = Array.isArray(ignition.outcome_hooks) ? ignition.outcome_hooks : [];

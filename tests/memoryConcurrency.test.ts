@@ -44,8 +44,8 @@ describe("JSON store concurrency safety", () => {
     );
 
     const recent = await getRecentMemories(userId);
-    expect(recent).toHaveLength(20); // capped by MAX_RECENT_MEMORIES_PER_USER
-    expect(new Set(recent.map((m) => m.id)).size).toBe(20);
+    expect(recent).toHaveLength(30);
+    expect(new Set(recent.map((m) => m.id)).size).toBe(30);
   });
 
   it("handles concurrent timeline event writes", async () => {

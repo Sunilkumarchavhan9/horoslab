@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { SignJWT } from "jose";
-import { isClerkEnabled } from "@/lib/clerk";
 import { resolveBackendOrigin } from "../../_lib/backend-origin";
 
 type ConnectorRouteContext = {
@@ -65,7 +64,7 @@ async function createConnectorAuthHeader(): Promise<string | null> {
     userId = null;
   }
 
-  if (!userId && !isClerkEnabled()) {
+  if (!userId && process.env.NODE_ENV === "development") {
     userId = process.env.MEMORYOS_DEV_USER_ID?.trim() || "user-demo";
   }
 
@@ -258,7 +257,12 @@ async function proxyRequest(request: NextRequest, pathArray: string[]) {
         );
         return Response.redirect(frontendUrl, 302);
       }
-      if (isIdempotent && normalizedPath !== "/events" && isRetriableProxyError(error)) {
+      if (
+        isIdempotent &&
+        !isOAuthCallback &&
+        normalizedPath !== "/events" &&
+        isRetriableProxyError(error)
+      ) {
         response = await runFetch();
       } else {
         throw error;
