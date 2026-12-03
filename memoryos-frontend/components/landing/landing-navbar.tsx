@@ -307,8 +307,15 @@ export function LandingNavbar({
                       <Link
                         href="/research"
                         onClick={handleItemClick}
-                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-[#253b24] bg-[radial-gradient(ellipse_at_top_left,_#3c7d36_0%,_#17331a_48%,_#0b110d_100%)] hover:border-[#3d683b] transition-colors"
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-[#253b24] bg-[#0b110d] hover:border-[#3d683b] transition-colors"
                       >
+                        <img
+                          src="/images/horos-models-card-bg.jpg"
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="relative z-10">
                           <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
                             HOROS MODELS
