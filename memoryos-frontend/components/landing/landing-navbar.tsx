@@ -237,14 +237,47 @@ export function LandingNavbar({
 
   return (
     <>
-      {/* Top Research Announcement Banner (Fixed, light bar with dismiss) */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @keyframes horos-heatmap-flow {
+              0% { background-position: 0% 50%; }
+              100% { background-position: 200% 50%; }
+            }
+            .horos-heatmap-line {
+              background: linear-gradient(90deg, #2563eb, #06b6d4, #75bf00, #eab308, #f97316, #ec4899, #8b5cf6, #2563eb);
+              background-size: 200% 100%;
+              animation: horos-heatmap-flow 5s linear infinite;
+            }
+            .horos-heatmap-text {
+              background-image: linear-gradient(90deg, #60a5fa, #2dd4bf, #a3e635, #facc15, #fb923c, #f472b6, #a78bfa, #60a5fa);
+              background-size: 200% 100%;
+              -webkit-background-clip: text;
+              background-clip: text;
+              color: transparent;
+              animation: horos-heatmap-flow 3s linear infinite;
+            }
+            .group:hover .horos-heatmap-hover-text {
+              background-image: linear-gradient(90deg, #60a5fa, #2dd4bf, #a3e635, #facc15, #fb923c, #f472b6, #a78bfa, #60a5fa);
+              background-size: 200% 100%;
+              -webkit-background-clip: text;
+              background-clip: text;
+              color: transparent;
+              animation: horos-heatmap-flow 3s linear infinite;
+            }
+          `,
+        }}
+      />
+
+      {/* Top Research Announcement Banner (Fixed, light bar with flowing heatmap hairline) */}
       {!bannerDismissed && (
-        <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515] border-b border-[#e5e5e5]">
+        <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
           <div className="relative h-[28px] px-10 flex items-center justify-center">
             <Link
               href="/research"
-              className="group inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
+              className="group inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
             >
+              <span className="w-1.5 h-1.5 rounded-full horos-heatmap-line shrink-0" />
               <span className="font-normal truncate">
                 Introducing HOROS: Frontier World Models and the Research Infrastructure Behind Them.
               </span>
@@ -261,6 +294,7 @@ export function LandingNavbar({
             >
               <X size={13} />
             </button>
+            <div className="absolute bottom-0 left-0 right-0 h-[2px] horos-heatmap-line opacity-90 pointer-events-none" />
           </div>
         </div>
       )}
@@ -293,13 +327,21 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "models")}
                   aria-expanded={activeDropdown === "models"}
-                  className={`h-7 min-w-[140px] xl:min-w-[156px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`group h-7 min-w-[140px] xl:min-w-[156px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "models"
                       ? "bg-[#2a2a2a] text-white"
                       : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
                   }`}
                 >
-                  <span className="font-medium">Models</span>
+                  <span
+                    className={`font-medium ${
+                      activeDropdown === "models"
+                        ? "horos-heatmap-text"
+                        : "horos-heatmap-hover-text"
+                    }`}
+                  >
+                    Models
+                  </span>
                   <ChevronDown
                     size={12}
                     strokeWidth={1.75}
@@ -313,7 +355,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "models" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -349,11 +391,11 @@ export function LandingNavbar({
                       </Link>
 
                       {/* Column 2: Spatial & Embodied */}
-                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           Spatial &amp; Embodied
                         </div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-5">
                           {MODELS.slice(0, 2).map((model) => {
                             const Icon = model.icon;
                             return (
@@ -361,14 +403,15 @@ export function LandingNavbar({
                                 key={model.title}
                                 href={model.href}
                                 onClick={handleItemClick}
-                                className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                                className="group flex items-start gap-3"
                               >
-                                <div className="p-1.5 bg-[#1b1b1b] border border-[#2a2a2a] group-hover:border-[#444] text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0">
-                                  <Icon size={14} />
-                                </div>
+                                <Icon
+                                  size={16}
+                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                                />
                                 <div className="flex flex-col">
                                   <div className="flex items-center gap-2">
-                                    <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                    <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                       {model.title}
                                     </span>
                                     <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
@@ -386,11 +429,11 @@ export function LandingNavbar({
                       </div>
 
                       {/* Column 3: Physical Prediction */}
-                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           Physical Prediction
                         </div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-5">
                           {MODELS.slice(2, 4).map((model) => {
                             const Icon = model.icon;
                             return (
@@ -398,14 +441,15 @@ export function LandingNavbar({
                                 key={model.title}
                                 href={model.href}
                                 onClick={handleItemClick}
-                                className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                                className="group flex items-start gap-3"
                               >
-                                <div className="p-1.5 bg-[#1b1b1b] border border-[#2a2a2a] group-hover:border-[#444] text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0">
-                                  <Icon size={14} />
-                                </div>
+                                <Icon
+                                  size={16}
+                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                                />
                                 <div className="flex flex-col">
                                   <div className="flex items-center gap-2">
-                                    <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                    <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                       {model.title}
                                     </span>
                                     <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
@@ -447,6 +491,7 @@ export function LandingNavbar({
                         </Link>
                       </div>
                     </div>
+                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
                   </div>
                 )}
               </div>
@@ -460,13 +505,21 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "infrastructure")}
                   aria-expanded={activeDropdown === "infrastructure"}
-                  className={`h-7 min-w-[148px] xl:min-w-[164px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`group h-7 min-w-[148px] xl:min-w-[164px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "infrastructure"
                       ? "bg-[#2a2a2a] text-white"
                       : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
                   }`}
                 >
-                  <span className="font-medium">Infrastructure</span>
+                  <span
+                    className={`font-medium ${
+                      activeDropdown === "infrastructure"
+                        ? "horos-heatmap-text"
+                        : "horos-heatmap-hover-text"
+                    }`}
+                  >
+                    Infrastructure
+                  </span>
                   <ChevronDown
                     size={12}
                     strokeWidth={1.75}
@@ -480,7 +533,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "infrastructure" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -516,22 +569,22 @@ export function LandingNavbar({
                       </Link>
 
                       {/* Column 2: Research Foundation */}
-                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           Research Foundation
                         </div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-5">
                           <Link
                             href="/capabilities"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <GitBranch
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Intelligence Graph
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -543,14 +596,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#data"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Layers
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Data &amp; Ground Truth
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -562,14 +615,14 @@ export function LandingNavbar({
                           <Link
                             href="/horos#training"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Compass
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Model Development &amp; Training
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -581,22 +634,22 @@ export function LandingNavbar({
                       </div>
 
                       {/* Column 3: Experimentation & Validation */}
-                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           Experimentation &amp; Validation
                         </div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-5">
                           <Link
                             href="/research#simulation"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Box
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Simulation &amp; Environments
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -608,14 +661,14 @@ export function LandingNavbar({
                           <Link
                             href="/horos#orchestration"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Activity
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Experiment Orchestration
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -627,14 +680,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#evaluation"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <ShieldCheck
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Evaluation &amp; Verification
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -654,14 +707,14 @@ export function LandingNavbar({
                           <Link
                             href="/economics"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Cpu
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Compute &amp; Inference
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -673,14 +726,14 @@ export function LandingNavbar({
                           <Link
                             href="/horos#deployment"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Bot
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Deployment &amp; Physical Systems
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -692,14 +745,14 @@ export function LandingNavbar({
                           <Link
                             href="/horos#evolution"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Globe
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Observation &amp; Model Improvement
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -710,6 +763,7 @@ export function LandingNavbar({
                         </div>
                       </div>
                     </div>
+                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
                   </div>
                 )}
               </div>
@@ -723,13 +777,21 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "research")}
                   aria-expanded={activeDropdown === "research"}
-                  className={`h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`group h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "research"
                       ? "bg-[#2a2a2a] text-white"
                       : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
                   }`}
                 >
-                  <span className="font-medium">Research</span>
+                  <span
+                    className={`font-medium ${
+                      activeDropdown === "research"
+                        ? "horos-heatmap-text"
+                        : "horos-heatmap-hover-text"
+                    }`}
+                  >
+                    Research
+                  </span>
                   <ChevronDown
                     size={12}
                     strokeWidth={1.75}
@@ -743,7 +805,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "research" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("research")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -779,22 +841,22 @@ export function LandingNavbar({
                       </Link>
 
                       {/* Column 2: Initial Experiments */}
-                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           Initial Experiments
                         </div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-5">
                           <Link
                             href="/research#manifold"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Globe
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 MANIFOLD-001
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -806,14 +868,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#impulse"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Bot
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 IMPULSE-001
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -825,14 +887,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#probe-1"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Activity
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 PROBE-1-001
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -844,14 +906,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#aeroprobe-1"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Wind
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 AEROPROBE-1-001
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -863,22 +925,22 @@ export function LandingNavbar({
                       </div>
 
                       {/* Column 3: Frontier Research */}
-                      <div className="lg:border-r lg:border-dashed lg:border-[#242424] lg:pr-6">
-                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           Frontier Research
                         </div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-5">
                           <Link
                             href="/research#fabric"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Layers
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Frontier Research Fabric
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -890,14 +952,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#world-compute"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Cpu
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 World &amp; Compute Research
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -909,14 +971,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#autonomous"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <GitBranch
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Autonomous Research
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -936,14 +998,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#evaluation"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <ShieldCheck
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Evaluation Principles
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -955,14 +1017,14 @@ export function LandingNavbar({
                           <Link
                             href="/research#reproducibility"
                             onClick={handleItemClick}
-                            className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#1c1c1c]/80 transition-colors"
+                            className="group flex items-start gap-3"
                           >
                             <Box
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
                                 Data &amp; Reproducibility
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
@@ -985,6 +1047,7 @@ export function LandingNavbar({
                         </div>
                       </div>
                     </div>
+                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
                   </div>
                 )}
               </div>
