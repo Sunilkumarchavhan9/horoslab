@@ -8,7 +8,6 @@ import { LandingHero } from "@/components/landing/landing-hero";
 import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
-import { FeatureShowcase } from "@/components/landing/feature-showcase";
 import { ModelApisSection } from "@/components/landing/model-apis-section";
 import { HardwareDeploymentSection } from "@/components/landing/hardware-deployment-section";
 import { DeploymentOptionsSection } from "@/components/landing/deployment-options-section";
@@ -262,17 +261,6 @@ export default function Home() {
 
         {/* 4. MANIFOLD Spatial World Model Showcase */}
         <ManifoldShowcaseSection />
-
-        
-          <div className="w-full relative z-20"><SectionDivider position="top" /></div>
-          {/* 3. Feature Showcase Sticky Scroll Section */}
-        <FeatureShowcase
-          onOpenSignIn={() => {
-            setAuthModalMode("sign-in");
-            setAuthModalOpen(true);
-          }}
-          dark={true}
-        />
 
         
           <div className="w-full relative z-20"><SectionDivider position="top" /></div>
