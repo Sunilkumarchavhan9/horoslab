@@ -254,15 +254,15 @@ export function LandingNavbar({
             : "bg-[#151515] border-b border-[#262626]"
         }`}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
-          <div className="flex items-center gap-4 xl:gap-6 min-w-0">
+          <div className="flex items-center gap-5 xl:gap-7 min-w-0">
             <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap">
               <HorosLogo variant="wordmark" size="xl" className="text-[#F0EFE2]" />
             </Link>
 
             {/* Primary Boxed Tabs (Desktop) */}
-            <nav className="hidden lg:flex items-center font-mono text-[11px] tracking-[0.06em] uppercase whitespace-nowrap">
+            <nav className="hidden lg:flex items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] uppercase whitespace-nowrap">
               {/* Models dropdown (Hover + Click) */}
               <div
                 className="relative"
@@ -273,19 +273,20 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "models")}
                   aria-expanded={activeDropdown === "models"}
-                  className={`h-9 px-3.5 flex items-center gap-2 border border-[#2a2a2a] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-10 min-w-[156px] xl:min-w-[172px] px-4 flex items-center justify-between gap-4 rounded-none transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "models"
-                      ? "bg-[#222222] text-[#F0EFE2]"
-                      : "bg-[#1a1a1a]/75 text-[#d4d3c7] hover:bg-[#222222] hover:text-[#F0EFE2]"
+                      ? "bg-[#2a2a2a] text-white"
+                      : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
                   }`}
                 >
-                  <span>Models</span>
+                  <span className="font-medium">Models</span>
                   <ChevronDown
-                    size={11}
-                    className={`transition-transform duration-200 ${
+                    size={13}
+                    strokeWidth={1.75}
+                    className={`transition-transform duration-200 shrink-0 ${
                       activeDropdown === "models"
-                        ? "rotate-180 text-[#75bf00]"
-                        : "text-[#888]"
+                        ? "rotate-180 text-[#F0EFE2]"
+                        : "text-[#9a9a92]"
                     }`}
                   />
                 </button>
@@ -347,7 +348,7 @@ export function LandingNavbar({
 
               {/* Infrastructure dropdown (Hover + Click) */}
               <div
-                className="relative -ml-px"
+                className="relative"
                 onMouseEnter={() => handleMouseEnter("infrastructure")}
                 onMouseLeave={handleMouseLeave}
               >
@@ -355,19 +356,20 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "infrastructure")}
                   aria-expanded={activeDropdown === "infrastructure"}
-                  className={`h-9 px-3.5 flex items-center gap-2 border border-[#2a2a2a] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-10 min-w-[164px] xl:min-w-[180px] px-4 flex items-center justify-between gap-4 rounded-none transition-colors cursor-pointer whitespace-nowrap ${
                     activeDropdown === "infrastructure"
-                      ? "bg-[#222222] text-[#F0EFE2]"
-                      : "bg-[#1a1a1a]/75 text-[#d4d3c7] hover:bg-[#222222] hover:text-[#F0EFE2]"
+                      ? "bg-[#2a2a2a] text-white"
+                      : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
                   }`}
                 >
-                  <span>Infrastructure</span>
+                  <span className="font-medium">Infrastructure</span>
                   <ChevronDown
-                    size={11}
-                    className={`transition-transform duration-200 ${
+                    size={13}
+                    strokeWidth={1.75}
+                    className={`transition-transform duration-200 shrink-0 ${
                       activeDropdown === "infrastructure"
-                        ? "rotate-180 text-[#75bf00]"
-                        : "text-[#888]"
+                        ? "rotate-180 text-[#F0EFE2]"
+                        : "text-[#9a9a92]"
                     }`}
                   />
                 </button>
@@ -413,9 +415,10 @@ export function LandingNavbar({
 
               <Link
                 href="/research"
-                className="-ml-px h-9 px-3.5 flex items-center border border-[#2a2a2a] bg-[#1a1a1a]/75 text-[#d4d3c7] hover:bg-[#222222] hover:text-[#F0EFE2] transition-colors whitespace-nowrap"
+                className="h-10 min-w-[152px] xl:min-w-[168px] px-4 flex items-center justify-between gap-4 bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white rounded-none transition-colors whitespace-nowrap"
               >
-                Research
+                <span className="font-medium">Research</span>
+                <ArrowUpRight size={13} strokeWidth={1.75} className="text-[#9a9a92] shrink-0" />
               </Link>
             </nav>
           </div>
@@ -452,7 +455,7 @@ export function LandingNavbar({
               <button
                 type="button"
                 onClick={handleSignUpClick}
-                className="hidden sm:flex items-center justify-center border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] px-3.5 h-8 rounded-none transition-colors cursor-pointer font-mono text-[11px] tracking-[0.06em] uppercase whitespace-nowrap"
+                className="hidden sm:flex items-center justify-center border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] px-4 h-10 rounded-none transition-colors cursor-pointer font-mono text-[11px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
                 <span>Early Access</span>
               </button>
@@ -461,7 +464,7 @@ export function LandingNavbar({
                 href="https://cal.com/vegito"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-4 h-8 rounded-none transition-colors cursor-pointer text-[11px] tracking-[0.06em] uppercase whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-5 h-10 rounded-none transition-colors cursor-pointer text-[11px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
                 <span>Partner</span>
                 <ArrowRight size={12} strokeWidth={2.2} />
