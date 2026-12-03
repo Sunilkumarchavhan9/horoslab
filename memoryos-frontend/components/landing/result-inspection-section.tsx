@@ -14,9 +14,9 @@ export function ResultInspectionSection({
 }: ResultInspectionSectionProps) {
   return (
     <section className="relative w-full overflow-hidden bg-[#151515] text-[#F0EFE2] font-sans">
-      {/* Full-Width Aurora Background */}
+      {/* Full-Width Spectrum Heatmap Background */}
       <img
-        src="/images/horos-infra-card-bg.jpg"
+        src="/images/horos-models-card-bg.jpg"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
