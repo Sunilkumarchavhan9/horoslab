@@ -497,7 +497,7 @@ export function ManifoldShowcaseSection() {
                       Scientific ML for aircraft aerodynamic fields.
                     </span>{" "}
                     Predict pressure, velocity, lift, and drag from geometry and
-                    operating conditions—validated against trusted CFD and
+                    operating conditions, validated against trusted CFD and
                     experimental evidence.
                   </p>
                 </div>
