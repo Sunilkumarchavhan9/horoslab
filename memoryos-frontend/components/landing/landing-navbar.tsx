@@ -293,54 +293,139 @@ export function LandingNavbar({
 
                 {activeDropdown === "models" && (
                   <div
-                    className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
+                    className={`fixed left-0 right-0 z-[99] bg-[#111111]/95 backdrop-blur-xl border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto ${
+                      bannerDismissed ? "top-12" : "top-[76px]"
+                    }`}
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
+                    {/* Invisible hover bridge */}
+                    <div className="absolute -top-2 left-0 right-0 h-2 bg-transparent" />
 
-                    <div className="w-[min(640px,94vw)] border border-dashed border-[#333] bg-[#151515] shadow-2xl text-left font-sans normal-case tracking-tight grid grid-cols-1 sm:grid-cols-2 whitespace-normal">
-                      {MODELS.map((model, i) => {
-                        const Icon = model.icon;
-                        return (
-                          <Link
-                            key={model.title}
-                            href={model.href}
-                            onClick={handleItemClick}
-                            className={`relative min-h-[144px] p-5 hover:bg-[#1a1a1a] cursor-pointer transition-colors group flex flex-col gap-3 ${
-                              i % 2 === 0 ? "sm:border-r border-dashed border-[#333]" : ""
-                            } ${i < 2 ? "border-b border-dashed border-[#333]" : ""}`}
-                          >
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2">
-                                <div className="flex items-center justify-center border border-dashed border-[#333] bg-[#0a0a0a] p-1.5 rounded-sm group-hover:border-[#555] transition-colors text-[#C8C7BA]">
-                                  <Icon size={14} />
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                      {/* Column 1: Featured Visual Card */}
+                      <Link
+                        href="/research"
+                        onClick={handleItemClick}
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-[#253b24] bg-[radial-gradient(ellipse_at_top_left,_#3c7d36_0%,_#17331a_48%,_#0b110d_100%)] hover:border-[#3d683b] transition-colors"
+                      >
+                        <div className="relative z-10">
+                          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
+                            HOROS MODELS
+                          </div>
+                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
+                            Specialized world models for the physical world.
+                          </div>
+                          <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                            <span>Explore Research</span>
+                            <ArrowRight
+                              size={12}
+                              className="transition-transform group-hover:translate-x-0.5"
+                            />
+                          </div>
+                        </div>
+                      </Link>
+
+                      {/* Column 2: Spatial & Embodied */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Spatial &amp; Embodied
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          {MODELS.slice(0, 2).map((model) => {
+                            const Icon = model.icon;
+                            return (
+                              <Link
+                                key={model.title}
+                                href={model.href}
+                                onClick={handleItemClick}
+                                className="group flex items-start gap-3"
+                              >
+                                <Icon
+                                  size={16}
+                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                                />
+                                <div className="flex flex-col">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                      {model.title}
+                                    </span>
+                                    <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
+                                      {model.experiment}
+                                    </span>
+                                  </div>
+                                  <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                    {model.desc}
+                                  </span>
                                 </div>
-                                <span className="text-[11px] font-mono uppercase tracking-wider text-[#888]">
-                                  {model.experiment}
-                                </span>
-                              </div>
-                              <ArrowUpRight
-                                size={16}
-                                className="text-[#75bf00] opacity-0 group-hover:opacity-100 transition-opacity"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1 mt-auto relative z-10">
-                              <div className="flex items-center gap-2">
-                                <div className="font-semibold text-[14px] text-[#F0EFE2] tracking-tight w-fit px-1 -ml-1 group-hover:bg-[#75bf00] group-hover:text-black transition-colors">
-                                  {model.title}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Column 3: Physical Prediction */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Physical Prediction
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          {MODELS.slice(2, 4).map((model) => {
+                            const Icon = model.icon;
+                            return (
+                              <Link
+                                key={model.title}
+                                href={model.href}
+                                onClick={handleItemClick}
+                                className="group flex items-start gap-3"
+                              >
+                                <Icon
+                                  size={16}
+                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                                />
+                                <div className="flex flex-col">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                      {model.title}
+                                    </span>
+                                    <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
+                                      {model.experiment}
+                                    </span>
+                                  </div>
+                                  <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                    {model.desc}
+                                  </span>
                                 </div>
-                                <span className="text-[11px] text-[#75bf00] font-medium">
-                                  {model.tag}
-                                </span>
-                              </div>
-                              <div className="text-[12px] text-[#C8C7BA] group-hover:text-[#e5e5e5] transition-colors leading-snug pr-2">
-                                {model.desc}
-                              </div>
-                            </div>
-                          </Link>
-                        );
-                      })}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Column 4: Research Loop */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Research Loop
+                        </div>
+                        <p className="text-[13px] text-[#888] leading-relaxed mb-4">
+                          <span className="text-[#F0EFE2] font-medium">
+                            Build the science before scaling.
+                          </span>{" "}
+                          Every model is grounded in held-out generalization, calibrated
+                          uncertainty, and independent verification.
+                        </p>
+                        <Link
+                          href="#contact"
+                          onClick={handleItemClick}
+                          className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] hover:text-white transition-colors"
+                        >
+                          <span>Get in touch</span>
+                          <ArrowRight
+                            size={12}
+                            className="transition-transform group-hover:translate-x-0.5"
+                          />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 )}
