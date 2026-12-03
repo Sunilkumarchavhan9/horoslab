@@ -25,6 +25,89 @@ const RAIL_ITEMS: { id: ProgramId; label: string }[] = [
   { id: "aeroprobe1", label: "AEROPROBE-1" },
 ];
 
+interface ModelFrameProps {
+  experimentId: string;
+  experimentLabel: string;
+  exploreHref: string;
+  exploreLabel: string;
+  videoSrc: string;
+  videoClassName?: string;
+  headerControls?: React.ReactNode;
+}
+
+function ModelFrame({
+  experimentId,
+  experimentLabel,
+  exploreHref,
+  exploreLabel,
+  videoSrc,
+  videoClassName = "w-full h-full object-cover object-center",
+  headerControls,
+}: ModelFrameProps) {
+  return (
+    <div className="relative border border-white/10 bg-[#0b0b0b]">
+      {/* Precision Corner Calibration Brackets */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t border-l border-white/40 z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -right-px w-2.5 h-2.5 border-t border-r border-white/40 z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-px -left-px w-2.5 h-2.5 border-b border-l border-white/40 z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b border-r border-white/40 z-20"
+      />
+
+      {/* Flush 36px Instrument Header Bar Connected to Video */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 min-h-[38px] border-b border-white/10 bg-[#121212]">
+        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#8e8e86]">
+          <span className="w-1.5 h-1.5 rounded-full horos-heatmap-line shrink-0" />
+          <span className="text-[#FFFFFF]">{experimentId}</span>
+          <span className="text-[#4a4a44]">·</span>
+          <span className="hidden sm:inline text-[#7e7e76]">
+            {experimentLabel}
+          </span>
+        </div>
+
+        <div className="flex items-center">
+          {headerControls}
+          <Link
+            href={exploreHref}
+            className="inline-flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-3.5 h-[38px] -mr-3.5 transition-colors"
+          >
+            <span>{exploreLabel}</span>
+            <ArrowRight size={11} strokeWidth={2.2} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Unobstructed 21:9 Video Viewport */}
+      <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] overflow-hidden">
+        <video
+          key={videoSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className={videoClassName}
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      </div>
+
+      {/* Subtle 2px Animated Heatmap Hairline */}
+      <div className="h-[2px] w-full horos-heatmap-line opacity-75" />
+    </div>
+  );
+}
+
 export function ManifoldShowcaseSection() {
   const [activeProgram, setActiveProgram] = useState<ProgramId>("manifold");
   const [manifoldVideo, setManifoldVideo] = useState<
@@ -95,35 +178,40 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-manifold"
-              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-                <div className="max-w-[540px]">
-                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                      1
-                    </span>
-                    <span>MANIFOLD</span>
-                  </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
-                      Spatial intelligence for persistent 3D worlds.
-                    </span>{" "}
-                    Reconstruct, represent, and reason about 3D environments
-                    from calibrated multi-view images, video, depth, and camera
-                    poses.
-                  </p>
+              <div className="max-w-[580px]">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-3">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                    1
+                  </span>
+                  <span>MANIFOLD</span>
                 </div>
+                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                  <span className="text-[#FFFFFF]">
+                    Spatial intelligence for persistent 3D worlds.
+                  </span>{" "}
+                  Reconstruct, represent, and reason about 3D environments from
+                  calibrated multi-view images, video, depth, and camera poses.
+                </p>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <div className="inline-flex border border-white/15 bg-[#1b1b1b]">
+              <ModelFrame
+                experimentId="MANIFOLD-001"
+                experimentLabel="Spatial Reconstruction"
+                exploreHref="/research#manifold"
+                exploreLabel="Explore MANIFOLD"
+                videoSrc={manifoldVideo}
+                videoClassName="w-full h-full object-cover object-center scale-[1.15] origin-top-left"
+                headerControls={
+                  <div className="flex items-center border-l border-white/10">
                     <button
                       type="button"
                       onClick={() => setManifoldVideo("/video/spatial.mp4")}
-                      className={`px-3 h-8 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors cursor-pointer ${
+                      className={`px-3 h-[38px] font-mono text-[10px] tracking-[0.06em] uppercase transition-colors cursor-pointer border-r border-white/10 ${
                         manifoldVideo === "/video/spatial.mp4"
-                          ? "bg-[#2a2a2a] text-[#FFFFFF]"
-                          : "text-[#888] hover:text-[#FFFFFF]"
+                          ? "bg-[#222222] text-[#FFFFFF]"
+                          : "text-[#7e7e76] hover:text-[#FFFFFF]"
                       }`}
                     >
                       01 Reconstruct
@@ -131,44 +219,29 @@ export function ManifoldShowcaseSection() {
                     <button
                       type="button"
                       onClick={() => setManifoldVideo("/video/spatial2.mp4")}
-                      className={`px-3 h-8 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors cursor-pointer ${
+                      className={`px-3 h-[38px] font-mono text-[10px] tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                         manifoldVideo === "/video/spatial2.mp4"
-                          ? "bg-[#2a2a2a] text-[#FFFFFF]"
-                          : "text-[#888] hover:text-[#FFFFFF]"
+                          ? "bg-[#222222] text-[#FFFFFF]"
+                          : "text-[#7e7e76] hover:text-[#FFFFFF]"
                       }`}
                     >
                       02 Scene Memory
                     </button>
                   </div>
+                }
+              />
 
-                  <Link
-                    href="/research#manifold"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
-                  >
-                    <span>Explore MANIFOLD</span>
-                    <ArrowRight size={11} strokeWidth={2.2} />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Clean Full-Width Video Viewport */}
-              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
-                <video
-                  key={manifoldVideo}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  className="w-full h-full object-cover object-center scale-[1.15] origin-top-left"
-                >
-                  <source src={manifoldVideo} type="video/mp4" />
-                </video>
-              </div>
-
-              {/* 3 Numbered Columns */}
+              {/* 3 Interactive Columns */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setManifoldVideo("/video/spatial.mp4")}
+                  className={`text-left border-t pt-4 flex flex-col gap-2 transition-colors cursor-pointer ${
+                    manifoldVideo === "/video/spatial.mp4"
+                      ? "border-white/60"
+                      : "border-white/15 hover:border-white/45"
+                  }`}
+                >
                   <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Box size={14} className="text-[#8e8e86]" />
@@ -180,9 +253,17 @@ export function ManifoldShowcaseSection() {
                     Estimate scene geometry, depth, camera pose, and object
                     locations across held-out environments.
                   </p>
-                </div>
+                </button>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setManifoldVideo("/video/spatial2.mp4")}
+                  className={`text-left border-t pt-4 flex flex-col gap-2 transition-colors cursor-pointer ${
+                    manifoldVideo === "/video/spatial2.mp4"
+                      ? "border-white/60"
+                      : "border-white/15 hover:border-white/45"
+                  }`}
+                >
                   <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Compass size={14} className="text-[#8e8e86]" />
@@ -194,9 +275,9 @@ export function ManifoldShowcaseSection() {
                     Preserve object identity, spatial relationships, and
                     consistency across viewpoints and controlled edits.
                   </p>
-                </div>
+                </button>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Layers size={14} className="text-[#8e8e86]" />
@@ -217,54 +298,35 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-impulse"
-              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-                <div className="max-w-[540px]">
-                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                      2
-                    </span>
-                    <span>IMPULSE</span>
-                  </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
-                      General-purpose robotic intelligence across embodiments.
-                    </span>{" "}
-                    Understand task instructions and multimodal observations,
-                    select and sequence skills, and produce executable robot
-                    actions.
-                  </p>
+              <div className="max-w-[580px]">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-3">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                    2
+                  </span>
+                  <span>IMPULSE</span>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <Link
-                    href="/research#impulse"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
-                  >
-                    <span>Explore IMPULSE</span>
-                    <ArrowRight size={11} strokeWidth={2.2} />
-                  </Link>
-                </div>
+                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                  <span className="text-[#FFFFFF]">
+                    General-purpose robotic intelligence across embodiments.
+                  </span>{" "}
+                  Understand task instructions and multimodal observations,
+                  select and sequence skills, and produce executable robot
+                  actions.
+                </p>
               </div>
 
-              {/* Clean Full-Width Video Viewport */}
-              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full object-cover object-center"
-                >
-                  <source src="/video/humanoidrobo.mp4" type="video/mp4" />
-                </video>
-              </div>
+              <ModelFrame
+                experimentId="IMPULSE-001"
+                experimentLabel="Embodied Control"
+                exploreHref="/research#impulse"
+                exploreLabel="Explore IMPULSE"
+                videoSrc="/video/humanoidrobo.mp4"
+              />
 
-              {/* 3 Numbered Columns */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Bot size={14} className="text-[#8e8e86]" />
@@ -278,7 +340,7 @@ export function ManifoldShowcaseSection() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Cpu size={14} className="text-[#8e8e86]" />
@@ -292,7 +354,7 @@ export function ManifoldShowcaseSection() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <ShieldCheck size={14} className="text-[#8e8e86]" />
@@ -313,53 +375,34 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-probe1"
-              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-                <div className="max-w-[540px]">
-                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                      3
-                    </span>
-                    <span>PROBE-1</span>
-                  </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
-                      Action-conditioned physical prediction for humanoids.
-                    </span>{" "}
-                    Estimate future pose, joint states, contact transitions,
-                    forces, and failure risk before an action is executed.
-                  </p>
+              <div className="max-w-[580px]">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-3">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                    3
+                  </span>
+                  <span>PROBE-1</span>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <Link
-                    href="/research#probe-1"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
-                  >
-                    <span>Explore PROBE-1</span>
-                    <ArrowRight size={11} strokeWidth={2.2} />
-                  </Link>
-                </div>
+                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                  <span className="text-[#FFFFFF]">
+                    Action-conditioned physical prediction for humanoids.
+                  </span>{" "}
+                  Estimate future pose, joint states, contact transitions,
+                  forces, and failure risk before an action is executed.
+                </p>
               </div>
 
-              {/* Clean Full-Width Video Viewport */}
-              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full object-cover object-center"
-                >
-                  <source src="/video/probe-001.mp4" type="video/mp4" />
-                </video>
-              </div>
+              <ModelFrame
+                experimentId="PROBE-1-001"
+                experimentLabel="Physical Prediction"
+                exploreHref="/research#probe-1"
+                exploreLabel="Explore PROBE-1"
+                videoSrc="/video/probe-001.mp4"
+              />
 
-              {/* 3 Numbered Columns */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Activity size={14} className="text-[#8e8e86]" />
@@ -373,7 +416,7 @@ export function ManifoldShowcaseSection() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Gauge size={14} className="text-[#8e8e86]" />
@@ -387,7 +430,7 @@ export function ManifoldShowcaseSection() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <ShieldCheck size={14} className="text-[#8e8e86]" />
@@ -408,54 +451,35 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-aeroprobe1"
-              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-                <div className="max-w-[540px]">
-                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                      4
-                    </span>
-                    <span>AEROPROBE-1</span>
-                  </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
-                      Scientific ML for aircraft aerodynamic fields.
-                    </span>{" "}
-                    Predict pressure, velocity, lift, and drag from geometry and
-                    operating conditions—validated against trusted CFD and
-                    experimental evidence.
-                  </p>
+              <div className="max-w-[580px]">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-3">
+                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                    4
+                  </span>
+                  <span>AEROPROBE-1</span>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <Link
-                    href="/research#aeroprobe-1"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
-                  >
-                    <span>Explore AEROPROBE-1</span>
-                    <ArrowRight size={11} strokeWidth={2.2} />
-                  </Link>
-                </div>
+                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                  <span className="text-[#FFFFFF]">
+                    Scientific ML for aircraft aerodynamic fields.
+                  </span>{" "}
+                  Predict pressure, velocity, lift, and drag from geometry and
+                  operating conditions—validated against trusted CFD and
+                  experimental evidence.
+                </p>
               </div>
 
-              {/* Clean Full-Width Video Viewport */}
-              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full object-cover object-center"
-                >
-                  <source src="/video/areo-probe001.mp4" type="video/mp4" />
-                </video>
-              </div>
+              <ModelFrame
+                experimentId="AEROPROBE-1-001"
+                experimentLabel="Aerodynamics Flow Field"
+                exploreHref="/research#aeroprobe-1"
+                exploreLabel="Explore AEROPROBE-1"
+                videoSrc="/video/areo-probe001.mp4"
+              />
 
-              {/* 3 Numbered Columns */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Wind size={14} className="text-[#8e8e86]" />
@@ -469,7 +493,7 @@ export function ManifoldShowcaseSection() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Gauge size={14} className="text-[#8e8e86]" />
@@ -483,7 +507,7 @@ export function ManifoldShowcaseSection() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <div className="border-t border-white/15 hover:border-white/45 pt-4 flex flex-col gap-2 transition-colors">
                   <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
                   <div className="flex items-center gap-2 text-[#FFFFFF]">
                     <Globe size={14} className="text-[#8e8e86]" />
