@@ -7,6 +7,7 @@ import { SectionDivider } from "@/components/landing/section-divider";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
+import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
 import { FeatureShowcase } from "@/components/landing/feature-showcase";
 import { ModelApisSection } from "@/components/landing/model-apis-section";
 import { HardwareDeploymentSection } from "@/components/landing/hardware-deployment-section";
@@ -258,6 +259,9 @@ export default function Home() {
           }}
           dark={true}
         />
+
+        {/* 4. MANIFOLD Spatial World Model Showcase */}
+        <ManifoldShowcaseSection />
 
         
           <div className="w-full relative z-20"><SectionDivider position="top" /></div>
