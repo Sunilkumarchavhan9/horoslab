@@ -18,18 +18,18 @@ import {
 
 type ProgramId = "manifold" | "impulse" | "probe1" | "aeroprobe1";
 
-const RAIL_ITEMS: { id: ProgramId; label: string; anchor: string }[] = [
-  { id: "manifold", label: "MANIFOLD", anchor: "#showcase-manifold" },
-  { id: "impulse", label: "IMPULSE", anchor: "#showcase-impulse" },
-  { id: "probe1", label: "PROBE-1", anchor: "#showcase-probe1" },
-  { id: "aeroprobe1", label: "AEROPROBE-1", anchor: "#showcase-aeroprobe1" },
+const RAIL_ITEMS: { id: ProgramId; label: string }[] = [
+  { id: "manifold", label: "MANIFOLD" },
+  { id: "impulse", label: "IMPULSE" },
+  { id: "probe1", label: "PROBE-1" },
+  { id: "aeroprobe1", label: "AEROPROBE-1" },
 ];
 
 export function ManifoldShowcaseSection() {
   const [activeProgram, setActiveProgram] = useState<ProgramId>("manifold");
-  const [manifoldVideo, setManifoldVideo] = useState<"/video/spatial.mp4" | "/video/spatial2.mp4">(
-    "/video/spatial.mp4"
-  );
+  const [manifoldVideo, setManifoldVideo] = useState<
+    "/video/spatial.mp4" | "/video/spatial2.mp4"
+  >("/video/spatial.mp4");
 
   useEffect(() => {
     const ids: ProgramId[] = ["manifold", "impulse", "probe1", "aeroprobe1"];
@@ -88,170 +88,126 @@ export function ManifoldShowcaseSection() {
             })}
           </div>
 
-          {/* Framed Main Content Column (aligned under MODELS tab) */}
+          {/* Framed Main Content Column */}
           <div className="lg:border-x lg:border-white/10 divide-y divide-white/10">
             {/* ============================================================
                 1. MANIFOLD — Spatial World Model
                ============================================================ */}
             <div
               id="showcase-manifold"
-              className="scroll-mt-24 lg:pl-10 py-14 lg:py-20 flex flex-col gap-12"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
             >
-              <div className="max-w-[540px] lg:pr-10">
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                    1
-                  </span>
-                  <span>MANIFOLD</span>
-                </div>
-                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                  <span className="text-[#FFFFFF]">
-                    Spatial intelligence for persistent 3D worlds.
-                  </span>{" "}
-                  Reconstruct, represent, and reason about 3D environments from
-                  calibrated multi-view images, video, depth, and camera poses.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <div className="lg:col-span-5 flex flex-col gap-7 pt-2">
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 text-[#FFFFFF]">
-                      <Box size={14} className="text-[#8e8e86]" />
-                      <span className="font-sans text-[13px] font-normal">
-                        3D Scene Reconstruction
-                      </span>
-                    </div>
-                    <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76] max-w-xs">
-                      Estimate scene geometry, depth, camera pose, and object
-                      locations from multi-view images and video.
-                    </p>
-                    <Link
-                      href="/research#manifold"
-                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit transition-colors"
-                    >
-                      <span>Explore MANIFOLD</span>
-                      <ArrowRight
-                        size={11}
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    </Link>
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+                <div className="max-w-[540px]">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
+                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                      1
+                    </span>
+                    <span>MANIFOLD</span>
                   </div>
-
-                  <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#FFFFFF]">
-                        <Compass size={14} className="text-[#8e8e86]" />
-                        <span className="font-sans text-[13px] font-normal">
-                          Scene Memory
-                        </span>
-                      </div>
-                      <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76]">
-                        Preserve object identity, spatial relations, and
-                        controlled scene edits.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setManifoldVideo("/video/spatial2.mp4")}
-                        className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit cursor-pointer transition-colors"
-                      >
-                        <span>View Scene Memory</span>
-                        <ArrowRight
-                          size={11}
-                          className="transition-transform group-hover:translate-x-0.5"
-                        />
-                      </button>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#FFFFFF]">
-                        <Layers size={14} className="text-[#8e8e86]" />
-                        <span className="font-sans text-[13px] font-normal">
-                          Hybrid Geometry
-                        </span>
-                      </div>
-                      <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76]">
-                        Gaussian splats, meshes or SDFs, scene graphs, and
-                        learned tokens.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setManifoldVideo("/video/spatial.mp4")}
-                        className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit cursor-pointer transition-colors"
-                      >
-                        <span>View Reconstruction</span>
-                        <ArrowRight
-                          size={11}
-                          className="transition-transform group-hover:translate-x-0.5"
-                        />
-                      </button>
-                    </div>
-                  </div>
+                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF]">
+                      Spatial intelligence for persistent 3D worlds.
+                    </span>{" "}
+                    Reconstruct, represent, and reason about 3D environments
+                    from calibrated multi-view images, video, depth, and camera
+                    poses.
+                  </p>
                 </div>
 
-                {/* Right Video Viewport */}
-                <div className="lg:col-span-7 relative">
-                  <div className="relative aspect-[16/10] w-full bg-[#0b0b0b] border-y border-l border-white/10 overflow-hidden">
-                    <video
-                      key={manifoldVideo}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="auto"
-                      className="w-full h-full object-cover object-center"
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="inline-flex border border-white/15 bg-[#1b1b1b]">
+                    <button
+                      type="button"
+                      onClick={() => setManifoldVideo("/video/spatial.mp4")}
+                      className={`px-3 h-8 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors cursor-pointer ${
+                        manifoldVideo === "/video/spatial.mp4"
+                          ? "bg-[#2a2a2a] text-[#FFFFFF]"
+                          : "text-[#888] hover:text-[#FFFFFF]"
+                      }`}
                     >
-                      <source src={manifoldVideo} type="video/mp4" />
-                    </video>
+                      01 Reconstruct
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setManifoldVideo("/video/spatial2.mp4")}
+                      className={`px-3 h-8 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors cursor-pointer ${
+                        manifoldVideo === "/video/spatial2.mp4"
+                          ? "bg-[#2a2a2a] text-[#FFFFFF]"
+                          : "text-[#888] hover:text-[#FFFFFF]"
+                      }`}
+                    >
+                      02 Scene Memory
+                    </button>
                   </div>
 
-                  {/* Inset Status Card */}
-                  <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-[#111111]/95 backdrop-blur-md border border-white/15 px-4 py-3.5 min-w-[230px] shadow-2xl">
-                    <div className="grid grid-cols-2 gap-5 font-mono text-[10px]">
-                      <div>
-                        <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
-                          Experiment
-                        </div>
-                        <div className="text-[#FFFFFF] uppercase tracking-wider">
-                          MANIFOLD-001
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
-                          Validation
-                        </div>
-                        <div className="text-[#9e9e94] tracking-wider">
-                          Held-out scenes
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <Link
+                    href="/research#manifold"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
+                  >
+                    <span>Explore MANIFOLD</span>
+                    <ArrowRight size={11} strokeWidth={2.2} />
+                  </Link>
                 </div>
               </div>
 
-              <div className="pt-8 lg:pr-10 border-t border-white/10">
-                <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-5">
-                  Candidate Spatial Data &amp; Environments
+              {/* Clean Full-Width Video Viewport */}
+              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
+                <video
+                  key={manifoldVideo}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover object-center"
+                >
+                  <source src={manifoldVideo} type="video/mp4" />
+                </video>
+              </div>
+
+              {/* 3 Numbered Columns */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Box size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      3D Scene Reconstruction
+                    </span>
+                  </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Estimate scene geometry, depth, camera pose, and object
+                    locations across held-out environments.
+                  </p>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
-                      ScanNet &amp; ScanNet++
-                    </div>
-                    <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
-                      Multi-view RGB-D indoor scenes and high-resolution
-                      geometry for held-out reconstruction benchmarks.
-                    </p>
+
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Compass size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Persistent Scene Memory
+                    </span>
                   </div>
-                  <div>
-                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
-                      Objaverse &amp; Habitat Lab
-                    </div>
-                    <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
-                      3D object assets and embodied simulation environments for
-                      persistent scene reasoning.
-                    </p>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Preserve object identity, spatial relationships, and
+                    consistency across viewpoints and controlled edits.
+                  </p>
+                </div>
+
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Layers size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Hybrid Representation
+                    </span>
                   </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Gaussian splats for rendering, meshes or SDFs for explicit
+                    geometry queries, and scene graphs.
+                  </p>
                 </div>
               </div>
             </div>
@@ -261,139 +217,93 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-impulse"
-              className="scroll-mt-24 lg:pl-10 py-14 lg:py-20 flex flex-col gap-12"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
             >
-              <div className="max-w-[540px] lg:pr-10">
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                    2
-                  </span>
-                  <span>IMPULSE</span>
-                </div>
-                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                  <span className="text-[#FFFFFF]">
-                    General-purpose robotic intelligence across embodiments.
-                  </span>{" "}
-                  Understand task instructions and multimodal observations,
-                  select and sequence skills, and produce executable robot
-                  actions.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <div className="lg:col-span-5 flex flex-col gap-7 pt-2">
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 text-[#FFFFFF]">
-                      <Bot size={14} className="text-[#8e8e86]" />
-                      <span className="font-sans text-[13px] font-normal">
-                        Hierarchical Skill Planning
-                      </span>
-                    </div>
-                    <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76] max-w-xs">
-                      Decompose language instructions into reaching, grasping,
-                      navigation, and balance-aware skills.
-                    </p>
-                    <Link
-                      href="/research#impulse"
-                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit transition-colors"
-                    >
-                      <span>Explore IMPULSE</span>
-                      <ArrowRight
-                        size={11}
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    </Link>
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+                <div className="max-w-[540px]">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
+                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                      2
+                    </span>
+                    <span>IMPULSE</span>
                   </div>
-
-                  <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#FFFFFF]">
-                        <Cpu size={14} className="text-[#8e8e86]" />
-                        <span className="font-sans text-[13px] font-normal">
-                          Embodiment Interface
-                        </span>
-                      </div>
-                      <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76]">
-                        Respect kinematics, actuators, and safety limits per
-                        robot.
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#FFFFFF]">
-                        <ShieldCheck size={14} className="text-[#8e8e86]" />
-                        <span className="font-sans text-[13px] font-normal">
-                          Closed-Loop Recovery
-                        </span>
-                      </div>
-                      <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76]">
-                        Monitor execution and replan from changing observations.
-                      </p>
-                    </div>
-                  </div>
+                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF]">
+                      General-purpose robotic intelligence across embodiments.
+                    </span>{" "}
+                    Understand task instructions and multimodal observations,
+                    select and sequence skills, and produce executable robot
+                    actions.
+                  </p>
                 </div>
 
-                {/* Right Video Viewport */}
-                <div className="lg:col-span-7 relative">
-                  <div className="relative aspect-[16/10] w-full bg-[#0b0b0b] border-y border-l border-white/10 overflow-hidden">
-                    <video
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="metadata"
-                      className="w-full h-full object-cover object-center"
-                    >
-                      <source src="/video/humanoidrobo.mp4" type="video/mp4" />
-                    </video>
-                  </div>
-
-                  <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-[#111111]/95 backdrop-blur-md border border-white/15 px-4 py-3.5 min-w-[230px] shadow-2xl">
-                    <div className="grid grid-cols-2 gap-5 font-mono text-[10px]">
-                      <div>
-                        <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
-                          Experiment
-                        </div>
-                        <div className="text-[#FFFFFF] uppercase tracking-wider">
-                          IMPULSE-001
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
-                          Validation
-                        </div>
-                        <div className="text-[#9e9e94] tracking-wider">
-                          Cross-embodiment
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href="/research#impulse"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
+                  >
+                    <span>Explore IMPULSE</span>
+                    <ArrowRight size={11} strokeWidth={2.2} />
+                  </Link>
                 </div>
               </div>
 
-              <div className="pt-8 lg:pr-10 border-t border-white/10">
-                <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-5">
-                  Candidate Robotics Data &amp; Simulation
+              {/* Clean Full-Width Video Viewport */}
+              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover object-center"
+                >
+                  <source src="/video/humanoidrobo.mp4" type="video/mp4" />
+                </video>
+              </div>
+
+              {/* 3 Numbered Columns */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Bot size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Hierarchical Skill Planning
+                    </span>
+                  </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Decompose natural-language tasks into reaching, grasping,
+                    navigation, and balance-aware skills.
+                  </p>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
-                      Open X-Embodiment &amp; BridgeData V2
-                    </div>
-                    <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
-                      Multi-robot demonstration datasets paired with
-                      synchronized humanoid platform data.
-                    </p>
+
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Cpu size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Embodiment-Aware Interface
+                    </span>
                   </div>
-                  <div>
-                    <div className="font-sans text-[13px] font-normal text-[#FFFFFF] mb-1">
-                      NVIDIA Isaac Lab &amp; MuJoCo
-                    </div>
-                    <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
-                      Physics-based simulation environments for skill learning
-                      and held-out task evaluation.
-                    </p>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Respect robot morphology, kinematics, action conventions,
+                    and actuator safety constraints.
+                  </p>
+                </div>
+
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <ShieldCheck size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Closed-Loop Recovery
+                    </span>
                   </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Monitor execution, adapt to changing observations, and
+                    recover from controlled failures.
+                  </p>
                 </div>
               </div>
             </div>
@@ -403,111 +313,92 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-probe1"
-              className="scroll-mt-24 lg:pl-10 py-14 lg:py-20 flex flex-col gap-12"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
             >
-              <div className="max-w-[540px] lg:pr-10">
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
-                    3
-                  </span>
-                  <span>PROBE-1</span>
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+                <div className="max-w-[540px]">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94] mb-4">
+                    <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+                      3
+                    </span>
+                    <span>PROBE-1</span>
+                  </div>
+                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF]">
+                      Action-conditioned physical prediction for humanoids.
+                    </span>{" "}
+                    Estimate future pose, joint states, contact transitions,
+                    forces, and failure risk before an action is executed.
+                  </p>
                 </div>
-                <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                  <span className="text-[#FFFFFF]">
-                    Action-conditioned physical prediction for humanoids.
-                  </span>{" "}
-                  Estimate future pose, joint states, contact transitions,
-                  forces, and failure risk before an action is executed.
-                </p>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href="/research#probe-1"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
+                  >
+                    <span>Explore PROBE-1</span>
+                    <ArrowRight size={11} strokeWidth={2.2} />
+                  </Link>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <div className="lg:col-span-5 flex flex-col gap-7 pt-2">
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 text-[#FFFFFF]">
-                      <Activity size={14} className="text-[#8e8e86]" />
-                      <span className="font-sans text-[13px] font-normal">
-                        Contact &amp; Force Forecasting
-                      </span>
-                    </div>
-                    <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76] max-w-xs">
-                      Predict foot, hand, and object contact transitions,
-                      force/torque behavior, and slip risk over horizon H.
-                    </p>
-                    <Link
-                      href="/research#probe-1"
-                      className="group inline-flex items-center gap-1.5 font-sans text-[11px] text-[#9e9e94] hover:text-[#FFFFFF] mt-1 w-fit transition-colors"
-                    >
-                      <span>Explore PROBE-1</span>
-                      <ArrowRight
-                        size={11}
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </div>
+              {/* Clean Full-Width Video Viewport */}
+              <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover object-center"
+                >
+                  <source src="/video/probe-001.mp4" type="video/mp4" />
+                </video>
+              </div>
 
-                  <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#FFFFFF]">
-                        <Gauge size={14} className="text-[#8e8e86]" />
-                        <span className="font-sans text-[13px] font-normal">
-                          Calibrated Uncertainty
-                        </span>
-                      </div>
-                      <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76]">
-                        Quantify prediction uncertainty on unfamiliar contacts.
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 text-[#FFFFFF]">
-                        <ShieldCheck size={14} className="text-[#8e8e86]" />
-                        <span className="font-sans text-[13px] font-normal">
-                          Pre-Execution Safety
-                        </span>
-                      </div>
-                      <p className="font-sans text-[12px] leading-relaxed text-[#7e7e76]">
-                        Evaluate candidate IMPULSE actions before execution.
-                      </p>
-                    </div>
+              {/* 3 Numbered Columns */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Activity size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Contact &amp; Force Forecasting
+                    </span>
                   </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Predict foot, hand, and object contact transitions,
+                    force/torque behavior, and slip risk over horizon H.
+                  </p>
                 </div>
 
-                {/* Right Video Viewport */}
-                <div className="lg:col-span-7 relative">
-                  <div className="relative aspect-[16/10] w-full bg-[#0b0b0b] border-y border-l border-white/10 overflow-hidden">
-                    <video
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="metadata"
-                      className="w-full h-full object-cover object-center"
-                    >
-                      <source src="/video/probe-001.mp4" type="video/mp4" />
-                    </video>
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">02</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <Gauge size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Calibrated Uncertainty
+                    </span>
                   </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Estimate uncertainty over future trajectories so unfamiliar
+                    contacts and disturbances are flagged early.
+                  </p>
+                </div>
 
-                  <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-[#111111]/95 backdrop-blur-md border border-white/15 px-4 py-3.5 min-w-[230px] shadow-2xl">
-                    <div className="grid grid-cols-2 gap-5 font-mono text-[10px]">
-                      <div>
-                        <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
-                          Experiment
-                        </div>
-                        <div className="text-[#FFFFFF] uppercase tracking-wider">
-                          PROBE-1-001
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-[#6f6f68] uppercase tracking-wider mb-0.5">
-                          Target
-                        </div>
-                        <div className="text-[#9e9e94] tracking-wider">
-                          Contact failure
-                        </div>
-                      </div>
-                    </div>
+                <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[10px] text-[#6f6f68]">03</span>
+                  <div className="flex items-center gap-2 text-[#FFFFFF]">
+                    <ShieldCheck size={14} className="text-[#8e8e86]" />
+                    <span className="font-sans text-[13px] font-normal">
+                      Pre-Execution Safety
+                    </span>
                   </div>
+                  <p className="font-sans text-[12px] text-[#7e7e76] leading-relaxed">
+                    Evaluate candidate IMPULSE actions against physical
+                    consequences before committing on hardware.
+                  </p>
                 </div>
               </div>
             </div>
@@ -517,7 +408,7 @@ export function ManifoldShowcaseSection() {
                ============================================================ */}
             <div
               id="showcase-aeroprobe1"
-              className="scroll-mt-24 lg:pl-10 lg:pr-10 py-14 lg:py-20 flex flex-col gap-12"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-10"
             >
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
                 <div className="max-w-[540px]">
@@ -540,7 +431,7 @@ export function ManifoldShowcaseSection() {
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href="/research#aeroprobe-1"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-white text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors"
                   >
                     <span>Explore AEROPROBE-1</span>
                     <ArrowRight size={11} strokeWidth={2.2} />
@@ -548,7 +439,7 @@ export function ManifoldShowcaseSection() {
                 </div>
               </div>
 
-              {/* Clean Aerodynamics Video Viewport */}
+              {/* Clean Full-Width Video Viewport */}
               <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] border border-white/10 overflow-hidden">
                 <video
                   autoPlay
@@ -562,7 +453,7 @@ export function ManifoldShowcaseSection() {
                 </video>
               </div>
 
-              {/* 3 Numbered Columns (matching screenshot 4 bottom layout) */}
+              {/* 3 Numbered Columns */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
                 <div className="border-t border-white/15 pt-4 flex flex-col gap-2">
                   <span className="font-mono text-[10px] text-[#6f6f68]">01</span>
