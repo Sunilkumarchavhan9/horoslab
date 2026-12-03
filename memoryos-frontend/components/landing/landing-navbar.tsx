@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
-  ChevronRight,
+  ArrowRight,
   ArrowUpRight,
   Menu,
   X,
@@ -117,8 +117,8 @@ export function LandingNavbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileModelsOpen, setMobileModelsOpen] = useState(false);
   const [mobileInfraOpen, setMobileInfraOpen] = useState(false);
-  const [bannerDismissed, setBannerDismissed] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
   const [internalAuthOpen, setInternalAuthOpen] = useState(false);
   const [internalAuthMode, setInternalAuthMode] = useState<"sign-in" | "sign-up">("sign-up");
   const [signUpModalOpen, setSignUpModalOpen] = useState(false);
@@ -216,32 +216,29 @@ export function LandingNavbar({
 
   return (
     <>
-      {/* Top Research Announcement Banner */}
+      {/* Top Research Announcement Banner (Fixed, light bar with dismiss) */}
       {!bannerDismissed && (
-        <div
-          className={`fixed top-0 left-0 right-0 z-[101] bg-[#ffffff] text-[#111111] border-b border-[#e5e5e5] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isScrolled
-              ? "-translate-y-full opacity-0 pointer-events-none"
-              : "translate-y-0 opacity-100"
-          }`}
-        >
-          <div className="relative h-[32px] px-10 flex items-center justify-center font-mono text-[11px] tracking-[0.08em] uppercase">
+        <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515] border-b border-[#e5e5e5]">
+          <div className="relative h-[34px] px-10 flex items-center justify-center">
             <Link
               href="/research"
-              className="group inline-flex items-center gap-1.5 text-[#111111] hover:text-black transition-colors cursor-pointer truncate"
+              className="group inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
             >
-              <span>INTRODUCING HOROS WORLD MODELS.</span>
-              <span className="font-semibold underline underline-offset-4 decoration-[#111111] group-hover:opacity-75">
-                READ THE THESIS
+              <span className="font-normal truncate">
+                Introducing HOROS: Frontier World Models for the Physical World.
+              </span>
+              <span className="font-semibold underline underline-offset-4 decoration-[#151515]/70 group-hover:decoration-[#151515] shrink-0">
+                Read Research Thesis
               </span>
             </Link>
+
             <button
               type="button"
               onClick={() => setBannerDismissed(true)}
               aria-label="Dismiss announcement"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#777] hover:text-[#111] transition-colors cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#666] hover:text-[#151515] transition-colors cursor-pointer"
             >
-              <X size={13} strokeWidth={1.75} />
+              <X size={13} />
             </button>
           </div>
         </div>
@@ -249,265 +246,267 @@ export function LandingNavbar({
 
       <header
         ref={navbarRef}
-        className={`fixed left-0 right-0 z-[100] font-mono antialiased text-[11px] tracking-[0.08em] text-[#e5e5e5] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isScrolled || bannerDismissed
-            ? "top-0 w-full border-b border-[#222222] bg-[#000000]/95 backdrop-blur-xl"
-            : "top-[32px] w-full border-b border-[#222222] bg-[#000000]/95 backdrop-blur-md"
+        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-300 ${
+          bannerDismissed ? "top-0" : "top-[34px]"
+        } ${
+          isScrolled
+            ? "bg-[#151515]/70 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+            : "bg-[#151515] border-b border-[#262626]"
         }`}
       >
-        <div className="w-full flex justify-center h-[58px] relative z-10">
-          <div className="flex items-center justify-between w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Left: Brand Logo + 3 Boxed Frontier Lab Modules */}
-            <div className="flex items-center shrink-0">
-              <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap mr-5 lg:mr-6">
-                <HorosLogo variant="wordmark" size="xl" className="text-white" />
-              </Link>
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+          {/* Left: Brand Logo + Boxed Lab Tabs */}
+          <div className="flex items-center gap-4 xl:gap-6 min-w-0">
+            <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap">
+              <HorosLogo variant="wordmark" size="xl" className="text-[#F0EFE2]" />
+            </Link>
 
-              <div className="hidden lg:flex items-center border border-[#222222] bg-[#0a0a0a] divide-x divide-[#222222]">
-                {/* Models Boxed Dropdown */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => handleMouseEnter("models")}
-                  onMouseLeave={handleMouseLeave}
+            {/* Primary Boxed Tabs (Desktop) */}
+            <nav className="hidden lg:flex items-center font-mono text-[11px] tracking-[0.06em] uppercase whitespace-nowrap">
+              {/* Models dropdown (Hover + Click) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleMouseEnter("models")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => handleTriggerClick(e, "models")}
+                  aria-expanded={activeDropdown === "models"}
+                  className={`h-9 px-3.5 flex items-center gap-2 border border-[#2a2a2a] transition-colors cursor-pointer whitespace-nowrap ${
+                    activeDropdown === "models"
+                      ? "bg-[#222222] text-[#F0EFE2]"
+                      : "bg-[#1a1a1a]/75 text-[#d4d3c7] hover:bg-[#222222] hover:text-[#F0EFE2]"
+                  }`}
                 >
-                  <button
-                    type="button"
-                    onClick={(e) => handleTriggerClick(e, "models")}
-                    aria-expanded={activeDropdown === "models"}
-                    className={`flex items-center justify-between gap-6 px-4 h-[38px] min-w-[136px] uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                  <span>Models</span>
+                  <ChevronDown
+                    size={11}
+                    className={`transition-transform duration-200 ${
                       activeDropdown === "models"
-                        ? "bg-[#141414] text-white"
-                        : "text-[#d4d4d4] hover:bg-[#111111] hover:text-white"
+                        ? "rotate-180 text-[#75bf00]"
+                        : "text-[#888]"
                     }`}
+                  />
+                </button>
+
+                {activeDropdown === "models" && (
+                  <div
+                    className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
+                    onMouseEnter={() => handleMouseEnter("models")}
+                    onMouseLeave={handleMouseLeave}
                   >
-                    <span>MODELS</span>
-                    <ChevronDown
-                      size={11}
-                      className={`transition-transform duration-200 ${
-                        activeDropdown === "models" ? "rotate-180 text-white" : "text-[#666]"
-                      }`}
-                    />
-                  </button>
+                    <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
 
-                  {activeDropdown === "models" && (
-                    <div
-                      className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
-                      onMouseEnter={() => handleMouseEnter("models")}
-                      onMouseLeave={handleMouseLeave}
-                    >
-                      <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
-
-                      <div className="w-[min(640px,94vw)] border border-[#262626] bg-[#0a0a0a] shadow-2xl text-left font-sans tracking-normal normal-case grid grid-cols-1 sm:grid-cols-2 whitespace-normal">
-                        {MODELS.map((model, i) => {
-                          const Icon = model.icon;
-                          return (
-                            <Link
-                              key={model.title}
-                              href={model.href}
-                              onClick={handleItemClick}
-                              className={`relative min-h-[140px] p-5 hover:bg-[#141414] cursor-pointer transition-colors group flex flex-col gap-3 ${
-                                i % 2 === 0 ? "sm:border-r border-[#222]" : ""
-                              } ${i < 2 ? "border-b border-[#222]" : ""}`}
-                            >
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                  <div className="flex items-center justify-center border border-[#2a2a2a] bg-[#000] p-1.5 text-[#C8C7BA] group-hover:border-[#444] transition-colors">
-                                    <Icon size={14} />
-                                  </div>
-                                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#777]">
-                                    {model.experiment}
-                                  </span>
-                                </div>
-                                <ArrowUpRight
-                                  size={15}
-                                  className="text-white opacity-0 group-hover:opacity-100 transition-opacity"
-                                />
-                              </div>
-                              <div className="flex flex-col gap-1 mt-auto relative z-10">
-                                <div className="flex items-center gap-2">
-                                  <div className="font-mono font-semibold text-[13px] text-white tracking-tight">
-                                    {model.title}
-                                  </div>
-                                  <span className="text-[11px] text-[#888] font-medium">
-                                    {model.tag}
-                                  </span>
-                                </div>
-                                <div className="text-[12px] text-[#999] group-hover:text-[#ccc] transition-colors leading-snug pr-2">
-                                  {model.desc}
-                                </div>
-                              </div>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Infrastructure Boxed Dropdown */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => handleMouseEnter("infrastructure")}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <button
-                    type="button"
-                    onClick={(e) => handleTriggerClick(e, "infrastructure")}
-                    aria-expanded={activeDropdown === "infrastructure"}
-                    className={`flex items-center justify-between gap-6 px-4 h-[38px] min-w-[164px] uppercase transition-colors cursor-pointer whitespace-nowrap ${
-                      activeDropdown === "infrastructure"
-                        ? "bg-[#141414] text-white"
-                        : "text-[#d4d4d4] hover:bg-[#111111] hover:text-white"
-                    }`}
-                  >
-                    <span>INFRASTRUCTURE</span>
-                    <ChevronDown
-                      size={11}
-                      className={`transition-transform duration-200 ${
-                        activeDropdown === "infrastructure"
-                          ? "rotate-180 text-white"
-                          : "text-[#666]"
-                      }`}
-                    />
-                  </button>
-
-                  {activeDropdown === "infrastructure" && (
-                    <div
-                      className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
-                      onMouseEnter={() => handleMouseEnter("infrastructure")}
-                      onMouseLeave={handleMouseLeave}
-                    >
-                      <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
-
-                      <div className="w-[min(720px,94vw)] border border-[#262626] bg-[#0a0a0a] shadow-2xl text-left font-sans tracking-normal normal-case grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 whitespace-normal">
-                        {INFRASTRUCTURE.map((item, i) => (
+                    <div className="w-[min(640px,94vw)] border border-dashed border-[#333] bg-[#151515] shadow-2xl text-left font-sans normal-case tracking-tight grid grid-cols-1 sm:grid-cols-2 whitespace-normal">
+                      {MODELS.map((model, i) => {
+                        const Icon = model.icon;
+                        return (
                           <Link
-                            key={item.title}
-                            href={item.href}
+                            key={model.title}
+                            href={model.href}
                             onClick={handleItemClick}
-                            className={`relative min-h-[136px] p-5 hover:bg-[#141414] cursor-pointer transition-colors group flex flex-col gap-3 ${
-                              i % 3 !== 2 ? "md:border-r border-[#222]" : ""
-                            } ${i < 3 ? "border-b border-[#222]" : ""}`}
+                            className={`relative min-h-[144px] p-5 hover:bg-[#1a1a1a] cursor-pointer transition-colors group flex flex-col gap-3 ${
+                              i % 2 === 0 ? "sm:border-r border-dashed border-[#333]" : ""
+                            } ${i < 2 ? "border-b border-dashed border-[#333]" : ""}`}
                           >
-                            <div className="flex items-center justify-center w-8 h-8 border border-[#2a2a2a] bg-[#000] group-hover:border-[#444] transition-colors">
-                              {item.icon}
-                            </div>
-                            <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity">
-                              <ArrowUpRight size={15} className="text-white" />
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <div className="flex items-center justify-center border border-dashed border-[#333] bg-[#0a0a0a] p-1.5 rounded-sm group-hover:border-[#555] transition-colors text-[#C8C7BA]">
+                                  <Icon size={14} />
+                                </div>
+                                <span className="text-[11px] font-mono uppercase tracking-wider text-[#888]">
+                                  {model.experiment}
+                                </span>
+                              </div>
+                              <ArrowUpRight
+                                size={16}
+                                className="text-[#75bf00] opacity-0 group-hover:opacity-100 transition-opacity"
+                              />
                             </div>
                             <div className="flex flex-col gap-1 mt-auto relative z-10">
-                              <div className="font-mono font-medium text-[13px] text-white tracking-tight">
-                                {item.title}
+                              <div className="flex items-center gap-2">
+                                <div className="font-semibold text-[14px] text-[#F0EFE2] tracking-tight w-fit px-1 -ml-1 group-hover:bg-[#75bf00] group-hover:text-black transition-colors">
+                                  {model.title}
+                                </div>
+                                <span className="text-[11px] text-[#75bf00] font-medium">
+                                  {model.tag}
+                                </span>
                               </div>
-                              <div className="text-[12px] text-[#999] group-hover:text-[#ccc] transition-colors leading-snug pr-2">
-                                {item.desc}
+                              <div className="text-[12px] text-[#C8C7BA] group-hover:text-[#e5e5e5] transition-colors leading-snug pr-2">
+                                {model.desc}
                               </div>
                             </div>
                           </Link>
-                        ))}
-                      </div>
+                        );
+                      })}
                     </div>
-                  )}
-                </div>
-
-                {/* Safety Boxed Link */}
-                <Link
-                  href="/research#safety"
-                  className="flex items-center justify-between gap-6 px-4 h-[38px] min-w-[120px] uppercase text-[#d4d4d4] hover:bg-[#111111] hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <span>SAFETY</span>
-                </Link>
+                  </div>
+                )}
               </div>
+
+              {/* Infrastructure dropdown (Hover + Click) */}
+              <div
+                className="relative -ml-px"
+                onMouseEnter={() => handleMouseEnter("infrastructure")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => handleTriggerClick(e, "infrastructure")}
+                  aria-expanded={activeDropdown === "infrastructure"}
+                  className={`h-9 px-3.5 flex items-center gap-2 border border-[#2a2a2a] transition-colors cursor-pointer whitespace-nowrap ${
+                    activeDropdown === "infrastructure"
+                      ? "bg-[#222222] text-[#F0EFE2]"
+                      : "bg-[#1a1a1a]/75 text-[#d4d3c7] hover:bg-[#222222] hover:text-[#F0EFE2]"
+                  }`}
+                >
+                  <span>Infrastructure</span>
+                  <ChevronDown
+                    size={11}
+                    className={`transition-transform duration-200 ${
+                      activeDropdown === "infrastructure"
+                        ? "rotate-180 text-[#75bf00]"
+                        : "text-[#888]"
+                    }`}
+                  />
+                </button>
+
+                {activeDropdown === "infrastructure" && (
+                  <div
+                    className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
+                    onMouseEnter={() => handleMouseEnter("infrastructure")}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
+
+                    <div className="w-[min(720px,94vw)] border border-dashed border-[#333] bg-[#151515] shadow-2xl text-left font-sans normal-case tracking-tight grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 whitespace-normal">
+                      {INFRASTRUCTURE.map((item, i) => (
+                        <Link
+                          key={item.title}
+                          href={item.href}
+                          onClick={handleItemClick}
+                          className={`relative min-h-[140px] p-5 hover:bg-[#1a1a1a] cursor-pointer transition-colors group flex flex-col gap-3 ${
+                            i % 3 !== 2 ? "md:border-r border-dashed border-[#333]" : ""
+                          } ${i < 3 ? "border-b border-dashed border-[#333]" : ""}`}
+                        >
+                          <div className="flex items-center justify-center w-8 h-8 border border-dashed border-[#333] bg-[#0a0a0a] rounded-sm group-hover:border-[#555] transition-colors">
+                            {item.icon}
+                          </div>
+                          <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <ArrowUpRight size={16} className="text-[#75bf00]" />
+                          </div>
+                          <div className="flex flex-col gap-1 mt-auto relative z-10">
+                            <div className="font-medium text-[14px] text-[#F0EFE2] tracking-tight w-fit px-1 -ml-1 group-hover:bg-[#75bf00] group-hover:text-black transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-[12px] text-[#C8C7BA] group-hover:text-[#e5e5e5] transition-colors leading-snug pr-2">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/research"
+                className="-ml-px h-9 px-3.5 flex items-center border border-[#2a2a2a] bg-[#1a1a1a]/75 text-[#d4d3c7] hover:bg-[#222222] hover:text-[#F0EFE2] transition-colors whitespace-nowrap"
+              >
+                Research
+              </Link>
+            </nav>
+          </div>
+
+          {/* Right: Lab Links & Actions (No theme toggle) */}
+          <div className="flex items-center gap-3 xl:gap-5 shrink-0 whitespace-nowrap">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-5 font-mono text-[11px] tracking-[0.06em] uppercase text-[#C8C7BA]">
+              <Link
+                href="/research#safety"
+                className="hover:text-[#F0EFE2] transition-colors whitespace-nowrap"
+              >
+                Safety
+              </Link>
+
+              <Link
+                href="/horos"
+                className="hover:text-[#F0EFE2] transition-colors whitespace-nowrap flex items-center gap-1.5"
+              >
+                <span>HOROS</span>
+                <span className="bg-[#2a2a2a] text-[#F0EFE2] text-[9px] font-medium px-1.5 py-0.5 leading-none tracking-wider">
+                  LAB
+                </span>
+              </Link>
+
+              <Link
+                href="#contact"
+                className="hover:text-[#F0EFE2] transition-colors whitespace-nowrap"
+              >
+                Contact
+              </Link>
             </div>
 
-            {/* Right: Inline Links & Sharp Action Buttons (No Theme Toggle) */}
-            <div className="flex items-center gap-5 lg:gap-6 shrink-0 whitespace-nowrap">
-              <nav className="hidden lg:flex items-center gap-5 xl:gap-6 uppercase text-[#d4d4d4]">
-                <Link
-                  href="/research"
-                  className="transition-colors hover:text-white whitespace-nowrap"
-                >
-                  RESEARCH
-                </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleSignUpClick}
+                className="hidden sm:flex items-center justify-center border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] px-3.5 h-8 rounded-none transition-colors cursor-pointer font-mono text-[11px] tracking-[0.06em] uppercase whitespace-nowrap"
+              >
+                <span>Early Access</span>
+              </button>
 
-                <Link
-                  href="/horos"
-                  className="transition-colors hover:text-white whitespace-nowrap flex items-center gap-1.5"
-                >
-                  <span>HOROS</span>
-                  <span className="border border-[#333] bg-[#141414] text-[#ccc] text-[9px] font-medium px-1.5 py-0.5 leading-none tracking-[0.06em]">
-                    LAB
-                  </span>
-                </Link>
+              <a
+                href="https://cal.com/vegito"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-4 h-8 rounded-none transition-colors cursor-pointer text-[11px] tracking-[0.06em] uppercase whitespace-nowrap"
+              >
+                <span>Partner</span>
+                <ArrowRight size={12} strokeWidth={2.2} />
+              </a>
 
-                <Link
-                  href="#contact"
-                  className="transition-colors hover:text-white whitespace-nowrap"
-                >
-                  CONTACT
-                </Link>
-              </nav>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleSignUpClick}
-                  className="hidden sm:flex items-center justify-center border border-[#333333] bg-[#0a0a0a] hover:border-[#555555] hover:bg-[#141414] text-white px-4 h-[34px] rounded-none transition-colors cursor-pointer text-[11px] font-mono uppercase tracking-[0.08em] whitespace-nowrap"
-                >
-                  <span>EARLY ACCESS</span>
-                </button>
-
-                <a
-                  href="https://cal.com/vegito"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1 bg-white hover:bg-[#e5e5e5] text-black font-semibold px-4 h-[34px] rounded-none transition-colors cursor-pointer text-[11px] font-mono uppercase tracking-[0.08em] whitespace-nowrap"
-                >
-                  <span>PARTNER</span>
-                  <ChevronRight size={12} strokeWidth={2.5} />
-                </a>
-
-                {/* Mobile Hamburger Menu Button */}
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden p-1.5 text-[#aaa] hover:text-white bg-[#0a0a0a] border border-[#2a2a2a] rounded-none cursor-pointer ml-1"
-                  aria-label="Toggle navigation menu"
-                >
-                  {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
-                </button>
-              </div>
+              {/* Mobile Hamburger Menu Button */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-1.5 text-[#aaa] hover:text-[#F0EFE2] bg-[#1c1c1c] border border-[#2a2a2a] rounded-none cursor-pointer ml-1"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+              </button>
             </div>
           </div>
         </div>
 
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-b border-[#222222] bg-[#050505] px-4 py-4 space-y-3 font-mono tracking-[0.06em] text-xs uppercase max-h-[80vh] overflow-y-auto">
+          <div className="lg:hidden border-b border-[#282828] bg-[#141414] px-4 py-4 space-y-3 font-sans tracking-tight text-sm font-medium max-h-[80vh] overflow-y-auto">
             <div className="flex flex-col space-y-2.5">
               {/* Mobile Models Accordion */}
               <div>
                 <button
                   type="button"
                   onClick={() => setMobileModelsOpen(!mobileModelsOpen)}
-                  className="w-full flex items-center justify-between py-2 text-[#d4d4d4] hover:text-white font-medium cursor-pointer"
+                  className="w-full flex items-center justify-between py-2 text-[#C8C7BA] hover:text-[#F0EFE2] font-semibold cursor-pointer"
                 >
-                  <span>MODELS</span>
+                  <span>Models</span>
                   <ChevronDown
                     size={14}
                     className={`transition-transform duration-200 ${
-                      mobileModelsOpen ? "rotate-180 text-white" : "text-[#666]"
+                      mobileModelsOpen ? "rotate-180 text-[#75bf00]" : ""
                     }`}
                   />
                 </button>
                 {mobileModelsOpen && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-[#222] my-1 normal-case tracking-normal font-sans">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
                     {MODELS.map((model) => (
                       <Link
                         key={model.title}
                         href={model.href}
                         onClick={handleItemClick}
-                        className="py-1.5 px-2 text-xs text-[#a0a0a0] hover:text-white hover:bg-[#111] flex items-center justify-between"
+                        className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
                       >
                         <span>
                           {model.title}{" "}
@@ -525,24 +524,24 @@ export function LandingNavbar({
                 <button
                   type="button"
                   onClick={() => setMobileInfraOpen(!mobileInfraOpen)}
-                  className="w-full flex items-center justify-between py-2 text-[#d4d4d4] hover:text-white font-medium cursor-pointer"
+                  className="w-full flex items-center justify-between py-2 text-[#C8C7BA] hover:text-[#F0EFE2] font-semibold cursor-pointer"
                 >
-                  <span>INFRASTRUCTURE</span>
+                  <span>Infrastructure</span>
                   <ChevronDown
                     size={14}
                     className={`transition-transform duration-200 ${
-                      mobileInfraOpen ? "rotate-180 text-white" : "text-[#666]"
+                      mobileInfraOpen ? "rotate-180 text-[#75bf00]" : ""
                     }`}
                   />
                 </button>
                 {mobileInfraOpen && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-[#222] my-1 normal-case tracking-normal font-sans">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
                     {INFRASTRUCTURE.map((item) => (
                       <Link
                         key={item.title}
                         href={item.href}
                         onClick={handleItemClick}
-                        className="py-1.5 px-2 text-xs text-[#a0a0a0] hover:text-white hover:bg-[#111] flex items-center justify-between"
+                        className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
                       >
                         <span>{item.title}</span>
                         <ArrowUpRight size={12} className="text-[#555]" />
@@ -553,35 +552,35 @@ export function LandingNavbar({
               </div>
 
               <Link
-                href="/research#safety"
-                onClick={handleItemClick}
-                className="py-1.5 text-[#d4d4d4] hover:text-white"
-              >
-                SAFETY
-              </Link>
-              <Link
                 href="/research"
                 onClick={handleItemClick}
-                className="py-1.5 text-[#d4d4d4] hover:text-white"
+                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2]"
               >
-                RESEARCH
+                Research
+              </Link>
+              <Link
+                href="/research#safety"
+                onClick={handleItemClick}
+                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2]"
+              >
+                Safety
               </Link>
               <Link
                 href="/horos"
                 onClick={handleItemClick}
-                className="py-1.5 text-[#d4d4d4] hover:text-white flex items-center justify-between"
+                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2] flex items-center justify-between"
               >
                 <span>HOROS</span>
-                <span className="border border-[#333] bg-[#141414] text-[#ccc] text-[9px] font-medium px-1.5 py-0.5 leading-none">
+                <span className="bg-[#C3C2B6] text-black text-[9px] font-medium px-1.5 py-0.2 rounded-xs">
                   LAB
                 </span>
               </Link>
               <Link
                 href="#contact"
                 onClick={handleItemClick}
-                className="py-1.5 text-[#d4d4d4] hover:text-white"
+                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2]"
               >
-                CONTACT
+                Contact
               </Link>
 
               <div className="pt-3 border-t border-[#222] flex gap-2">
@@ -591,19 +590,18 @@ export function LandingNavbar({
                     handleItemClick();
                     handleSignUpClick();
                   }}
-                  className="flex-1 py-2.5 text-center bg-[#0a0a0a] border border-[#333] text-white rounded-none font-semibold cursor-pointer flex items-center justify-center"
+                  className="flex-1 py-2 text-center bg-[#1e1e1e] border border-[#333] text-[#F0EFE2] rounded-none font-semibold cursor-pointer flex items-center justify-center"
                 >
-                  EARLY ACCESS
+                  Early Access
                 </button>
                 <a
                   href="https://cal.com/vegito"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleItemClick}
-                  className="flex-1 py-2.5 text-center bg-white hover:bg-[#e5e5e5] text-black font-semibold rounded-none cursor-pointer flex items-center justify-center gap-1"
+                  className="flex-1 py-2 text-center bg-[#75bf00] hover:bg-[#86dc00] text-black font-extrabold rounded-none cursor-pointer flex items-center justify-center"
                 >
-                  <span>PARTNER</span>
-                  <ChevronRight size={12} strokeWidth={2.5} />
+                  Partner
                 </a>
               </div>
             </div>
