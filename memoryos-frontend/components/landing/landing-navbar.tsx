@@ -112,7 +112,7 @@ export function LandingNavbar({
   onOpenFoundingCohort,
   dark = true,
 }: LandingNavbarProps) {
-  const [activeDropdown, setActiveDropdown] = useState<"models" | "infrastructure" | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<"models" | "infrastructure" | "research" | null>(null);
   const [isPinned, setIsPinned] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileModelsOpen, setMobileModelsOpen] = useState(false);
@@ -170,7 +170,7 @@ export function LandingNavbar({
     };
   }, []);
 
-  const handleMouseEnter = (menu: "models" | "infrastructure") => {
+  const handleMouseEnter = (menu: "models" | "infrastructure" | "research") => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
@@ -188,7 +188,10 @@ export function LandingNavbar({
     }, 180);
   };
 
-  const handleTriggerClick = (e: React.MouseEvent, menu: "models" | "infrastructure") => {
+  const handleTriggerClick = (
+    e: React.MouseEvent,
+    menu: "models" | "infrastructure" | "research"
+  ) => {
     e.stopPropagation();
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
@@ -669,13 +672,280 @@ export function LandingNavbar({
                 )}
               </div>
 
-              <Link
-                href="/research"
-                className="h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white rounded-none transition-colors whitespace-nowrap"
+              {/* Research dropdown (Hover + Click) */}
+              <div
+                onMouseEnter={() => handleMouseEnter("research")}
+                onMouseLeave={handleMouseLeave}
               >
-                <span className="font-medium">Research</span>
-                <ArrowUpRight size={12} strokeWidth={1.75} className="text-[#9a9a92] shrink-0" />
-              </Link>
+                <button
+                  type="button"
+                  onClick={(e) => handleTriggerClick(e, "research")}
+                  aria-expanded={activeDropdown === "research"}
+                  className={`h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                    activeDropdown === "research"
+                      ? "bg-[#2a2a2a] text-white"
+                      : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
+                  }`}
+                >
+                  <span className="font-medium">Research</span>
+                  <ChevronDown
+                    size={12}
+                    strokeWidth={1.75}
+                    className={`transition-transform duration-200 shrink-0 ${
+                      activeDropdown === "research"
+                        ? "rotate-180 text-[#F0EFE2]"
+                        : "text-[#9a9a92]"
+                    }`}
+                  />
+                </button>
+
+                {activeDropdown === "research" && (
+                  <div
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-[#262626] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    onMouseEnter={() => handleMouseEnter("research")}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                      {/* Column 1: Featured Visual Card */}
+                      <Link
+                        href="/research"
+                        onClick={handleItemClick}
+                        className="group relative min-h-[240px] p-5 flex flex-col justify-end overflow-hidden border border-white/10 bg-[#0b110d]"
+                      >
+                        <img
+                          src="/images/horos-models-card-bg.jpg"
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                        <div className="relative z-10">
+                          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
+                            HOROS RESEARCH
+                          </div>
+                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
+                            Build the science before scaling the model.
+                          </div>
+                          <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                            <span>Read Research Thesis</span>
+                            <ArrowRight
+                              size={12}
+                              className="transition-transform group-hover:translate-x-0.5"
+                            />
+                          </div>
+                        </div>
+                      </Link>
+
+                      {/* Column 2: Initial Experiments */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Initial Experiments
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/research#manifold"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Globe
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                MANIFOLD-001
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Consistent 3D spatial reconstruction on held-out environments.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#impulse"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Bot
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                IMPULSE-001
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Cross-environment robotic skill generalization and embodiment transfer.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#probe-1"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Activity
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                PROBE-1-001
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Predicting humanoid contact failure and slip risk before execution.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#aeroprobe-1"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Wind
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                AEROPROBE-1-001
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Generalizing aerodynamic flow fields and lift/drag across airfoils.
+                              </span>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Column 3: Research Fabric */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Research Fabric
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/research#fabric"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Layers
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Frontier Research Fabric
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Model, data, training, post-training, and test-time reasoning research.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#world-compute"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Cpu
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                World &amp; Compute Research
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Spatial, temporal, simulation, physical AI, and hardware placement.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#autonomous"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <GitBranch
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Autonomous Research
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Hypothesis, implementation, controlled experiment, and causal analysis.
+                              </span>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Column 4: Rigor & Reproducibility */}
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
+                          Rigor &amp; Reproducibility
+                        </div>
+                        <div className="flex flex-col gap-5">
+                          <Link
+                            href="/research#evaluation"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <ShieldCheck
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Evaluation Principles
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Held-out generalization, calibrated uncertainty, and sim/real split.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#reproducibility"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Box
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
+                                Data &amp; Reproducibility
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Immutable dataset manifests, experiment contracts, and provenance.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/research#roadmap"
+                            onClick={handleItemClick}
+                            className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] hover:text-white transition-colors pt-1"
+                          >
+                            <span>View Research Roadmap</span>
+                            <ArrowRight
+                              size={12}
+                              className="transition-transform group-hover:translate-x-0.5"
+                            />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </nav>
           </div>
 
