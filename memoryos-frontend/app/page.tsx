@@ -8,7 +8,6 @@ import { LandingHero } from "@/components/landing/landing-hero";
 import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
-import { ModelApisSection } from "@/components/landing/model-apis-section";
 import { HardwareDeploymentSection } from "@/components/landing/hardware-deployment-section";
 import { DeploymentOptionsSection } from "@/components/landing/deployment-options-section";
 import { SupportedStackSection } from "@/components/landing/supported-stack-section";
@@ -261,11 +260,6 @@ export default function Home() {
 
         {/* 4. MANIFOLD Spatial World Model Showcase */}
         <ManifoldShowcaseSection />
-
-        
-          <div className="w-full relative z-20"><SectionDivider position="top" /></div>
-          {/* 4. Model APIs & Build Your Own Stack Section */}
-        <ModelApisSection dark={true} />
 
         
           <div className="w-full relative z-20"><SectionDivider position="top" /></div>
