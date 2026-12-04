@@ -2722,3 +2722,63 @@ html[data-theme="light"] .horos-landing-root footer [aria-pressed="true"] svg {
   background-color: #151515 !important;
   color: #ffffff !important;
 }
+
+/* Research article (/research/probe-1) light mode support */
+html[data-theme="light"] .horos-research-article {
+  background-color: #f6f6f3 !important;
+  color: #151515 !important;
+}
+
+html[data-theme="light"] .horos-research-article .probe1-mecha-banner {
+  --probe1-banner-bg: #f6f6f3 !important;
+  background-color: #f6f6f3 !important;
+}
+
+html[data-theme="light"] .horos-research-article .probe1-mecha-banner img {
+  filter: invert(1) hue-rotate(180deg) contrast(1.18) saturate(1.15);
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .horos-research-article [class*="bg-[#0b0b0b]"],
+html[data-theme="light"] .horos-research-article [class*="bg-[#121212]"],
+html[data-theme="light"] .horos-research-article [class*="bg-[#151515]"]:not(.probe1-mecha-banner) {
+  background-color: #ffffff !important;
+  color: #151515 !important;
+}
+
+html[data-theme="light"] .horos-research-article h1,
+html[data-theme="light"] .horos-research-article h2,
+html[data-theme="light"] .horos-research-article h3,
+html[data-theme="light"] .horos-research-article h4,
+html[data-theme="light"] .horos-research-article strong,
+html[data-theme="light"] .horos-research-article code,
+html[data-theme="light"] .horos-research-article .text-\[\#FFFFFF\],
+html[data-theme="light"] .horos-research-article .text-white,
+html[data-theme="light"] .horos-research-article .text-white\/75 {
+  color: #151515 !important;
+}
+
+html[data-theme="light"] .horos-research-article p,
+html[data-theme="light"] .horos-research-article pre,
+html[data-theme="light"] .horos-research-article .text-\[\#888\],
+html[data-theme="light"] .horos-research-article .text-\[\#6f6f68\],
+html[data-theme="light"] .horos-research-article .text-\[\#d6d6ce\] {
+  color: #44443e !important;
+}
+
+html[data-theme="light"] .horos-research-article [class*="border-white/"] {
+  border-color: rgba(21, 21, 21, 0.14) !important;
+}
+
+html[data-theme="light"] .horos-research-article button.bg-white {
+  background-color: #151515 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .horos-research-article svg line[stroke="rgba(255,255,255,0.06)"] {
+  stroke: rgba(21, 21, 21, 0.08) !important;
+}
+
+html[data-theme="light"] .horos-research-article svg text[fill="#ffffff"] {
+  fill: #151515 !important;
+}

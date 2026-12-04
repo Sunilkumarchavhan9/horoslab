@@ -103,27 +103,38 @@ function LinkedInBrandIcon({ className = "w-3.5 h-3.5" }: { className?: string }
 /** Static Thermal Rainbow Heatmap Cybernetic Mecha Banner (No Animation) */
 function StaticHeatmapMechaBanner() {
   return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#151515] mt-1">
+    <div
+      className="probe1-mecha-banner relative aspect-[16/9] w-full overflow-hidden bg-[#151515] mt-1"
+      style={{ ["--probe1-banner-bg" as string]: "#151515" }}
+    >
       <img
         src="/images/probe1/probe1-mecha-hero.jpg"
         alt="PROBE-1 Transformers Mecha Particle Mesh"
         className="w-full h-full object-cover object-center mix-blend-screen contrast-110"
       />
-      {/* Seamless #151515 edge & bottom integration (no hard image box) */}
+      {/* Seamless #151515 (dark) / #f6f6f3 (light) edge integration (no hard image box) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#151515] via-transparent to-[#151515]/75"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#151515] via-transparent to-[#151515]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
+        className="probe1-banner-fade absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 75% 75% at 50% 48%, transparent 50%, #151515 100%)",
+            "linear-gradient(to top, var(--probe1-banner-bg) 0%, transparent 48%, color-mix(in srgb, var(--probe1-banner-bg) 75%, transparent) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="probe1-banner-fade absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(to right, var(--probe1-banner-bg) 0%, transparent 24%, transparent 76%, var(--probe1-banner-bg) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="probe1-banner-fade absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 75% at 50% 48%, transparent 50%, var(--probe1-banner-bg) 100%)",
         }}
       />
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-end text-center pb-7 px-6">
@@ -955,7 +966,7 @@ export default function Probe1ResearchPage() {
     <div className="horos-landing-root min-h-screen bg-[#151515] text-[#FFFFFF] font-sans">
       <LandingNavbar dark={true} />
 
-      <main className="pt-[108px] pb-16">
+      <main className="horos-research-article pt-[108px] pb-16">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="lg:pl-[210px]">
             <div className="max-w-[680px] flex flex-col gap-4">
