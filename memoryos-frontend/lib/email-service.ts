@@ -49,12 +49,39 @@ function recordSignupToFile(record: {
 }
 
 // 2. Real-Time Team Webhook (Slack / Discord)
-async function triggerSignupWebhook(record: { email: string; name?: string; provider: string; timestamp: string }) {
+async function triggerSignupWebhook(record: {
+  email: string;
+  name?: string;
+  provider: string;
+  timestamp: string;
+  organization?: string;
+  website?: string;
+  details?: string;
+}) {
   const webhookUrl = process.env.SIGNUP_ALERT_WEBHOOK_URL;
   if (!webhookUrl) return;
 
   try {
-    const text = `🚀 *New HOROS Signup Registered*\n• *Email:* \`${record.email}\`\n• *Name:* ${record.name || "N/A"}\n• *Provider:* \`${record.provider}\`\n• *Time:* ${record.timestamp}`;
+    const lines = [
+      record.provider === "partner_inquiry"
+        ? "**New HOROS Partner Inquiry**"
+        : "**New HOROS Signup Registered**",
+      `• **Email:** \`${record.email}\``,
+      `• **Name:** ${record.name || "N/A"}`,
+    ];
+    if (record.organization) {
+      lines.push(`• **Lab / Organization:** ${record.organization}`);
+    }
+    if (record.website) {
+      lines.push(`• **Website:** ${record.website}`);
+    }
+    if (record.details) {
+      lines.push(`• **Collaboration:** ${record.details.slice(0, 600)}`);
+    }
+    lines.push(`• **Source:** \`${record.provider}\``);
+    lines.push(`• **Time:** ${record.timestamp}`);
+
+    const text = lines.join("\n");
     await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -314,11 +341,14 @@ export async function sendPartnerInquiryEmail(
 
   recordPartnerInquiryToFile({ ...params, timestamp });
 
-  void triggerSignupWebhook({
+  await triggerSignupWebhook({
     email: params.workEmail,
     name: fullName || params.organization || undefined,
     provider: "partner_inquiry",
     timestamp,
+    organization: params.organization,
+    website: params.website,
+    details: params.details,
   });
 
   const subject = `HOROS Partner Inquiry: ${params.organization || fullName || params.workEmail}`;
