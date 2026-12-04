@@ -192,6 +192,7 @@ export function LandingFooter() {
                 >
                   <button
                     type="button"
+                    aria-pressed={themeMode === "system"}
                     onClick={() => setThemeMode("system")}
                     aria-label="System theme"
                     className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "system"
@@ -203,6 +204,7 @@ export function LandingFooter() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={themeMode === "light"}
                     onClick={() => setThemeMode("light")}
                     aria-label="Light theme"
                     className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "light"
@@ -214,6 +216,7 @@ export function LandingFooter() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={themeMode === "dark"}
                     onClick={() => setThemeMode("dark")}
                     aria-label="Dark theme"
                     className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "dark"
