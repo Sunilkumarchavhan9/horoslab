@@ -29,7 +29,7 @@ export function PartnerContactSection() {
             {/* 1. Data, Lineage & Physical Edge Guarantees */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-5">
-                <h2 className="font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
+                <h2 className="group font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
                   <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                     Your data. Your models. Your physical edge.
                   </span>{" "}
@@ -75,7 +75,7 @@ export function PartnerContactSection() {
             {/* 2. Partner / Real-Time Collaboration Form */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-4">
               <div className="lg:col-span-4 flex flex-col gap-2">
-                <div className="inline-flex items-center gap-2 font-sans text-[20px] sm:text-[22px] font-normal text-[#FFFFFF] cursor-default">
+                <div className="group inline-flex items-center gap-2 font-sans text-[20px] sm:text-[22px] font-normal text-[#FFFFFF] cursor-default">
                   <span className="horos-heatmap-hover-text transition-colors duration-300">
                     Work with our team
                   </span>
