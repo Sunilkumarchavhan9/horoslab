@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -101,574 +101,808 @@ function LinkedInBrandIcon({ className = "w-3.5 h-3.5" }: { className?: string }
   );
 }
 
-/** Hero Real-Time Tactile & Friction-Cone Heatmap Field */
-function LiveProbeHeroHeatmap() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let rafId = 0;
-    let t = 0;
-    const palette = [
-      [59, 130, 246],
-      [45, 212, 191],
-      [163, 230, 53],
-      [250, 204, 21],
-      [244, 63, 94],
-    ];
-
-    const draw = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-
-      ctx.fillStyle = "#09090b";
-      ctx.fillRect(0, 0, w, h);
-
-      const cols = 48;
-      const rows = 18;
-      for (let r = 0; r < rows; r++) {
-        ctx.beginPath();
-        const baseY = (r / (rows - 1)) * h;
-        const cIdx = Math.floor((r / rows) * (palette.length - 1));
-        const [cr, cg, cb] = palette[cIdx];
-        ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, 0.52)`;
-        ctx.lineWidth = 1.2 * dpr;
-
-        for (let c = 0; c <= cols; c++) {
-          const nx = c / cols;
-          const x = nx * w;
-          const wave =
-            Math.sin(nx * 8 + t + r * 0.35) * 14 * dpr +
-            Math.cos(nx * 14 - t * 1.3 + r * 0.2) * 7 * dpr;
-          const y = baseY + wave;
-          if (c === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      t += 0.025;
-      rafId = requestAnimationFrame(draw);
-    };
-
-    rafId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
+/** Static Thermal Rainbow Heatmap Cybernetic Mecha Banner (No Animation) */
+function StaticHeatmapMechaBanner() {
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#09090b] mt-1">
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full block"
-        aria-label="Real-time tactile pressure field heatmap"
+      <img
+        src="/images/embodied-humanoid-bg.png"
+        alt="PROBE-1 Cybernetic Humanoid Thermal Heatmap"
+        className="w-full h-full object-cover object-top brightness-110 contrast-125"
+      />
+      {/* Static Thermal Heatmap Rainbow Overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none mix-blend-color opacity-90"
+        style={{
+          background:
+            "linear-gradient(125deg, #2563eb 0%, #06b6d4 22%, #22c55e 45%, #eab308 66%, #f97316 82%, #ef4444 100%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/45"
+        className="absolute inset-0 pointer-events-none mix-blend-screen opacity-25"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 38%, rgba(250,204,21,0.55), rgba(45,212,191,0.25) 45%, rgba(37,99,235,0.35) 85%)",
+        }}
       />
-      <div className="relative z-10 h-full w-full flex flex-col items-center justify-center text-center p-6">
-        <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/75 mb-1.5">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/45"
+      />
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-end text-center pb-7 px-6">
+        <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/75 mb-1">
           PREDICTIVE TACTILE CONTROL BARRIER FUNCTIONS
         </span>
-        <div className="font-mono text-xl sm:text-3xl tracking-[0.16em] uppercase text-[#FFFFFF]">
+        <div className="font-mono text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#FFFFFF]">
           PROBE-1-001
         </div>
       </div>
-      <div className="absolute bottom-0 inset-x-0 h-[2px] horos-heatmap-line opacity-90" />
     </div>
   );
 }
 
-/** Paper Figure: Estimation Accuracy & Conformal Coverage (2-panel UI mirror of estimation_results.png) */
-function LiveEstimationHeatmapUI() {
-  const errItems = [
-    { label: "mu", mae: 0.0088, rmse: 0.0103 },
-    { label: "f_N", mae: 0.0366, rmse: 0.0388 },
-    { label: "f_T", mae: 0.0445, rmse: 0.0462 },
-    { label: "m_o (10g)", mae: 0.49, rmse: 0.63 },
-    { label: "c_o (mm)", mae: 1.43, rmse: 1.53 },
-  ];
+/** Chart 1: Prime-Intellect-Style Dual KPI + SVG Trajectory Chart (Regime D) */
+function RegimeDTrajectorySvgChart() {
+  const [hoverStep, setHoverStep] = useState<number | null>(null);
 
-  const covItems = [
-    { regime: "Regime A", aci: 95.86, split: 96.97 },
-    { regime: "Regime B", aci: 95.58, split: 96.58 },
-    { regime: "Regime C", aci: 95.9, split: 97.05 },
-    { regime: "Regime D", aci: 96.1, split: 97.08 },
-  ];
+  const steps = Array.from({ length: 51 }, (_, s) => {
+    let horosFn = 4.0;
+    if (s >= 27 && s <= 30) {
+      horosFn = 4.0 + ((s - 27) / 3) * 2.64;
+    } else if (s > 30) {
+      horosFn = 6.64 + ((s - 30) / 20) * 0.85;
+    }
+    const baseFn = s <= 30 ? 4.0 : 0.0;
+    return { s, horosFn, baseFn };
+  });
 
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {/* (a) State Estimation Accuracy */}
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase">
-          <span className="text-[#FFFFFF]">
-            (a) Multi-Contact State Estimation (N=100)
-          </span>
-          <span className="text-[#6f6f68]">MAE / RMSE</span>
-        </div>
+  const W = 620;
+  const H = 200;
+  const padL = 44;
+  const padR = 16;
+  const padT = 18;
+  const padB = 28;
+  const pw = W - padL - padR;
+  const ph = H - padT - padB;
 
-        <div className="h-36 flex items-end justify-between gap-3 pt-4 border-b border-white/10 pb-1">
-          {errItems.map((it) => (
-            <div
-              key={it.label}
-              className="flex-1 flex flex-col items-center gap-1 h-full justify-end"
-            >
-              <div className="w-full flex items-end justify-center gap-1 h-full">
-                <div
-                  className="w-3 bg-sky-400/80 transition-all duration-700"
-                  style={{ height: `${Math.max(3, (it.mae / 1.75) * 100)}%` }}
-                  title={`MAE: ${it.mae}`}
-                />
-                <div
-                  className="w-3 bg-amber-400/85 transition-all duration-700"
-                  style={{ height: `${Math.max(4, (it.rmse / 1.75) * 100)}%` }}
-                  title={`RMSE: ${it.rmse}`}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between font-mono text-[9px] text-[#888]">
-          {errItems.map((it) => (
-            <span key={it.label} className="flex-1 text-center">
-              {it.label}
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center gap-4 font-mono text-[9px] text-[#888]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-sky-400" /> Mean Abs. Error
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-amber-400" /> RMSE
-          </span>
-        </div>
-      </div>
+  const toX = (s: number) => padL + (s / 50) * pw;
+  const toY = (fn: number) => padT + ph - (fn / 18) * ph;
 
-      {/* (b) Conformal Uncertainty Coverage */}
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase">
-          <span className="text-[#FFFFFF]">
-            (b) Conformal Coverage Tracking (N=100)
-          </span>
-          <span className="text-rose-400">TARGET 95%</span>
-        </div>
+  const horosPts = steps.map((d) => `${toX(d.s)},${toY(d.horosFn)}`).join(" ");
+  const basePts = steps
+    .filter((d) => d.s <= 31)
+    .map((d) => `${toX(d.s)},${toY(d.baseFn)}`)
+    .join(" ");
 
-        <div className="relative h-36 flex items-end justify-between gap-3 pt-4 border-b border-white/10 pb-1">
-          <div
-            className="absolute inset-x-0 border-t border-dashed border-rose-400/70 pointer-events-none"
-            style={{ bottom: `${((95 - 92) / 7) * 100}%` }}
-          />
-          {covItems.map((c) => (
-            <div
-              key={c.regime}
-              className="flex-1 flex items-end justify-center gap-1 h-full"
-            >
-              <div
-                className="w-3.5 bg-emerald-400/85 transition-all duration-700"
-                style={{ height: `${((c.aci - 92) / 7) * 100}%` }}
-                title={`ACI: ${c.aci}%`}
-              />
-              <div
-                className="w-3.5 bg-violet-400/80 transition-all duration-700"
-                style={{ height: `${((c.split - 92) / 7) * 100}%` }}
-                title={`Split: ${c.split}%`}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between font-mono text-[9px] text-[#888]">
-          {covItems.map((c) => (
-            <span key={c.regime} className="flex-1 text-center">
-              {c.regime}
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center gap-4 font-mono text-[9px] text-[#888]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-emerald-400" /> Adaptive (ACI)
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-violet-400" /> Static Split
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Paper Figure: Controller Comparison (2-panel UI mirror of controller_comparison.png) */
-function LiveControllerComparisonUI() {
-  const dropRates = [
-    { name: "B1: Fixed", rate: 100, color: "bg-slate-400/80" },
-    { name: "B2: Reflex", rate: 100, color: "bg-amber-400/85" },
-    { name: "B3: Flow", rate: 100, color: "bg-sky-400/85" },
-    { name: "B4: CE-MPC", rate: 100, color: "bg-violet-400/85" },
-    { name: "HOROS (Ours)", rate: 0, color: "horos-heatmap-line" },
-  ];
-
-  const regimes = [
-    { name: "Regime A", vals: [30, 30, 50, 30, 50] },
-    { name: "Regime B", vals: [50, 50, 50, 50, 50] },
-    { name: "Regime C", vals: [50, 50, 50, 50, 50] },
-    { name: "Regime D", vals: [30, 30, 30, 30, 50] },
-  ];
-  const colors = [
-    "bg-slate-400/75",
-    "bg-amber-400/85",
-    "bg-sky-400/85",
-    "bg-violet-400/85",
-    "bg-emerald-400",
-  ];
+  const active = hoverStep !== null ? steps[hoverStep] : steps[30];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-4">
-        <div className="font-mono text-[10px] uppercase text-[#FFFFFF]">
-          (a) Grasp Failure Rate in Regime D (N=100)
+    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-5">
+      <div className="flex flex-col gap-1">
+        <div className="font-sans text-[15px] text-[#FFFFFF]">
+          PROBE-1 in Regime D (Coupled Nonstationarity)
         </div>
-        <div className="flex flex-col gap-3">
-          {dropRates.map((d) => (
-            <div key={d.name} className="flex items-center gap-3 font-mono text-[10px]">
-              <span className="w-24 text-[#888] shrink-0">{d.name}</span>
-              <div className="flex-1 h-4 bg-white/5 overflow-hidden flex items-center">
-                {d.rate > 0 && (
-                  <div
-                    className={`h-full ${d.color} transition-all duration-700`}
-                    style={{ width: `${d.rate}%` }}
-                  />
-                )}
-              </div>
-              <span className="w-12 text-right text-[#FFFFFF]">
-                {d.rate.toFixed(1)}%
-              </span>
-            </div>
-          ))}
+        <div className="font-mono text-[10px] text-[#6f6f68]">
+          3,400 Isaac Lab + PhysX 5 trials · N = 100 per cell · 100 Hz QP safety filter
         </div>
       </div>
 
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-4">
-        <div className="font-mono text-[10px] uppercase text-[#FFFFFF]">
-          (b) Survival Horizon Across Regimes A–D (Max = 50)
-        </div>
-        <div className="h-36 flex items-end justify-between gap-3 border-b border-white/10 pb-1">
-          {regimes.map((r) => (
-            <div
-              key={r.name}
-              className="flex-1 flex items-end justify-center gap-0.5 h-full"
-            >
-              {r.vals.map((v, idx) => (
-                <div
-                  key={idx}
-                  className={`w-2 ${colors[idx]} transition-all duration-700`}
-                  style={{ height: `${(v / 55) * 100}%` }}
-                  title={`${r.name}: ${v}/50 steps`}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between font-mono text-[9px] text-[#888]">
-          {regimes.map((r) => (
-            <span key={r.name} className="flex-1 text-center">
-              {r.name}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Paper Figure: 7-Component Ablations (UI mirror of ablation_results.png) */
-function LiveAblationHeatmapUI() {
-  const variants = [
-    { label: "Full System", drop: 0, crush: 0 },
-    { label: "1: No Shear", drop: 1, crush: 0 },
-    { label: "2: No Proprio", drop: 0, crush: 100, note: "Overshoot > 18 N" },
-    { label: "3: No ACI", drop: 0, crush: 0 },
-    { label: "4: No Margin", drop: 0, crush: 0 },
-    { label: "5: No p-CBF", drop: 0, crush: 100, note: "Excessive Clamp" },
-    { label: "6: Lambda=0", drop: 0, crush: 0 },
-    { label: "7: G=0", drop: 0, crush: 0 },
-  ];
-
-  return (
-    <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase">
-        <span className="text-[#FFFFFF]">
-          7-Component Ablation Study: Decoupling Slip vs Crush (N=100)
-        </span>
-        <div className="flex items-center gap-3 text-[#888]">
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 bg-rose-500" /> Drop %
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 bg-violet-500" /> Crush %
-          </span>
-        </div>
-      </div>
-
-      <div className="h-40 flex items-end justify-between gap-2 border-b border-white/10 pb-1 pt-6">
-        {variants.map((v) => (
-          <div
-            key={v.label}
-            className="flex-1 flex flex-col items-center justify-end h-full relative"
-          >
-            {v.note && (
-              <span className="absolute -top-1 font-mono text-[8px] text-violet-300 whitespace-nowrap bg-violet-950/70 border border-violet-400/40 px-1 py-0.5">
-                {v.note}
-              </span>
-            )}
-            <div className="w-full flex items-end justify-center gap-1 h-full">
-              {v.drop > 0 && (
-                <div
-                  className="w-3 bg-rose-500"
-                  style={{ height: `${Math.max(4, v.drop)}%` }}
-                />
-              )}
-              {v.crush > 0 && (
-                <div
-                  className="w-4 bg-violet-500"
-                  style={{ height: `${v.crush * 0.78}%` }}
-                />
-              )}
-              {v.drop === 0 && v.crush === 0 && (
-                <div className="w-3 h-[2px] bg-emerald-400/70" />
-              )}
-            </div>
+      {/* Dual Big KPIs */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+        <div>
+          <div className="font-mono text-2xl sm:text-3xl horos-heatmap-text">
+            0.0%
           </div>
-        ))}
+          <div className="font-mono text-[9.5px] text-[#888] mt-1">
+            Drop &amp; Crush Rate (vs 100% baselines)
+          </div>
+        </div>
+        <div>
+          <div className="font-mono text-2xl sm:text-3xl horos-heatmap-text">
+            0.193 ms
+          </div>
+          <div className="font-mono text-[9.5px] text-[#888] mt-1">
+            Median OSQP Solve (&lt; 10.0 ms limit)
+          </div>
+        </div>
+        <div>
+          <div className="font-mono text-2xl sm:text-3xl text-[#FFFFFF]">
+            96.10%
+          </div>
+          <div className="font-mono text-[9.5px] text-[#888] mt-1">
+            ACI Empirical Coverage (Regime D)
+          </div>
+        </div>
+        <div>
+          <div className="font-mono text-2xl sm:text-3xl text-[#FFFFFF]">
+            30 ms
+          </div>
+          <div className="font-mono text-[9.5px] text-[#888] mt-1">
+            Pre-Collapse Lead Time (Step 27)
+          </div>
+        </div>
       </div>
-      <div className="grid grid-cols-8 gap-1 font-mono text-[8px] text-[#888] text-center">
-        {variants.map((v) => (
-          <span key={v.label} className="truncate">
-            {v.label}
+
+      {/* Labeled SVG Trajectory Chart */}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] text-[#888]">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 text-[#FFFFFF]">
+              <span className="w-3 h-0.5 horos-heatmap-line inline-block" /> HOROS PROBE-1 (F_N)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-0.5 bg-white/40 inline-block" /> Baselines B1–B4 (Drop at Step 30)
+            </span>
+          </div>
+          <span className="text-[#FFFFFF]">
+            Step {active.s}: HOROS {active.horosFn.toFixed(2)} N · Base{" "}
+            {active.baseFn.toFixed(2)} N
           </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Paper Figure: OOD Survival + Live Phase Diagram (2-panel UI mirror of generalization_results.png) */
-function LiveGeneralizationHeatmapUI() {
-  const phaseCanvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = phaseCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let rafId = 0;
-    let t = 0;
-
-    const draw = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-
-      ctx.clearRect(0, 0, w, h);
-      const padL = 32 * dpr;
-      const padR = 12 * dpr;
-      const padT = 14 * dpr;
-      const padB = 22 * dpr;
-      const pw = w - padL - padR;
-      const ph = h - padT - padB;
-
-      // F_max = 18.0 N horizontal dashed line
-      const y18 = padT + ph - (18 / 42) * ph;
-      ctx.strokeStyle = "rgba(244,63,94,0.8)";
-      ctx.setLineDash([4 * dpr, 4 * dpr]);
-      ctx.beginPath();
-      ctx.moveTo(padL, y18);
-      ctx.lineTo(w - padR, y18);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Required force curve F_N = (0.4 * 9.81) / mu across mu in [0.09, 0.65]
-      const grad = ctx.createLinearGradient(padL, 0, w - padR, 0);
-      grad.addColorStop(0, "#f43f5e");
-      grad.addColorStop(0.25, "#facc15");
-      grad.addColorStop(0.55, "#2dd4bf");
-      grad.addColorStop(1, "#3b82f6");
-
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 2 * dpr;
-      ctx.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const mu = 0.095 + (i / 60) * 0.55;
-        const fn = Math.min(42, (0.4 * 9.81) / mu);
-        const x = padL + ((mu - 0.09) / 0.56) * pw;
-        const y = padT + ph - (fn / 42) * ph;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Pulsing markers for Gen-1A (mu=0.12, 32.7N) and mu_min=0.218
-      const pulse = 3.5 + Math.sin(t * 0.08) * 1.2;
-      const x12 = padL + ((0.12 - 0.09) / 0.56) * pw;
-      const y32 = padT + ph - (32.7 / 42) * ph;
-      ctx.fillStyle = "#f43f5e";
-      ctx.beginPath();
-      ctx.arc(x12, y32, pulse * dpr, 0, Math.PI * 2);
-      ctx.fill();
-
-      const x218 = padL + ((0.218 - 0.09) / 0.56) * pw;
-      ctx.fillStyle = "#2dd4bf";
-      ctx.beginPath();
-      ctx.arc(x218, y18, 4 * dpr, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.font = `${Math.round(8.5 * dpr)}px monospace`;
-      ctx.fillStyle = "rgba(244,63,94,0.9)";
-      ctx.fillText("Gen-1A (mu=0.12, 32.7N)", x12 + 6 * dpr, y32 + 3 * dpr);
-      ctx.fillStyle = "rgba(45,212,191,0.95)";
-      ctx.fillText("mu_min=0.218", x218 + 5 * dpr, y18 - 6 * dpr);
-      ctx.fillStyle = "rgba(255,255,255,0.6)";
-      ctx.fillText("Crush Limit 18.0 N", w - padR - 95 * dpr, y18 - 5 * dpr);
-
-      t += 1;
-      rafId = requestAnimationFrame(draw);
-    };
-
-    rafId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  const oodBars = [
-    { name: "Gen-1A", steps: 0, color: "bg-rose-500" },
-    { name: "Gen-1B", steps: 50, color: "bg-emerald-400" },
-    { name: "Gen-2", steps: 48, color: "bg-amber-400" },
-    { name: "Gen-3", steps: 48.9, color: "bg-amber-400" },
-    { name: "Gen-4", steps: 50, color: "bg-sky-400" },
-    { name: "Gen-5", steps: 50, color: "bg-emerald-400" },
-  ];
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-3">
-        <div className="font-mono text-[10px] uppercase text-[#FFFFFF]">
-          (a) OOD Survival Horizon (N=100, Max=50)
         </div>
-        <div className="h-36 flex items-end justify-between gap-2 border-b border-white/10 pb-1">
-          {oodBars.map((b) => (
-            <div
-              key={b.name}
-              className="flex-1 flex flex-col items-center justify-end h-full"
-            >
-              <div
-                className={`w-5 ${b.color} transition-all duration-700`}
-                style={{ height: `${Math.max(2, (b.steps / 55) * 100)}%` }}
-                title={`${b.name}: ${b.steps}/50`}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between font-mono text-[8.5px] text-[#888]">
-          {oodBars.map((b) => (
-            <span key={b.name} className="flex-1 text-center">
-              {b.name}
-            </span>
-          ))}
-        </div>
-      </div>
 
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-2">
-        <div className="font-mono text-[10px] uppercase text-[#FFFFFF]">
-          (b) Analytical Infeasibility Phase Diagram (m=400g)
-        </div>
-        <canvas ref={phaseCanvasRef} className="w-full h-40 block" />
-      </div>
-    </div>
-  );
-}
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full h-auto overflow-visible select-none"
+          onMouseLeave={() => setHoverStep(null)}
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const relX = ((e.clientX - rect.left) / rect.width) * W;
+            const s = Math.round(((relX - padL) / pw) * 50);
+            if (s >= 0 && s <= 50) setHoverStep(s);
+          }}
+        >
+          <defs>
+            <linearGradient id="probeHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="30%" stopColor="#2dd4bf" />
+              <stop offset="55%" stopColor="#a3e635" />
+              <stop offset="78%" stopColor="#facc15" />
+              <stop offset="100%" stopColor="#f43f5e" />
+            </linearGradient>
+          </defs>
 
-/** Paper Figure: Latency Percentiles & Engine Breakdown (2-panel UI mirror of latency_analysis.png) */
-function LiveLatencyHeatmapUI() {
-  const regimes = [
-    { name: "Reg A", p50: 0.19, p95: 0.4, p99: 5.7, max: 8.8 },
-    { name: "Reg B", p50: 0.19, p95: 0.3, p99: 0.45, max: 14.0 },
-    { name: "Reg C", p50: 0.21, p95: 0.35, p99: 0.5, max: 1.1 },
-    { name: "Reg D", p50: 0.19, p95: 4.1, p99: 6.2, max: 9.6 },
-  ];
-
-  const engines = [
-    { name: "C-Level OSQP ADMM", ms: 0.19, color: "bg-emerald-400" },
-    { name: "Sparse CSC Build", ms: 3.9, color: "bg-sky-400" },
-    { name: "Max Observed Step", ms: 9.6, color: "bg-rose-500" },
-  ];
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-3">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase">
-          <span className="text-[#FFFFFF]">(a) Solve Latency Percentiles</span>
-          <span className="text-rose-400">10 MS LIMIT</span>
-        </div>
-        <div className="relative h-36 flex items-end justify-between gap-3 border-b border-white/10 pb-1">
-          <div
-            className="absolute inset-x-0 border-t border-dashed border-rose-400/70 pointer-events-none"
-            style={{ bottom: `${(10 / 16) * 100}%` }}
-          />
-          {regimes.map((r) => (
-            <div
-              key={r.name}
-              className="flex-1 flex items-end justify-center gap-0.5 h-full"
-            >
-              <div className="w-2 bg-emerald-400" style={{ height: `${(r.p50 / 16) * 100}%` }} />
-              <div className="w-2 bg-sky-400" style={{ height: `${(r.p95 / 16) * 100}%` }} />
-              <div className="w-2 bg-amber-400" style={{ height: `${(r.p99 / 16) * 100}%` }} />
-              <div className="w-2 bg-rose-500" style={{ height: `${(r.max / 16) * 100}%` }} />
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between font-mono text-[9px] text-[#888]">
-          {regimes.map((r) => (
-            <span key={r.name} className="flex-1 text-center">
-              {r.name}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col justify-between gap-3">
-        <div className="font-mono text-[10px] uppercase text-[#FFFFFF]">
-          (b) Engine Breakdown (Regime D)
-        </div>
-        <div className="flex flex-col gap-3">
-          {engines.map((e) => (
-            <div key={e.name} className="flex flex-col gap-1 font-mono text-[10px]">
-              <div className="flex justify-between">
-                <span className="text-[#888]">{e.name}</span>
-                <span className="text-[#FFFFFF]">{e.ms.toFixed(2)} ms</span>
-              </div>
-              <div className="h-3 w-full bg-white/5 overflow-hidden">
-                <div
-                  className={`h-full ${e.color}`}
-                  style={{ width: `${(e.ms / 10.5) * 100}%` }}
+          {/* Horizontal Y Grid & Ticks */}
+          {[0, 4.5, 9, 13.5, 18].map((val) => {
+            const y = toY(val);
+            return (
+              <g key={val}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={W - padR}
+                  y2={y}
+                  stroke="rgba(255,255,255,0.08)"
                 />
-              </div>
-            </div>
-          ))}
+                <text
+                  x={padL - 8}
+                  y={y + 3}
+                  textAnchor="end"
+                  fill="#6f6f68"
+                  fontSize="9"
+                  fontFamily="monospace"
+                >
+                  {val}N
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Vertical X Ticks */}
+          {[0, 10, 20, 27, 30, 40, 50].map((s) => {
+            const x = toX(s);
+            return (
+              <g key={s}>
+                <line
+                  x1={x}
+                  y1={padT}
+                  x2={x}
+                  y2={padT + ph}
+                  stroke={
+                    s === 27
+                      ? "rgba(250,204,21,0.35)"
+                      : s === 30
+                        ? "rgba(244,63,94,0.45)"
+                        : "rgba(255,255,255,0.04)"
+                  }
+                  strokeDasharray={s === 27 || s === 30 ? "3 3" : undefined}
+                />
+                <text
+                  x={x}
+                  y={H - 8}
+                  textAnchor="middle"
+                  fill={s === 27 ? "#facc15" : s === 30 ? "#f43f5e" : "#6f6f68"}
+                  fontSize="9"
+                  fontFamily="monospace"
+                >
+                  {s === 27 ? "27 (Alert)" : s === 30 ? "30 (Slip)" : s}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Baseline Drop Curve */}
+          <polyline
+            fill="none"
+            stroke="rgba(255,255,255,0.38)"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            points={basePts}
+          />
+
+          {/* HOROS PROBE-1 Rainbow Heatmap Curve */}
+          <polyline
+            fill="none"
+            stroke="url(#probeHeatGrad)"
+            strokeWidth="2.4"
+            points={horosPts}
+          />
+
+          {/* Interactive Hover Marker */}
+          {hoverStep !== null && (
+            <g>
+              <line
+                x1={toX(active.s)}
+                y1={padT}
+                x2={toX(active.s)}
+                y2={padT + ph}
+                stroke="rgba(255,255,255,0.3)"
+              />
+              <circle
+                cx={toX(active.s)}
+                cy={toY(active.horosFn)}
+                r="4"
+                fill="#FFFFFF"
+              />
+            </g>
+          )}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/** Chart 2: Estimation Error & ACI Coverage (Prime-Intellect-Style Interactive SVG) */
+function EstimationAndAciSvgChart() {
+  const [hoveredRegime, setHoveredRegime] = useState<number | null>(null);
+  const regimes = [
+    { name: "Regime A", aci: 95.86, split: 96.97 },
+    { name: "Regime B", aci: 95.58, split: 96.58 },
+    { name: "Regime C", aci: 95.9, split: 97.05 },
+    { name: "Regime D", aci: 96.1, split: 97.08 },
+  ];
+
+  const W = 620;
+  const H = 190;
+  const padL = 44;
+  const padR = 16;
+  const padT = 18;
+  const padB = 28;
+  const pw = W - padL - padR;
+  const ph = H - padT - padB;
+  const toY = (v: number) => padT + ph - ((v - 92) / 6.5) * ph;
+
+  return (
+    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="font-sans text-[15px] text-[#FFFFFF]">
+            Conformal Uncertainty Coverage Tracking (N = 100)
+          </div>
+          <div className="font-mono text-[10px] text-[#6f6f68]">
+            Adaptive Conformal Inference (ACI) vs Static Split Conformal across Regimes A–D
+          </div>
+        </div>
+        <div className="flex items-center gap-4 font-mono text-[9.5px] text-[#888]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#2dd4bf]" /> Adaptive (ACI)
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#3b82f6]" /> Static Split
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-rose-400">
+            <span className="w-3 h-0.5 border-t border-dashed border-rose-400" /> 95% Target
+          </span>
         </div>
       </div>
+
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
+        <defs>
+          <linearGradient id="aciHeatBar" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="#3b82f6" />
+            <stop offset="50%" stopColor="#2dd4bf" />
+            <stop offset="100%" stopColor="#a3e635" />
+          </linearGradient>
+          <linearGradient id="splitHeatBar" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="#6366f1" />
+            <stop offset="100%" stopColor="#f43f5e" />
+          </linearGradient>
+        </defs>
+
+        {[92, 94, 95, 96, 98].map((v) => {
+          const y = toY(v);
+          return (
+            <g key={v}>
+              <line
+                x1={padL}
+                y1={y}
+                x2={W - padR}
+                y2={y}
+                stroke={v === 95 ? "rgba(244,63,94,0.7)" : "rgba(255,255,255,0.08)"}
+                strokeDasharray={v === 95 ? "4 4" : undefined}
+              />
+              <text
+                x={padL - 8}
+                y={y + 3}
+                textAnchor="end"
+                fill={v === 95 ? "#f43f5e" : "#6f6f68"}
+                fontSize="9"
+                fontFamily="monospace"
+              >
+                {v}%
+              </text>
+            </g>
+          );
+        })}
+
+        {regimes.map((r, i) => {
+          const groupW = pw / regimes.length;
+          const cx = padL + groupW * i + groupW / 2;
+          const yAci = toY(r.aci);
+          const ySplit = toY(r.split);
+          const isHover = hoveredRegime === i;
+          return (
+            <g
+              key={r.name}
+              onMouseEnter={() => setHoveredRegime(i)}
+              onMouseLeave={() => setHoveredRegime(null)}
+              className="cursor-pointer"
+            >
+              <rect
+                x={cx - 24}
+                y={yAci}
+                width={20}
+                height={padT + ph - yAci}
+                fill="url(#aciHeatBar)"
+                opacity={isHover ? 1 : 0.85}
+              />
+              <rect
+                x={cx + 2}
+                y={ySplit}
+                width={20}
+                height={padT + ph - ySplit}
+                fill="url(#splitHeatBar)"
+                opacity={isHover ? 1 : 0.8}
+              />
+              <text
+                x={cx - 14}
+                y={yAci - 5}
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="8.5"
+                fontFamily="monospace"
+              >
+                {r.aci.toFixed(1)}%
+              </text>
+              <text
+                x={cx + 12}
+                y={ySplit - 5}
+                textAnchor="middle"
+                fill="#b5b5ac"
+                fontSize="8.5"
+                fontFamily="monospace"
+              >
+                {r.split.toFixed(1)}%
+              </text>
+              <text
+                x={cx}
+                y={H - 8}
+                textAnchor="middle"
+                fill={isHover ? "#FFFFFF" : "#888"}
+                fontSize="9.5"
+                fontFamily="monospace"
+              >
+                {r.name}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/** Chart 3: Regime D Controller Comparison + 7-Component Ablation SVG Chart */
+function BenchmarkAndAblationSvgChart() {
+  const [mode, setMode] = useState<"regimes" | "ablations">("regimes");
+
+  const regimeRows = [
+    { name: "HOROS PROBE-1", drop: 0, steps: 50 },
+    { name: "B1: Fixed Force", drop: 100, steps: 30 },
+    { name: "B2: Reactive Reflex", drop: 100, steps: 30 },
+    { name: "B3: Flow Policy", drop: 100, steps: 30 },
+    { name: "B4: Deterministic MPC", drop: 100, steps: 30 },
+  ];
+
+  const ablationRows = [
+    { name: "Full PROBE-1", val: 0, note: "0% Drop / 0% Crush" },
+    { name: "1: No Tactile Shear", val: 1, note: "1.0% Drop" },
+    { name: "2: No Proprioception", val: 100, note: "100% Crush (> 18 N)" },
+    { name: "3: No ACI (Static)", val: 0, note: "0% Fail" },
+    { name: "4: No Margin", val: 0, note: "0% Fail" },
+    { name: "5: No Predictive CBF", val: 100, note: "100% Crush (24.2 N)" },
+    { name: "6: Lambda = 0", val: 0, note: "0% Fail" },
+    { name: "7: G = 0", val: 0, note: "0% Fail" },
+  ];
+
+  const W = 620;
+  const H = 200;
+  const padL = 148;
+  const padR = 54;
+  const padT = 16;
+  const padB = 24;
+  const pw = W - padL - padR;
+  const ph = H - padT - padB;
+
+  const activeRows =
+    mode === "regimes"
+      ? regimeRows.map((r) => ({
+          label: r.name,
+          pct: r.drop,
+          rightLabel: `${r.drop.toFixed(1)}% drop (${r.steps}/50)`,
+        }))
+      : ablationRows.map((a) => ({
+          label: a.name,
+          pct: a.val,
+          rightLabel: a.note,
+        }));
+
+  return (
+    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="font-sans text-[15px] text-[#FFFFFF]">
+            {mode === "regimes"
+              ? "Regime D Failure Rate & Survival Comparison (N = 100)"
+              : "7-Component Ablation Failure Rate in Regime D (N = 100)"}
+          </div>
+          <div className="font-mono text-[10px] text-[#6f6f68]">
+            {mode === "regimes"
+              ? "McNemar chi2 = 98.01, Wilcoxon p = 1.52e-23, Cliff's delta = +1.00"
+              : "Decoupling slip prevention from structural anti-crush safety"}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 font-mono text-[10px] uppercase">
+          <button
+            type="button"
+            onClick={() => setMode("regimes")}
+            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+              mode === "regimes"
+                ? "bg-[#FFFFFF] text-[#151515]"
+                : "bg-[#151515] text-[#888] hover:text-[#FFFFFF]"
+            }`}
+          >
+            Regime D
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("ablations")}
+            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+              mode === "ablations"
+                ? "bg-[#FFFFFF] text-[#151515]"
+                : "bg-[#151515] text-[#888] hover:text-[#FFFFFF]"
+            }`}
+          >
+            7-Ablations
+          </button>
+        </div>
+      </div>
+
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
+        <defs>
+          <linearGradient id="failHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#facc15" />
+            <stop offset="50%" stopColor="#fb923c" />
+            <stop offset="100%" stopColor="#f43f5e" />
+          </linearGradient>
+        </defs>
+
+        {[0, 25, 50, 75, 100].map((v) => {
+          const x = padL + (v / 100) * pw;
+          return (
+            <g key={v}>
+              <line
+                x1={x}
+                y1={padT}
+                x2={x}
+                y2={padT + ph}
+                stroke="rgba(255,255,255,0.08)"
+              />
+              <text
+                x={x}
+                y={H - 6}
+                textAnchor="middle"
+                fill="#6f6f68"
+                fontSize="8.5"
+                fontFamily="monospace"
+              >
+                {v}%
+              </text>
+            </g>
+          );
+        })}
+
+        {activeRows.map((row, i) => {
+          const rowH = ph / activeRows.length;
+          const y = padT + i * rowH + rowH * 0.2;
+          const bh = Math.max(8, rowH * 0.6);
+          return (
+            <g key={row.label}>
+              <text
+                x={padL - 8}
+                y={y + bh / 2 + 3}
+                textAnchor="end"
+                fill={row.pct === 0 ? "#2dd4bf" : "#d6d6ce"}
+                fontSize="9.5"
+                fontFamily="monospace"
+              >
+                {row.label}
+              </text>
+              <rect
+                x={padL}
+                y={y}
+                width={pw}
+                height={bh}
+                fill="rgba(255,255,255,0.04)"
+              />
+              {row.pct > 0 && (
+                <rect
+                  x={padL}
+                  y={y}
+                  width={(row.pct / 100) * pw}
+                  height={bh}
+                  fill="url(#failHeatGrad)"
+                />
+              )}
+              <text
+                x={padL + (row.pct / 100) * pw + 6}
+                y={y + bh / 2 + 3}
+                fill={row.pct === 0 ? "#2dd4bf" : "#FFFFFF"}
+                fontSize="8.5"
+                fontFamily="monospace"
+              >
+                {row.rightLabel}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/** Chart 4: OOD Phase Diagram + 100 Hz Latency SVG Chart */
+function PhaseAndLatencySvgChart() {
+  const [tab, setTab] = useState<"phase" | "latency">("phase");
+
+  const W = 620;
+  const H = 200;
+  const padL = 44;
+  const padR = 18;
+  const padT = 18;
+  const padB = 28;
+  const pw = W - padL - padR;
+  const ph = H - padT - padB;
+
+  // Phase Diagram coords: mu in [0.09, 0.65], Fn in [0, 42]
+  const muToX = (mu: number) => padL + ((mu - 0.09) / 0.56) * pw;
+  const fnToY = (fn: number) => padT + ph - (fn / 42) * ph;
+  const curvePts = Array.from({ length: 56 }, (_, i) => {
+    const mu = 0.095 + (i / 55) * 0.55;
+    const fn = Math.min(42, (0.4 * 9.81) / mu);
+    return `${muToX(mu)},${fnToY(fn)}`;
+  }).join(" ");
+
+  const latencyRegimes = [
+    { name: "Regime A", p50: 0.19, p95: 0.4, p99: 5.7, max: 8.8 },
+    { name: "Regime B", p50: 0.19, p95: 0.3, p99: 0.45, max: 14.0 },
+    { name: "Regime C", p50: 0.21, p95: 0.35, p99: 0.5, max: 1.1 },
+    { name: "Regime D", p50: 0.19, p95: 4.1, p99: 6.2, max: 9.6 },
+  ];
+  const latToY = (ms: number) => padT + ph - (ms / 16) * ph;
+
+  return (
+    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="font-sans text-[15px] text-[#FFFFFF]">
+            {tab === "phase"
+              ? "Analytical Infeasibility Phase Diagram (m = 400 g)"
+              : "100 Hz Real-Time QP Solver Latency Percentiles"}
+          </div>
+          <div className="font-mono text-[10px] text-[#6f6f68]">
+            {tab === "phase"
+              ? "Required normal force F_N >= m_o g / mu vs F_max = 18.0 N crush limit"
+              : "C-level OSQP ADMM median 0.193 ms · Regime D max 9.60 ms (< 10.0 ms watchdog)"}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 font-mono text-[10px] uppercase">
+          <button
+            type="button"
+            onClick={() => setTab("phase")}
+            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+              tab === "phase"
+                ? "bg-[#FFFFFF] text-[#151515]"
+                : "bg-[#151515] text-[#888] hover:text-[#FFFFFF]"
+            }`}
+          >
+            Phase Boundary
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("latency")}
+            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+              tab === "latency"
+                ? "bg-[#FFFFFF] text-[#151515]"
+                : "bg-[#151515] text-[#888] hover:text-[#FFFFFF]"
+            }`}
+          >
+            100 Hz Latency
+          </button>
+        </div>
+      </div>
+
+      {tab === "phase" ? (
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
+          <defs>
+            <linearGradient id="phaseHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f43f5e" />
+              <stop offset="30%" stopColor="#facc15" />
+              <stop offset="60%" stopColor="#2dd4bf" />
+              <stop offset="100%" stopColor="#3b82f6" />
+            </linearGradient>
+          </defs>
+
+          {[5, 10, 18, 25, 35].map((fn) => {
+            const y = fnToY(fn);
+            return (
+              <g key={fn}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={W - padR}
+                  y2={y}
+                  stroke={fn === 18 ? "rgba(244,63,94,0.75)" : "rgba(255,255,255,0.08)"}
+                  strokeDasharray={fn === 18 ? "4 4" : undefined}
+                />
+                <text
+                  x={padL - 8}
+                  y={y + 3}
+                  textAnchor="end"
+                  fill={fn === 18 ? "#f43f5e" : "#6f6f68"}
+                  fontSize="9"
+                  fontFamily="monospace"
+                >
+                  {fn}N
+                </text>
+              </g>
+            );
+          })}
+
+          {[0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map((mu) => (
+            <text
+              key={mu}
+              x={muToX(mu)}
+              y={H - 6}
+              textAnchor="middle"
+              fill="#6f6f68"
+              fontSize="9"
+              fontFamily="monospace"
+            >
+              mu={mu.toFixed(1)}
+            </text>
+          ))}
+
+          <polyline
+            fill="none"
+            stroke="url(#phaseHeatGrad)"
+            strokeWidth="2.4"
+            points={curvePts}
+          />
+
+          <circle cx={muToX(0.12)} cy={fnToY(32.7)} r="4.5" fill="#f43f5e" />
+          <text
+            x={muToX(0.12) + 8}
+            y={fnToY(32.7) + 3}
+            fill="#f43f5e"
+            fontSize="9"
+            fontFamily="monospace"
+          >
+            Gen-1A (mu=0.12, 32.7 N Infeasible)
+          </text>
+
+          <circle cx={muToX(0.218)} cy={fnToY(18.0)} r="4" fill="#2dd4bf" />
+          <text
+            x={muToX(0.218) + 8}
+            y={fnToY(18.0) - 6}
+            fill="#2dd4bf"
+            fontSize="9"
+            fontFamily="monospace"
+          >
+            mu_min = 0.218
+          </text>
+        </svg>
+      ) : (
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
+          {[0, 4, 8, 10, 14].map((ms) => {
+            const y = latToY(ms);
+            return (
+              <g key={ms}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={W - padR}
+                  y2={y}
+                  stroke={ms === 10 ? "rgba(244,63,94,0.75)" : "rgba(255,255,255,0.08)"}
+                  strokeDasharray={ms === 10 ? "4 4" : undefined}
+                />
+                <text
+                  x={padL - 8}
+                  y={y + 3}
+                  textAnchor="end"
+                  fill={ms === 10 ? "#f43f5e" : "#6f6f68"}
+                  fontSize="9"
+                  fontFamily="monospace"
+                >
+                  {ms}ms
+                </text>
+              </g>
+            );
+          })}
+
+          {latencyRegimes.map((r, i) => {
+            const gw = pw / latencyRegimes.length;
+            const cx = padL + gw * i + gw / 2;
+            const bars = [
+              { val: r.p50, color: "#2dd4bf" },
+              { val: r.p95, color: "#3b82f6" },
+              { val: r.p99, color: "#facc15" },
+              { val: r.max, color: "#f43f5e" },
+            ];
+            return (
+              <g key={r.name}>
+                {bars.map((b, bi) => {
+                  const y = latToY(b.val);
+                  return (
+                    <rect
+                      key={bi}
+                      x={cx - 26 + bi * 14}
+                      y={y}
+                      width={11}
+                      height={padT + ph - y}
+                      fill={b.color}
+                      opacity="0.9"
+                    />
+                  );
+                })}
+                <text
+                  x={cx}
+                  y={H - 6}
+                  textAnchor="middle"
+                  fill="#888"
+                  fontSize="9.5"
+                  fontFamily="monospace"
+                >
+                  {r.name}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      )}
     </div>
   );
 }
@@ -737,7 +971,7 @@ export default function Probe1ResearchPage() {
                 / <span className="text-[#FFFFFF]">PROBE-1</span>
               </div>
 
-              <h1 className="group font-sans text-xl sm:text-2xl lg:text-[30px] font-normal tracking-[-0.02em] leading-[1.2] text-[#FFFFFF]">
+              <h1 className="group font-sans text-xl sm:text-2xl lg:text-[28px] font-normal tracking-[-0.02em] leading-[1.22] text-[#FFFFFF]">
                 <span className="horos-heatmap-hover-text transition-colors duration-300">
                   Predictive Tactile Control Barrier Functions with Adaptive
                   Conformal Uncertainty Calibration for Nonstationary
@@ -794,7 +1028,8 @@ export default function Probe1ResearchPage() {
                 </div>
               </div>
 
-              <LiveProbeHeroHeatmap />
+              {/* Static Thermal Rainbow Heatmap Cybernetic Mecha Banner */}
+              <StaticHeatmapMechaBanner />
             </div>
           </div>
 
@@ -825,10 +1060,10 @@ export default function Probe1ResearchPage() {
               </nav>
             </aside>
 
-            <article className="max-w-[680px] flex flex-col gap-11">
+            <article className="max-w-[680px] flex flex-col gap-10">
               {/* Abstract */}
               <section id="abstract" className="scroll-mt-28 flex flex-col gap-5">
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#d6d6ce]">
+                <p className="font-sans text-[13px] leading-[1.68] text-[#d6d6ce]">
                   Safe manipulation of fragile, dynamic objects fails in
                   vision-only VLA policies due to tactile blindness and slow
                   control rates (5–10 Hz), while reactive reflexes act only after
@@ -842,51 +1077,10 @@ export default function Probe1ResearchPage() {
                   inside a 100 Hz convex QP safety filter.
                 </p>
 
-                <div className="border border-white/10 bg-[#0b0b0b] p-4 flex flex-col gap-4">
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em]">
-                    <span className="text-[#FFFFFF]">
-                      3,400-TRIAL ISAAC LAB + PHYSX 5 EVALUATION
-                    </span>
-                    <span className="text-[#6f6f68]">N = 100 / CELL</span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div>
-                      <div className="font-mono text-xl text-[#FFFFFF]">0.0%</div>
-                      <div className="font-mono text-[9px] uppercase text-[#888] mt-0.5">
-                        Regime D Drop &amp; Crush
-                      </div>
-                    </div>
-                    <div>
-                      <div className="font-mono text-xl text-[#FFFFFF]">
-                        0.193 ms
-                      </div>
-                      <div className="font-mono text-[9px] uppercase text-[#888] mt-0.5">
-                        Median QP Solve
-                      </div>
-                    </div>
-                    <div>
-                      <div className="font-mono text-xl text-[#FFFFFF]">
-                        96.10%
-                      </div>
-                      <div className="font-mono text-[9px] uppercase text-[#888] mt-0.5">
-                        ACI Coverage (Regime D)
-                      </div>
-                    </div>
-                    <div>
-                      <div className="font-mono text-xl text-[#FFFFFF]">
-                        7.61%
-                      </div>
-                      <div className="font-mono text-[9px] uppercase text-[#888] mt-0.5">
-                        P_8 Cone Bound
-                      </div>
-                    </div>
-                  </div>
-                  <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
-                </div>
+                <RegimeDTrajectorySvgChart />
 
                 <div className="border border-white/10 bg-[#0b0b0b] px-4 py-2.5 flex items-center justify-between gap-3">
-                  <code className="font-mono text-[11px] text-[#d6d6ce] overflow-x-auto whitespace-nowrap">
+                  <code className="font-mono text-[10.5px] text-[#d6d6ce] overflow-x-auto whitespace-nowrap">
                     $ {quickstartCmd}
                   </code>
                   <button
@@ -900,17 +1094,17 @@ export default function Probe1ResearchPage() {
                 </div>
               </section>
 
-              {/* Architecture & Watchdog */}
+              {/* Architecture */}
               <section
                 id="architecture"
-                className="scroll-mt-28 flex flex-col gap-5"
+                className="scroll-mt-28 flex flex-col gap-4"
               >
-                <h2 className="group font-sans text-[19px] font-normal text-[#FFFFFF]">
+                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
                   <span className="horos-heatmap-hover-text transition-colors duration-300">
                     System Architecture &amp; Linearized Hunt-Crossley p-CBF
                   </span>
                 </h2>
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#888]">
+                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
                   Joint accelerations{" "}
                   <code className="font-mono text-[#FFFFFF]">u_k = ddot_q</code>{" "}
                   map directly to forward contact forces via{" "}
@@ -929,7 +1123,7 @@ export default function Probe1ResearchPage() {
                   id="safety-filter"
                   className="scroll-mt-28 border border-white/10 bg-[#0b0b0b] p-4 flex flex-col gap-3"
                 >
-                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6f6f68]">
+                  <div className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#6f6f68]">
                     100 HZ PREDICTIVE SAFETY PIPELINE &amp; 4-STATE WATCHDOG
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[10px]">
@@ -958,37 +1152,36 @@ export default function Probe1ResearchPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="h-[2px] w-full horos-heatmap-line opacity-75" />
                 </div>
               </section>
 
               {/* Estimation & ACI */}
               <section
                 id="estimation"
-                className="scroll-mt-28 flex flex-col gap-5"
+                className="scroll-mt-28 flex flex-col gap-4"
               >
-                <h2 className="group font-sans text-[19px] font-normal text-[#FFFFFF]">
+                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
                   <span className="horos-heatmap-hover-text transition-colors duration-300">
                     Contact-State Estimation &amp; Adaptive Conformal Inference
                   </span>
                 </h2>
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#888]">
+                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
                   Multi-contact estimation achieves sub-gram mass RMSE (6.3 g),
                   1.53 mm CoM RMSE, and force errors under 0.05 N, while ACI
                   maintains 95.58%–96.10% coverage across Regimes A–D.
                 </p>
 
-                <LiveEstimationHeatmapUI />
+                <EstimationAndAciSvgChart />
 
                 <div className="border border-white/10 bg-[#0b0b0b] overflow-x-auto">
-                  <table className="w-full text-left border-collapse font-mono text-[10.5px]">
+                  <table className="w-full text-left border-collapse font-mono text-[10px]">
                     <thead>
-                      <tr className="border-b border-white/10 text-[#6f6f68] uppercase text-[9.5px]">
-                        <th className="py-2.5 px-4">Parameter</th>
-                        <th className="py-2.5 px-3">Mean Err</th>
-                        <th className="py-2.5 px-3">Median Err</th>
-                        <th className="py-2.5 px-3">95% Bootstrap CI</th>
-                        <th className="py-2.5 px-4">RMSE</th>
+                      <tr className="border-b border-white/10 text-[#6f6f68] uppercase text-[9px]">
+                        <th className="py-2 px-4">Parameter</th>
+                        <th className="py-2 px-3">Mean Err</th>
+                        <th className="py-2 px-3">Median Err</th>
+                        <th className="py-2 px-3">95% Bootstrap CI</th>
+                        <th className="py-2 px-4">RMSE</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/10">
@@ -1014,89 +1207,67 @@ export default function Probe1ResearchPage() {
                 </div>
               </section>
 
-              {/* Controller Comparison */}
+              {/* Controller Comparison & 7-Component Ablations */}
               <section
                 id="benchmarks"
-                className="scroll-mt-28 flex flex-col gap-5"
+                className="scroll-mt-28 flex flex-col gap-4"
               >
-                <h2 className="group font-sans text-[19px] font-normal text-[#FFFFFF]">
+                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
                   <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    Controller Comparison Across Regimes A–D
+                    Controller Comparison &amp; 7-Component Ablations
                   </span>
                 </h2>
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#888]">
-                  In coupled nonstationary Regime D (fluid influx + CoM slosh +
-                  60% friction collapse), HOROS maintains a{" "}
+                <p
+                  id="ablations"
+                  className="scroll-mt-28 font-sans text-[13px] leading-[1.68] text-[#888]"
+                >
+                  In Regime D (fluid influx + CoM slosh + 60% friction
+                  collapse), HOROS achieves{" "}
                   <strong className="text-[#FFFFFF] font-medium">
                     0.0% drop rate and 0.0% crush rate
                   </strong>{" "}
-                  (50.0/50 survival steps), whereas all four baselines fail
-                  100.0% at step 30 (McNemar chi2 = 98.01, p = 1.52e-23,
-                  Cliff&apos;s delta = +1.00).
+                  while all baselines fail 100.0% at step 30. Ablating
+                  proprioception or the predictive CBF triggers 100.0% crush
+                  damage.
                 </p>
 
-                <LiveControllerComparisonUI />
-              </section>
-
-              {/* 7-Component Ablations */}
-              <section
-                id="ablations"
-                className="scroll-mt-28 flex flex-col gap-5"
-              >
-                <h2 className="group font-sans text-[19px] font-normal text-[#FFFFFF]">
-                  <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    7-Component Ablation Study: Decoupling Slip vs. Crush
-                  </span>
-                </h2>
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#888]">
-                  Ablating proprioceptive joint velocity feedback (Variant 2) or
-                  the two-sided predictive CBF (Variant 5) causes{" "}
-                  <strong className="text-[#FFFFFF] font-medium">
-                    100.0% object crush rate
-                  </strong>{" "}
-                  (F_N &gt; 18.0 N), proving anti-slip and anti-crush must be
-                  enforced as independent barriers.
-                </p>
-
-                <LiveAblationHeatmapUI />
+                <BenchmarkAndAblationSvgChart />
               </section>
 
               {/* OOD Stress & Latency */}
               <section
                 id="stress-tests"
-                className="scroll-mt-28 flex flex-col gap-5"
+                className="scroll-mt-28 flex flex-col gap-4"
               >
-                <h2 className="group font-sans text-[19px] font-normal text-[#FFFFFF]">
+                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
                   <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    OOD Generalization Stress Tests &amp; 100 Hz Latency
+                    OOD Stress Envelope &amp; 100 Hz QP Latency
                   </span>
                 </h2>
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#888]">
-                  Across six OOD stress conditions, HOROS survives 98.0% of
-                  +/- 6.0 N lateral impacts (Gen-4) and 100.0% of 10 ms sensor
-                  delay jitter (Gen-5), while detecting analytical
-                  infeasibility (Gen-1A, mu = 0.12) in 0.24 ms.
+                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
+                  HOROS survives 98.0% of +/- 6.0 N lateral impacts (Gen-4) and
+                  100.0% of 10 ms sensor jitter (Gen-5), while detecting
+                  analytical infeasibility (Gen-1A, mu = 0.12) in 0.24 ms.
                 </p>
 
-                <LiveGeneralizationHeatmapUI />
-                <LiveLatencyHeatmapUI />
+                <PhaseAndLatencySvgChart />
               </section>
 
               {/* Sim-to-Real Protocol */}
               <section
                 id="benchtop"
-                className="scroll-mt-28 flex flex-col gap-4"
+                className="scroll-mt-28 flex flex-col gap-3"
               >
-                <h2 className="group font-sans text-[19px] font-normal text-[#FFFFFF]">
+                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
                   <span className="horos-heatmap-hover-text transition-colors duration-300">
                     Limitations &amp; Independent Physical Bench Protocol
                   </span>
                 </h2>
-                <p className="font-sans text-[13.5px] leading-[1.68] text-[#888]">
-                  All numerical trials run in Isaac Lab v2.3 / PhysX 5 with
-                  TacSL optical tactile modeling. Physical validation uses an
-                  ATI Mini40 6-axis F/T load cell (1000 Hz NI DAQ), GelSlim 3.0
-                  / DIGIT tactile sensors (100 Hz), KD Scientific syringe pump,
+                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
+                  Numerical trials run in Isaac Lab v2.3 / PhysX 5 with TacSL
+                  optical tactile modeling. Physical validation uses an ATI
+                  Mini40 6-axis F/T load cell (1000 Hz NI DAQ), GelSlim 3.0 /
+                  DIGIT tactile sensors (100 Hz), KD Scientific syringe pump,
                   and Jetson AGX Orin targeting |f_est - f_ATI| &lt;= 0.05 N RMS
                   and t_alert &gt;= 25 ms.
                 </p>
@@ -1120,7 +1291,7 @@ export default function Probe1ResearchPage() {
                       <Copy size={13} />
                     )}
                   </button>
-                  <pre className="font-mono text-[10.5px] leading-[1.6] text-[#d6d6ce] overflow-x-auto">
+                  <pre className="font-mono text-[10px] leading-[1.6] text-[#d6d6ce] overflow-x-auto">
                     {bibtexText}
                   </pre>
                 </div>
@@ -1147,7 +1318,7 @@ export default function Probe1ResearchPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 hover:text-white/80 transition-colors"
                       >
-                        <span>HOROS Research Team</span>
+                        <span>HOROS</span>
                         <XBrandIcon className="w-3 h-3 text-[#888]" />
                       </a>
                     </div>
@@ -1193,7 +1364,7 @@ export default function Probe1ResearchPage() {
                 </div>
 
                 {/* Acknowledgements */}
-                <div className="flex flex-col gap-2.5 pt-2">
+                <div className="flex flex-col gap-2 pt-2">
                   <span className="font-sans text-[13px] text-[#888]">
                     Acknowledgements
                   </span>
@@ -1211,7 +1382,7 @@ export default function Probe1ResearchPage() {
           </div>
 
           {/* Related Research Programs */}
-          <div className="mt-20 pt-10 border-t border-white/10">
+          <div className="mt-16 pt-10 border-t border-white/10">
             <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-5">
               RELATED RESEARCH PROGRAMS
             </div>
