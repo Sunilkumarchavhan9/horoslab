@@ -180,8 +180,8 @@ export function ManifoldShowcaseSection() {
             })}
           </div>
 
-          {/* Framed Main Content Column */}
-          <div className="lg:border-x lg:border-white/10 divide-y divide-white/10">
+          {/* Main Content Column */}
+          <div className="flex flex-col">
             {/* ============================================================
                 1. MANIFOLD — Spatial World Model
                ============================================================ */}

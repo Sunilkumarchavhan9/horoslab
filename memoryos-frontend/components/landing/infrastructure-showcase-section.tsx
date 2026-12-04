@@ -113,7 +113,7 @@ env = EnvironmentContract(
   return (
     <section
       id="research-infrastructure"
-      className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans border-t border-white/10"
+      className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[152px_1fr] items-start">
@@ -138,8 +138,8 @@ env = EnvironmentContract(
             })}
           </div>
 
-          {/* Framed Main Content Column */}
-          <div className="lg:border-x lg:border-white/10 divide-y divide-white/10">
+          {/* Main Content Column */}
+          <div className="flex flex-col">
             {/* ============================================================
                 1. DATA & TRAIN
                ============================================================ */}
@@ -832,7 +832,7 @@ env = EnvironmentContract(
               </div>
 
               {/* Dedicated Research Compute Strip */}
-              <div className="border-t border-white/10 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-5 flex flex-col gap-6">
                   <div>
                     <h4 className="font-sans text-[20px] leading-[1.3] font-normal text-[#888]">

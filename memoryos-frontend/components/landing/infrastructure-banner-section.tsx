@@ -12,7 +12,7 @@ export function InfrastructureBannerSection({
   onOpenSignIn,
 }: InfrastructureBannerSectionProps) {
   return (
-    <section className="relative w-full overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans border-t border-white/10">
+    <section className="relative w-full overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans">
       {/* Full-Width Infrastructure Spectrum Background */}
       <img
         src="/images/horos-infra-card-bg.jpg"
