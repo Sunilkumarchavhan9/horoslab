@@ -47,7 +47,7 @@ const FOOTER_COLUMNS: {
       num: "03",
       heading: "COMMUNITY",
       links: [
-        { label: "X", href: "https://x.com/horoslab", external: true },
+        { label: "X", href: "https://x.com/Horoslabs", external: true },
         {
           label: "LINKEDIN",
           href: "https://www.linkedin.com/company/horoslab",
