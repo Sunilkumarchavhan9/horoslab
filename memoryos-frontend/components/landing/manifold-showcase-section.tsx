@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { ProtectedVideo } from "@/components/landing/protected-video";
 import {
   Activity,
   ArrowRight,
@@ -97,18 +98,13 @@ function ModelFrame({
       <div
         className={`relative ${viewportClassName} w-full bg-[#0b0b0b] overflow-hidden`}
       >
-        <video
-          key={videoSrc}
-          autoPlay
+        <ProtectedVideo
+          src={videoSrc}
           loop={!trimEndSeconds}
-          muted
-          playsInline
           preload="metadata"
           onTimeUpdate={handleTimeUpdate}
           className={videoClassName}
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+        />
       </div>
 
       {/* Subtle 2px Animated Heatmap Hairline */}
