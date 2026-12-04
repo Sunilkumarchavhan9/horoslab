@@ -344,8 +344,7 @@ export function ManifoldShowcaseSection() {
               <ModelFrame
                 experimentId="IMPULSE-001"
                 experimentLabel="Embodied Control"
-                videoSrc="/video/humanoidrobo.mp4"
-                trimEndSeconds={3.5}
+                videoSrc="/video/impulse-001.mp4"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
