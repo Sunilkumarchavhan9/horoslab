@@ -1,10 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Monitor, Moon, Sun } from "lucide-react";
 
-const FOOTER_COLUMNS = [
+type FooterLinkItem = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+const FOOTER_COLUMNS: {
+  num: string;
+  heading: string;
+  links: FooterLinkItem[];
+}[] = [
   {
     num: "01",
     heading: "MODELS",
@@ -29,26 +39,34 @@ const FOOTER_COLUMNS = [
   },
   {
     num: "03",
+    heading: "COMMUNITY",
+    links: [
+      { label: "X", href: "https://x.com/horoslab", external: true },
+      {
+        label: "LINKEDIN",
+        href: "https://www.linkedin.com/company/horoslab",
+        external: true,
+      },
+      {
+        label: "DISCORD",
+        href: "https://discord.gg/horoslab",
+        external: true,
+      },
+      {
+        label: "GITHUB",
+        href: "https://github.com/Sunilkumarchavhan9/horoslab",
+        external: true,
+      },
+    ],
+  },
+  {
+    num: "04",
     heading: "RESEARCH",
     links: [
       { label: "RESEARCH THESIS", href: "/research" },
       { label: "EVALUATION PRINCIPLES", href: "/research#evaluation" },
       { label: "REPRODUCIBILITY", href: "/horos" },
       { label: "GOVERNANCE & SAFETY", href: "/security" },
-    ],
-  },
-  {
-    num: "04",
-    heading: "LAB",
-    links: [
-      { label: "HOROS LAB", href: "/" },
-      { label: "EARLY ACCESS", href: "#partner-with-horos" },
-      { label: "PARTNER WITH US", href: "#partner-with-horos" },
-      {
-        label: "GITHUB",
-        href: "https://github.com/Sunilkumarchavhan9/horoslab",
-        external: true,
-      },
     ],
   },
   {
@@ -64,6 +82,9 @@ const FOOTER_COLUMNS = [
 ];
 
 export function LandingFooter() {
+  const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">(
+    "system",
+  );
   return (
     <footer className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
@@ -141,18 +162,64 @@ export function LandingFooter() {
               ))}
             </div>
 
-            {/* Oversized Subtle HOROS Wordmark */}
-            <div className="group pt-4 select-none">
-              <div className="font-sans font-semibold tracking-[0.14em] uppercase text-[clamp(64px,13vw,180px)] leading-[0.88] text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default">
-                HOROS
+            {/* Oversized Subtle HOROS LAB Wordmark */}
+            <div className="group pt-4 select-none overflow-hidden">
+              <div className="font-sans font-semibold tracking-[0.08em] uppercase text-[clamp(44px,9.4vw,132px)] leading-[0.9] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default">
+                HOROS LAB
               </div>
             </div>
 
-            {/* Bottom Legal Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
-              <span>
-                © 2026 HOROS LAB. FRONTIER AI RESEARCH &amp; INFRASTRUCTURE.
-              </span>
+            {/* Bottom Legal Bar + Theme Switcher */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
+              <div className="flex flex-wrap items-center gap-4">
+                <span>
+                  © 2026 HOROS LAB. FRONTIER AI RESEARCH &amp; INFRASTRUCTURE.
+                </span>
+
+                <div
+                  className="inline-flex items-center gap-1"
+                  role="group"
+                  aria-label="Theme preference"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setThemeMode("system")}
+                    aria-label="System theme"
+                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${
+                      themeMode === "system"
+                        ? "bg-[#222222] text-[#FFFFFF]"
+                        : "text-[#6f6f68] hover:text-[#FFFFFF]"
+                    }`}
+                  >
+                    <Monitor size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setThemeMode("light")}
+                    aria-label="Light theme"
+                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${
+                      themeMode === "light"
+                        ? "bg-[#222222] text-[#FFFFFF]"
+                        : "text-[#6f6f68] hover:text-[#FFFFFF]"
+                    }`}
+                  >
+                    <Sun size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setThemeMode("dark")}
+                    aria-label="Dark theme"
+                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${
+                      themeMode === "dark"
+                        ? "bg-[#222222] text-[#FFFFFF]"
+                        : "text-[#6f6f68] hover:text-[#FFFFFF]"
+                    }`}
+                  >
+                    <Moon size={13} />
+                  </button>
+                </div>
+              </div>
+
               <span>ALL RIGHTS RESERVED.</span>
             </div>
           </div>
