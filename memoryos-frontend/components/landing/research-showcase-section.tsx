@@ -30,7 +30,7 @@ interface ResearchNote {
   tag: string;
   category: Exclude<ResearchCategory, "ALL">;
   title: string;
-  image: string;
+  images: [string, string, string];
   overlayLabel: string;
   href: string;
 }
@@ -41,7 +41,11 @@ const LATEST_NOTES: ResearchNote[] = [
     tag: "MANIFOLD · BENCHMARK",
     category: "BENCHMARKS",
     title: "Held-Out Environment Splits for Persistent 3D Reconstruction",
-    image: "/images/horos-models-card-bg.jpg",
+    images: [
+      "/images/research/manifold-1.jpg",
+      "/images/research/manifold-2.jpg",
+      "/images/research/manifold-3.jpg",
+    ],
     overlayLabel: "MANIFOLD-001",
     href: "/research#manifold",
   },
@@ -50,7 +54,11 @@ const LATEST_NOTES: ResearchNote[] = [
     tag: "IMPULSE · EMBODIED",
     category: "PROGRAMS",
     title: "Hierarchical Skill Policies Across Humanoid Embodiments",
-    image: "/images/embodied-humanoid-bg.png",
+    images: [
+      "/images/research/impulse-1.jpg",
+      "/images/research/impulse-2.jpg",
+      "/images/research/impulse-3.jpg",
+    ],
     overlayLabel: "IMPULSE-001",
     href: "/research#impulse",
   },
@@ -59,7 +67,11 @@ const LATEST_NOTES: ResearchNote[] = [
     tag: "AEROPROBE-1 · CFD",
     category: "PROGRAMS",
     title: "Solver Provenance Across SU2, OpenFOAM, and Wind-Tunnel Data",
-    image: "/images/fighter-jet.png",
+    images: [
+      "/images/fighter-jet.png",
+      "/images/research/aeroprobe-2.jpg",
+      "/images/research/aeroprobe-3.jpg",
+    ],
     overlayLabel: "AEROPROBE-1",
     href: "/research#aeroprobe-1",
   },
@@ -68,7 +80,11 @@ const LATEST_NOTES: ResearchNote[] = [
     tag: "GOVERNANCE · SAFETY",
     category: "SAFETY",
     title: "Leakage Isolation and Teaching-Data Admission Gates",
-    image: "/images/horos-infra-card-bg.jpg",
+    images: [
+      "/images/research/infra-1.jpg",
+      "/images/research/infra-2.jpg",
+      "/images/research/infra-3.jpg",
+    ],
     overlayLabel: "ADMISSION GATE",
     href: "/research#evaluation",
   },
@@ -77,7 +93,11 @@ const LATEST_NOTES: ResearchNote[] = [
     tag: "PROBE-1 · SAFETY",
     category: "SAFETY",
     title: "Calibrated Uncertainty for Pre-Execution Contact Risk",
-    image: "/images/horos-research-card-bg.jpg",
+    images: [
+      "/images/research/infra-3.jpg",
+      "/images/research/impulse-2.jpg",
+      "/images/research/infra-1.jpg",
+    ],
     overlayLabel: "PROBE-1-001",
     href: "/research#probe-1",
   },
@@ -86,11 +106,125 @@ const LATEST_NOTES: ResearchNote[] = [
     tag: "HARNESS · INFRA",
     category: "INFRASTRUCTURE",
     title: "Controlled Latency and Numerical Parity in the Inference Harness",
-    image: "/images/horos-infra-card-bg.jpg",
+    images: [
+      "/images/research/infra-2.jpg",
+      "/images/research/infra-1.jpg",
+      "/images/research/manifold-3.jpg",
+    ],
     overlayLabel: "HARNESS",
     href: "/economics",
   },
 ];
+
+const COLLAGE_TILES = Array.from({ length: 6 }, (_, i) => ({
+  idx: i,
+  col: i % 3,
+  row: Math.floor(i / 3),
+}));
+
+function FlippingCollageThumb({
+  images,
+  overlayLabel,
+  cardIndex,
+}: {
+  images: [string, string, string];
+  overlayLabel: string;
+  cardIndex: number;
+}) {
+  const [step, setStep] = useState(0);
+  const [frontIdx, setFrontIdx] = useState(0);
+  const [backIdx, setBackIdx] = useState(1);
+
+  useEffect(() => {
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    let swapTimeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const triggerFlip = () => {
+      setStep((prev) => {
+        const next = prev + 1;
+        swapTimeoutId = setTimeout(() => {
+          const upcoming = (next + 1) % images.length;
+          if (next % 2 === 1) {
+            setFrontIdx(upcoming);
+          } else {
+            setBackIdx(upcoming);
+          }
+        }, 900);
+        return next;
+      });
+    };
+
+    const startTimeout = setTimeout(() => {
+      triggerFlip();
+      intervalId = setInterval(triggerFlip, 3400);
+    }, 1200 + cardIndex * 650);
+
+    return () => {
+      clearTimeout(startTimeout);
+      if (intervalId) clearInterval(intervalId);
+      if (swapTimeoutId) clearTimeout(swapTimeoutId);
+    };
+  }, [images.length, cardIndex]);
+
+  const frontSrc = images[frontIdx];
+  const backSrc = images[backIdx];
+
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0b]">
+      <div className="grid grid-cols-3 grid-rows-2 w-full h-full gap-px bg-[#151515]">
+        {COLLAGE_TILES.map((tile) => {
+          const bgPos = `${tile.col * 50}% ${tile.row * 100}%`;
+          return (
+            <div
+              key={tile.idx}
+              className="relative w-full h-full overflow-hidden"
+              style={{ perspective: "800px" }}
+            >
+              <div
+                className="relative w-full h-full transition-transform duration-500 ease-in-out"
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform: `rotateY(${step * 180}deg)`,
+                  transitionDelay: `${tile.idx * 65}ms`,
+                }}
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-no-repeat"
+                  style={{
+                    backgroundImage: `url(${frontSrc})`,
+                    backgroundSize: "300% 200%",
+                    backgroundPosition: bgPos,
+                    backfaceVisibility: "hidden",
+                  }}
+                />
+                <div
+                  className="absolute inset-0 bg-cover bg-no-repeat"
+                  style={{
+                    backgroundImage: `url(${backSrc})`,
+                    backgroundSize: "300% 200%",
+                    backgroundPosition: bgPos,
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)",
+                  }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-black/35"
+      />
+      <div className="pointer-events-none absolute inset-0 z-10 p-3 flex items-center justify-center text-center">
+        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#FFFFFF] bg-black/65 px-2.5 py-1">
+          {overlayLabel}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function ResearchShowcaseSection() {
   const [activeRail, setActiveRail] = useState<ResearchRailId>("highlights");
@@ -366,28 +500,17 @@ export function ResearchShowcaseSection() {
 
               {/* 4-Card Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {visibleNotes.map((note) => (
+                {visibleNotes.map((note, idx) => (
                   <Link
                     key={note.id}
                     href={note.href}
                     className="group flex flex-col gap-3"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0b]">
-                      <img
-                        src={note.image}
-                        alt={note.title}
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-black/45"
-                      />
-                      <div className="relative z-10 h-full w-full p-3 flex items-center justify-center text-center">
-                        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#FFFFFF] bg-black/60 px-2.5 py-1">
-                          {note.overlayLabel}
-                        </span>
-                      </div>
-                    </div>
+                    <FlippingCollageThumb
+                      images={note.images}
+                      overlayLabel={note.overlayLabel}
+                      cardIndex={idx}
+                    />
 
                     <div className="flex flex-col gap-1">
                       <span className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#6f6f68]">
