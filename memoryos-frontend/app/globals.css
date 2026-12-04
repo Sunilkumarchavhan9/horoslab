@@ -2638,9 +2638,32 @@ html[data-theme="light"] .horos-landing-root footer svg {
   color: #151515 !important;
 }
 html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) p,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) pre,
 html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#888\],
-html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#6f6f68\] {
-  color: #555550 !important;
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#6f6f68\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#7e7e76\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#8e8e86\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#9e9e94\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#b5b5ac\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#d6d6ce\] {
+  color: #33332e !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) svg polyline {
+  stroke: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) svg line {
+  stroke: rgba(21, 21, 21, 0.14) !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .bg-white\/75,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .bg-white\/80 {
+  background-color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .bg-white\/10,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .bg-white\/15 {
+  background-color: rgba(21, 21, 21, 0.12) !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .border-white {
+  border-color: #151515 !important;
 }
 html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="border-white/"],
 html[data-theme="light"] .horos-landing-root footer [class*="border-white/"] {
