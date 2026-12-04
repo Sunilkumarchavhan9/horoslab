@@ -215,7 +215,7 @@ export default function Home() {
   }, [showFloatingComposer, isFloatingComposerDismissed]);
 
   return (
-    <div className="relative min-h-screen bg-[#151515] text-[#F0EFE2] font-mono selection:bg-[#75bf00] selection:text-black">
+    <div className="horos-landing-root relative min-h-screen bg-[#151515] text-[#F0EFE2] font-mono selection:bg-[#75bf00] selection:text-black">
       <PixelFilter />
 
       {/* Top Header Navbar */}

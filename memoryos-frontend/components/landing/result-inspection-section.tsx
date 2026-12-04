@@ -13,7 +13,7 @@ export function ResultInspectionSection({
   onOpenSignIn,
 }: ResultInspectionSectionProps) {
   return (
-    <section className="relative w-full overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans">
+    <section className="horos-media-banner relative w-full overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans">
       {/* Full-Width Spectrum Heatmap Background */}
       <img
         src="/images/horos-models-card-bg.jpg"

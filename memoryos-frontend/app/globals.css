@@ -2605,3 +2605,62 @@ p,
 .text-gray-500 {
   color: #F0EFC1 !important;
 }
+
+/* Landing page real-time light mode support when footer/system theme is light */
+html[data-theme="light"] .horos-landing-root {
+  background-color: #f6f6f3 !important;
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner),
+html[data-theme="light"] .horos-landing-root footer {
+  background-color: #f6f6f3 !important;
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="bg-[#0b0b0b]"],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="bg-[#0e0e0e]"],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="bg-[#101010]"],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="bg-[#121212]"],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="bg-[#151515]"] {
+  background-color: #ffffff !important;
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) h1,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) h2,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) h3,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) h4,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#FFFFFF\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-white,
+html[data-theme="light"] .horos-landing-root footer h1,
+html[data-theme="light"] .horos-landing-root footer h2,
+html[data-theme="light"] .horos-landing-root footer span,
+html[data-theme="light"] .horos-landing-root footer a,
+html[data-theme="light"] .horos-landing-root footer svg {
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) p,
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#888\],
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .text-\[\#6f6f68\] {
+  color: #555550 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="border-white/"],
+html[data-theme="light"] .horos-landing-root footer [class*="border-white/"] {
+  border-color: rgba(21, 21, 21, 0.12) !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="divide-white/"] > * + *,
+html[data-theme="light"] .horos-landing-root footer [class*="divide-white/"] > * + * {
+  border-color: rgba(21, 21, 21, 0.14) !important;
+}
+html[data-theme="light"] .horos-landing-root input,
+html[data-theme="light"] .horos-landing-root textarea {
+  background-color: #ffffff !important;
+  color: #151515 !important;
+  border: 1px solid rgba(21, 21, 21, 0.16) !important;
+}
+html[data-theme="light"] .horos-landing-root footer .text-white\/\[0\.08\] {
+  color: rgba(21, 21, 21, 0.08) !important;
+}
+html[data-theme="light"] .horos-landing-root footer [aria-pressed="true"],
+html[data-theme="light"] .horos-landing-root footer [aria-pressed="true"] svg {
+  background-color: #151515 !important;
+  color: #ffffff !important;
+}

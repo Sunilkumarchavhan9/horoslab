@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Monitor, Moon, Sun } from "lucide-react";
+import { useThemePreferenceContext } from "@/components/memoryos/theme-preference-provider";
+import {
+  applyThemeToDocument,
+  saveLabPreferences,
+  type ThemePreference,
+} from "@/lib/continuity-lab/lab-preferences-storage";
 
 type FooterLinkItem = {
   label: string;
@@ -82,9 +88,22 @@ const FOOTER_COLUMNS: {
   ];
 
 export function LandingFooter() {
-  const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">(
-    "system",
-  );
+  const themeCtx = useThemePreferenceContext();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const themeMode: ThemePreference = mounted
+    ? (themeCtx?.preference ?? "system")
+    : "system";
+
+  const setThemeMode = (mode: ThemePreference) => {
+    applyThemeToDocument(mode);
+    saveLabPreferences({ theme: mode });
+    themeCtx?.setThemePreference(mode);
+  };
   return (
     <footer className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
@@ -176,7 +195,7 @@ export function LandingFooter() {
             </div>
 
             {/* Bottom Legal Bar + Theme Switcher */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
+            <div className="relative z-[60] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
               <div className="flex flex-wrap items-center gap-4">
                 <span>
                   © 2026 HOROS LAB. FRONTIER AI RESEARCH &amp; INFRASTRUCTURE.
@@ -189,6 +208,8 @@ export function LandingFooter() {
                 >
                   <button
                     type="button"
+                    title="System theme"
+                    aria-pressed={themeMode === "system"}
                     onClick={() => setThemeMode("system")}
                     aria-label="System theme"
                     className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "system"
@@ -200,6 +221,8 @@ export function LandingFooter() {
                   </button>
                   <button
                     type="button"
+                    title="Light theme"
+                    aria-pressed={themeMode === "light"}
                     onClick={() => setThemeMode("light")}
                     aria-label="Light theme"
                     className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "light"
@@ -211,6 +234,8 @@ export function LandingFooter() {
                   </button>
                   <button
                     type="button"
+                    title="Dark theme"
+                    aria-pressed={themeMode === "dark"}
                     onClick={() => setThemeMode("dark")}
                     aria-label="Dark theme"
                     className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "dark"
