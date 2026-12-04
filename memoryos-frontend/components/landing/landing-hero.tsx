@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { ProtectedVideo } from "@/components/landing/protected-video";
 
 interface LandingHeroProps {
   onLaunchPrompt?: (params: unknown) => void;
@@ -47,7 +48,7 @@ function cfdColormap(t: number): [number, number, number] {
   ];
 }
 
-export function LandingHero({}: LandingHeroProps) {
+export function LandingHero({ }: LandingHeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -287,17 +288,14 @@ export function LandingHero({}: LandingHeroProps) {
       className="horos-media-banner group relative w-full min-h-[calc(100vh-84px)] mt-[84px] flex items-center overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans"
     >
       {/* Full-Width Background Video */}
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-      >
-        <source src="/video/areo-probe001.mp4" type="video/mp4" />
-      </video>
+      <div className="absolute inset-0 w-full h-full pointer-events-none">
+        <ProtectedVideo
+          externalRef={videoRef}
+          src="/video/areo-probe001.mp4"
+          preload="auto"
+          className="w-full h-full object-cover object-center"
+        />
+      </div>
 
       {/* Single Hover-Activated CFD Smoke Heatmap Blob Tracker */}
       <canvas

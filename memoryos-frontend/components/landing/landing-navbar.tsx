@@ -301,13 +301,11 @@ export function LandingNavbar({
 
       <header
         ref={navbarRef}
-        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-300 ${
-          bannerDismissed ? "top-0" : "top-[28px]"
-        } ${
-          isScrolled
+        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-300 ${bannerDismissed ? "top-0" : "top-[28px]"
+          } ${isScrolled
             ? "bg-[#151515]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
             : "bg-[#151515]"
-        }`}
+          }`}
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
@@ -327,29 +325,26 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "models")}
                   aria-expanded={activeDropdown === "models"}
-                  className={`group h-7 min-w-[140px] xl:min-w-[156px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
-                    activeDropdown === "models"
-                      ? "bg-[#2a2a2a] text-white"
-                      : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
-                  }`}
+                  className={`group h-7 min-w-[140px] xl:min-w-[156px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${activeDropdown === "models"
+                    ? "bg-[#2a2a2a] text-white"
+                    : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
+                    }`}
                 >
                   <span
-                    className={`font-medium ${
-                      activeDropdown === "models"
-                        ? "horos-heatmap-text"
-                        : "horos-heatmap-hover-text"
-                    }`}
+                    className={`font-medium ${activeDropdown === "models"
+                      ? "horos-heatmap-text"
+                      : "horos-heatmap-hover-text"
+                      }`}
                   >
                     Models
                   </span>
                   <ChevronDown
                     size={12}
                     strokeWidth={1.75}
-                    className={`transition-transform duration-200 shrink-0 ${
-                      activeDropdown === "models"
-                        ? "rotate-180 text-[#F0EFE2]"
-                        : "text-[#9a9a92]"
-                    }`}
+                    className={`transition-transform duration-200 shrink-0 ${activeDropdown === "models"
+                      ? "rotate-180 text-[#F0EFE2]"
+                      : "text-[#9a9a92]"
+                      }`}
                   />
                 </button>
 
@@ -501,29 +496,26 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "infrastructure")}
                   aria-expanded={activeDropdown === "infrastructure"}
-                  className={`group h-7 min-w-[148px] xl:min-w-[164px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
-                    activeDropdown === "infrastructure"
-                      ? "bg-[#2a2a2a] text-white"
-                      : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
-                  }`}
+                  className={`group h-7 min-w-[148px] xl:min-w-[164px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${activeDropdown === "infrastructure"
+                    ? "bg-[#2a2a2a] text-white"
+                    : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
+                    }`}
                 >
                   <span
-                    className={`font-medium ${
-                      activeDropdown === "infrastructure"
-                        ? "horos-heatmap-text"
-                        : "horos-heatmap-hover-text"
-                    }`}
+                    className={`font-medium ${activeDropdown === "infrastructure"
+                      ? "horos-heatmap-text"
+                      : "horos-heatmap-hover-text"
+                      }`}
                   >
                     Infrastructure
                   </span>
                   <ChevronDown
                     size={12}
                     strokeWidth={1.75}
-                    className={`transition-transform duration-200 shrink-0 ${
-                      activeDropdown === "infrastructure"
-                        ? "rotate-180 text-[#F0EFE2]"
-                        : "text-[#9a9a92]"
-                    }`}
+                    className={`transition-transform duration-200 shrink-0 ${activeDropdown === "infrastructure"
+                      ? "rotate-180 text-[#F0EFE2]"
+                      : "text-[#9a9a92]"
+                      }`}
                   />
                 </button>
 
@@ -773,29 +765,26 @@ export function LandingNavbar({
                   type="button"
                   onClick={(e) => handleTriggerClick(e, "research")}
                   aria-expanded={activeDropdown === "research"}
-                  className={`group h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${
-                    activeDropdown === "research"
-                      ? "bg-[#2a2a2a] text-white"
-                      : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
-                  }`}
+                  className={`group h-7 min-w-[136px] xl:min-w-[152px] px-3 flex items-center justify-between gap-3 rounded-none uppercase transition-colors cursor-pointer whitespace-nowrap ${activeDropdown === "research"
+                    ? "bg-[#2a2a2a] text-white"
+                    : "bg-[#1f1f1f] text-[#F0EFE2] hover:bg-[#272727] hover:text-white"
+                    }`}
                 >
                   <span
-                    className={`font-medium ${
-                      activeDropdown === "research"
-                        ? "horos-heatmap-text"
-                        : "horos-heatmap-hover-text"
-                    }`}
+                    className={`font-medium ${activeDropdown === "research"
+                      ? "horos-heatmap-text"
+                      : "horos-heatmap-hover-text"
+                      }`}
                   >
                     Research
                   </span>
                   <ChevronDown
                     size={12}
                     strokeWidth={1.75}
-                    className={`transition-transform duration-200 shrink-0 ${
-                      activeDropdown === "research"
-                        ? "rotate-180 text-[#F0EFE2]"
-                        : "text-[#9a9a92]"
-                    }`}
+                    className={`transition-transform duration-200 shrink-0 ${activeDropdown === "research"
+                      ? "rotate-180 text-[#F0EFE2]"
+                      : "text-[#9a9a92]"
+                      }`}
                   />
                 </button>
 
@@ -883,7 +872,7 @@ export function LandingNavbar({
                           </Link>
 
                           <Link
-                            href="/research#probe-1"
+                            href="/research/probe-1"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
@@ -1128,9 +1117,8 @@ export function LandingNavbar({
                   <span>Models</span>
                   <ChevronDown
                     size={14}
-                    className={`transition-transform duration-200 ${
-                      mobileModelsOpen ? "rotate-180 text-[#75bf00]" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${mobileModelsOpen ? "rotate-180 text-[#75bf00]" : ""
+                      }`}
                   />
                 </button>
                 {mobileModelsOpen && (
@@ -1163,9 +1151,8 @@ export function LandingNavbar({
                   <span>Infrastructure</span>
                   <ChevronDown
                     size={14}
-                    className={`transition-transform duration-200 ${
-                      mobileInfraOpen ? "rotate-180 text-[#75bf00]" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${mobileInfraOpen ? "rotate-180 text-[#75bf00]" : ""
+                      }`}
                   />
                 </button>
                 {mobileInfraOpen && (
