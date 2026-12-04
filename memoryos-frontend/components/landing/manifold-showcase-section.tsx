@@ -429,7 +429,7 @@ export function ManifoldShowcaseSection() {
               <ModelFrame
                 experimentId="PROBE-1-001"
                 experimentLabel="Physical Prediction"
-                videoSrc="/video/probe-001.mp4"
+                videoSrc="/video/p-001.mp4"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
