@@ -2633,7 +2633,8 @@ html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) .t
 html[data-theme="light"] .horos-landing-root footer h1,
 html[data-theme="light"] .horos-landing-root footer h2,
 html[data-theme="light"] .horos-landing-root footer span,
-html[data-theme="light"] .horos-landing-root footer a {
+html[data-theme="light"] .horos-landing-root footer a,
+html[data-theme="light"] .horos-landing-root footer svg {
   color: #151515 !important;
 }
 html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) p,
@@ -2645,9 +2646,9 @@ html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [c
 html[data-theme="light"] .horos-landing-root footer [class*="border-white/"] {
   border-color: rgba(21, 21, 21, 0.12) !important;
 }
-html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="divide-white/"] > :not([hidden]) ~ :not([hidden]),
-html[data-theme="light"] .horos-landing-root footer [class*="divide-white/"] > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(21, 21, 21, 0.12) !important;
+html[data-theme="light"] .horos-landing-root section:not(.horos-media-banner) [class*="divide-white/"] > * + *,
+html[data-theme="light"] .horos-landing-root footer [class*="divide-white/"] > * + * {
+  border-color: rgba(21, 21, 21, 0.14) !important;
 }
 html[data-theme="light"] .horos-landing-root input,
 html[data-theme="light"] .horos-landing-root textarea {
@@ -2658,7 +2659,8 @@ html[data-theme="light"] .horos-landing-root textarea {
 html[data-theme="light"] .horos-landing-root footer .text-white\/\[0\.08\] {
   color: rgba(21, 21, 21, 0.08) !important;
 }
-html[data-theme="light"] .horos-landing-root footer [aria-pressed="true"] {
+html[data-theme="light"] .horos-landing-root footer [aria-pressed="true"],
+html[data-theme="light"] .horos-landing-root footer [aria-pressed="true"] svg {
   background-color: #151515 !important;
   color: #ffffff !important;
 }
