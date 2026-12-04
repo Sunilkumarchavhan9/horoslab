@@ -7,6 +7,7 @@ import { LandingHero } from "@/components/landing/landing-hero";
 import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
+import { InfrastructureBannerSection } from "@/components/landing/infrastructure-banner-section";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
@@ -254,6 +255,14 @@ export default function Home() {
 
         {/* 4. MANIFOLD Spatial World Model Showcase */}
         <ManifoldShowcaseSection />
+
+        {/* 5. HOROS Research Infrastructure Banner */}
+        <InfrastructureBannerSection
+          onOpenSignIn={() => {
+            setAuthModalMode("sign-in");
+            setAuthModalOpen(true);
+          }}
+        />
       </main>
 
       {/* Global Floating Composer that appears on scroll and docks using GSAP */}
