@@ -115,40 +115,31 @@ env = EnvironmentContract(
       id="research-infrastructure"
       className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans border-t border-white/10"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Sticky Index Rail */}
-          <aside className="hidden lg:block lg:col-span-2 border-r border-white/10 pr-6">
-            <div className="sticky top-28 py-16 flex flex-col gap-3">
-              {INFRA_RAIL_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => scrollToSection(item.id)}
-                    className={`group flex items-center gap-2.5 text-left font-mono text-[10px] tracking-[0.08em] uppercase transition-colors cursor-pointer py-1 ${
-                      isActive
-                        ? "text-[#FFFFFF]"
-                        : "text-[#6f6f68] hover:text-[#b5b5ac]"
-                    }`}
-                  >
-                    <span
-                      className={`h-3.5 w-[2px] transition-colors ${
-                        isActive
-                          ? "bg-[#FFFFFF]"
-                          : "bg-transparent group-hover:bg-white/30"
-                      }`}
-                    />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </aside>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[152px_1fr] items-start">
+          {/* Left Sticky Gutter Rail */}
+          <div className="lg:sticky lg:top-28 pt-12 lg:pt-16 pb-6 flex lg:flex-col gap-3 font-mono text-[10px] tracking-[0.08em] uppercase">
+            {INFRA_RAIL_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`text-left pl-3 py-0.5 border-l transition-colors cursor-pointer ${
+                    isActive
+                      ? "border-[#FFFFFF] text-[#FFFFFF]"
+                      : "border-transparent text-[#5f5f58] hover:text-[#a8a79c]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
 
-          {/* Main Infrastructure Column */}
-          <div className="lg:col-span-10 divide-y divide-white/10">
+          {/* Framed Main Content Column */}
+          <div className="lg:border-x lg:border-white/10 divide-y divide-white/10">
             {/* ============================================================
                 1. DATA & TRAIN
                ============================================================ */}
