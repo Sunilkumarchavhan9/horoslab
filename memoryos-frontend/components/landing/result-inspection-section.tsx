@@ -32,17 +32,19 @@ export function ResultInspectionSection({
           {/* Left: Display Headline */}
           <div className="lg:col-span-5 lg:col-start-2">
             <h2 className="font-sans text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.025em] leading-[1.08] text-white">
-              Frontier World Models.
+              Four Frontier Models.
               <br />
-              Built on One Science.
+              One Research Vision.
             </h2>
           </div>
 
           {/* Right: Description + Two Actions */}
           <div className="lg:col-span-5 lg:col-start-8 flex flex-col items-start gap-6">
             <p className="font-sans text-[15px] sm:text-[16px] leading-[1.6] text-white/95 font-normal max-w-md">
-              MANIFOLD, IMPULSE, PROBE-1, and AEROPROBE-1, four specialized
-              research programs united by shared, reproducible infrastructure.
+              MANIFOLD, IMPULSE, PROBE-1, and AEROPROBE-1 explore spatial
+              intelligence, robotic intelligence, and predictive physical
+              systems. Each follows a distinct research direction, supported by
+              shared research infrastructure.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
