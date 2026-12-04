@@ -103,15 +103,28 @@ function LinkedInBrandIcon({ className = "w-3.5 h-3.5" }: { className?: string }
 /** Static Thermal Rainbow Heatmap Cybernetic Mecha Banner (No Animation) */
 function StaticHeatmapMechaBanner() {
   return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#09090b] mt-1">
+    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#151515] mt-1">
       <img
         src="/images/probe1/probe1-mecha-hero.jpg"
         alt="PROBE-1 Transformers Mecha Particle Mesh"
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center mix-blend-screen contrast-110"
+      />
+      {/* Seamless #151515 edge & bottom integration (no hard image box) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#151515] via-transparent to-[#151515]/75"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#151515] via-transparent to-[#151515]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 75% at 50% 48%, transparent 50%, #151515 100%)",
+        }}
       />
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-end text-center pb-7 px-6">
         <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/75 mb-1">
