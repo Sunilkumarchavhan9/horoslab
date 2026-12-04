@@ -32,7 +32,7 @@ export function ResultInspectionSection({
           {/* Left: Display Headline */}
           <div className="lg:col-span-5 lg:col-start-2">
             <h2 className="font-sans text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.025em] leading-[1.08] text-white">
-              Four Frontier Models.
+              Frontier World Models.
               <br />
               One Research Vision.
             </h2>
