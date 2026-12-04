@@ -513,7 +513,7 @@ export function ManifoldShowcaseSection() {
               <ModelFrame
                 experimentId="AEROPROBE-1-001"
                 experimentLabel="Aerodynamics Flow Field"
-                videoSrc="/video/areo-probe001.mp4"
+                videoSrc="/video/areoprobe-1.mp4"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
