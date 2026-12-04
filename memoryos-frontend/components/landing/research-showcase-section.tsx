@@ -284,8 +284,11 @@ export function ResearchShowcaseSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="lg:pl-[152px]">
           <div className="lg:px-10 max-w-[540px] flex flex-col items-start gap-5">
-            <h2 className="font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
-              <span className="text-[#FFFFFF]">Research.</span> Reproducible
+            <h2 className="group font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
+              <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
+                Research.
+              </span>{" "}
+              Reproducible
               science for spatial, embodied, and physical world models.
             </h2>
 
@@ -348,8 +351,10 @@ export function ResearchShowcaseSection() {
                       <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
                         PHASE 0 · RESEARCH THESIS
                       </span>
-                      <h3 className="font-sans text-[20px] sm:text-[22px] leading-[1.3] font-normal text-[#FFFFFF]">
-                        Build the Science Before Scaling
+                      <h3 className="group font-sans text-[20px] sm:text-[22px] leading-[1.3] font-normal text-[#FFFFFF] cursor-default">
+                        <span className="horos-heatmap-hover-text transition-colors duration-300">
+                          Build the Science Before Scaling
+                        </span>
                       </h3>
                       <p className="font-sans text-[13px] leading-[1.6] text-[#888]">
                         Each HOROS program begins with a precise scientific

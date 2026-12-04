@@ -154,8 +154,8 @@ env = EnvironmentContract(
                   </span>
                   <span>DATA &amp; TRAINING</span>
                 </div>
-                <h3 className="font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
-                  <span className="text-[#FFFFFF]">
+                <h3 className="group font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
+                  <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                     Grounded data, post-training, and simulation.
                   </span>{" "}
                   Curate versioned datasets, train across SFT, DPO, GRPO, and
@@ -451,8 +451,8 @@ env = EnvironmentContract(
                   </span>
                   <span>VERIFICATION &amp; RUNTIME</span>
                 </div>
-                <h3 className="font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
-                  <span className="text-[#FFFFFF]">
+                <h3 className="group font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
+                  <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                     Independent evaluation and controlled inference.
                   </span>{" "}
                   Every candidate is checked for contamination, leakage, and
@@ -634,8 +634,8 @@ env = EnvironmentContract(
                     </span>
                     <span>REALITY LEARNING LOOP</span>
                   </div>
-                  <h3 className="font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
+                  <h3 className="group font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                       Turn physical outcomes into better world models.
                     </span>{" "}
                     Every observation, failure, and verified consequence feeds
@@ -835,8 +835,8 @@ env = EnvironmentContract(
               <div className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-5 flex flex-col gap-6">
                   <div>
-                    <h4 className="font-sans text-[20px] leading-[1.3] font-normal text-[#888]">
-                      <span className="text-[#FFFFFF]">
+                    <h4 className="group font-sans text-[20px] leading-[1.3] font-normal text-[#888]">
+                      <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                         Research compute built for physical AI.
                       </span>{" "}
                       Orchestrated multi-node clusters for training, simulation,

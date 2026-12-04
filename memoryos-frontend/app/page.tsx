@@ -11,6 +11,7 @@ import { InfrastructureBannerSection } from "@/components/landing/infrastructure
 import { InfrastructureShowcaseSection } from "@/components/landing/infrastructure-showcase-section";
 import { ResearchShowcaseSection } from "@/components/landing/research-showcase-section";
 import { PartnerContactSection } from "@/components/landing/partner-contact-section";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
@@ -276,6 +277,9 @@ export default function Home() {
         {/* 8. Provenance Guarantees & Partner Inquiry */}
         <PartnerContactSection />
       </main>
+
+      {/* 9. HOROS Research Lab Footer */}
+      <LandingFooter />
 
       {/* Global Floating Composer that appears on scroll and docks using GSAP */}
       <div
