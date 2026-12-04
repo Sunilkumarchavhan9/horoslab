@@ -67,19 +67,19 @@ const RELATED_PROGRAMS = [
   {
     tag: "MANIFOLD · SPATIAL",
     title: "MANIFOLD-001: Persistent 3D Scene Reconstruction",
-    image: "/images/research/manifold-1.jpg",
+    image: "/images/probe1/related-manifold.jpg",
     href: "/research#manifold",
   },
   {
     tag: "IMPULSE · EMBODIED",
     title: "IMPULSE-001: Cross-Embodiment Skill Generalization",
-    image: "/images/research/impulse-1.jpg",
+    image: "/images/probe1/related-impulse.jpg",
     href: "/research#impulse",
   },
   {
     tag: "AEROPROBE-1 · CFD",
     title: "AEROPROBE-1-001: Airfoil Aerodynamic Flow Surrogate",
-    image: "/images/research/aeroprobe-2.jpg",
+    image: "/images/research/aeroprobe-3.jpg",
     href: "/research#aeroprobe-1",
   },
 ];
