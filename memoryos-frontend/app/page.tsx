@@ -8,6 +8,7 @@ import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
 import { InfrastructureBannerSection } from "@/components/landing/infrastructure-banner-section";
+import { InfrastructureShowcaseSection } from "@/components/landing/infrastructure-showcase-section";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
@@ -258,6 +259,14 @@ export default function Home() {
 
         {/* 5. HOROS Research Infrastructure Banner */}
         <InfrastructureBannerSection
+          onOpenSignIn={() => {
+            setAuthModalMode("sign-in");
+            setAuthModalOpen(true);
+          }}
+        />
+
+        {/* 6. HOROS Research Infrastructure Showcase */}
+        <InfrastructureShowcaseSection
           onOpenSignIn={() => {
             setAuthModalMode("sign-in");
             setAuthModalOpen(true);
