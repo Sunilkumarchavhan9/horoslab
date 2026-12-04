@@ -4,6 +4,7 @@ import { isClerkEnabled } from "@/lib/clerk";
 import { DatadogRumInitLoader } from "@/components/observability/datadog-rum-init-loader";
 import { GlobalPixelButtonLoader } from "@/components/ui/global-pixel-button-loader";
 import { ThemePreferenceRoot } from "@/components/memoryos/theme-preference-root";
+import { CookieConsentBanner } from "@/components/landing/cookie-consent-banner";
 import { ClerkRootProvider } from "@/components/auth/clerk-root-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
@@ -99,6 +100,7 @@ export default function RootLayout({
               ) : (
                 children
               )}
+              <CookieConsentBanner />
             </ThemePreferenceRoot>
           </PostHogProvider>
           </AuthProvider>
