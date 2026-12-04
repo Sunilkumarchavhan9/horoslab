@@ -180,8 +180,8 @@ export function ManifoldShowcaseSection() {
             })}
           </div>
 
-          {/* Framed Main Content Column */}
-          <div className="lg:border-x lg:border-white/10 divide-y divide-white/10">
+          {/* Main Content Column */}
+          <div className="flex flex-col">
             {/* ============================================================
                 1. MANIFOLD — Spatial World Model
                ============================================================ */}
@@ -197,8 +197,8 @@ export function ManifoldShowcaseSection() {
                     </span>
                     <span>MANIFOLD</span>
                   </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
+                  <p className="group font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                       Spatial intelligence for persistent 3D worlds.
                     </span>{" "}
                     Reconstruct, represent, and reason about 3D environments
@@ -326,8 +326,8 @@ export function ManifoldShowcaseSection() {
                     </span>
                     <span>IMPULSE</span>
                   </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
+                  <p className="group font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                       General-purpose robotic intelligence across embodiments.
                     </span>{" "}
                     Understand task instructions and multimodal observations,
@@ -411,8 +411,8 @@ export function ManifoldShowcaseSection() {
                     </span>
                     <span>PROBE-1</span>
                   </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
+                  <p className="group font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                       Action-conditioned physical prediction for humanoids.
                     </span>{" "}
                     Estimate future pose, joint states, contact transitions,
@@ -496,8 +496,8 @@ export function ManifoldShowcaseSection() {
                     </span>
                     <span>AEROPROBE-1</span>
                   </div>
-                  <p className="font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
-                    <span className="text-[#FFFFFF]">
+                  <p className="group font-sans text-[17px] sm:text-[19px] leading-[1.42] font-normal text-[#888]">
+                    <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                       Scientific ML for aircraft aerodynamic fields.
                     </span>{" "}
                     Predict pressure, velocity, lift, and drag from geometry and

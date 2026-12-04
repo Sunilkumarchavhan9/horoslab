@@ -39,7 +39,7 @@ export function LabThesisSection() {
               physical evidence.
             </p>
 
-            <p className="font-sans text-[clamp(14px,1.15vw,17px)] leading-[1.6] text-[#FFFFFF] font-normal">
+            <p className="group font-sans text-[clamp(14px,1.15vw,17px)] leading-[1.6] text-[#FFFFFF] font-normal cursor-default">
               <span className="horos-heatmap-hover-text transition-colors duration-300">
                 Build the science before scaling.
               </span>

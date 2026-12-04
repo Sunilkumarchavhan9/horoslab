@@ -7,6 +7,11 @@ import { LandingHero } from "@/components/landing/landing-hero";
 import { LabThesisSection } from "@/components/landing/lab-thesis-section";
 import { ResultInspectionSection } from "@/components/landing/result-inspection-section";
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
+import { InfrastructureBannerSection } from "@/components/landing/infrastructure-banner-section";
+import { InfrastructureShowcaseSection } from "@/components/landing/infrastructure-showcase-section";
+import { ResearchShowcaseSection } from "@/components/landing/research-showcase-section";
+import { PartnerContactSection } from "@/components/landing/partner-contact-section";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
@@ -254,7 +259,27 @@ export default function Home() {
 
         {/* 4. MANIFOLD Spatial World Model Showcase */}
         <ManifoldShowcaseSection />
+
+        {/* 5. HOROS Research Infrastructure Banner */}
+        <InfrastructureBannerSection
+          onOpenSignIn={() => {
+            setAuthModalMode("sign-in");
+            setAuthModalOpen(true);
+          }}
+        />
+
+        {/* 6. HOROS Research Infrastructure Showcase */}
+        <InfrastructureShowcaseSection />
+
+        {/* 7. HOROS Research Contributions Showcase */}
+        <ResearchShowcaseSection />
+
+        {/* 8. Provenance Guarantees & Partner Inquiry */}
+        <PartnerContactSection />
       </main>
+
+      {/* 9. HOROS Research Lab Footer */}
+      <LandingFooter />
 
       {/* Global Floating Composer that appears on scroll and docks using GSAP */}
       <div
