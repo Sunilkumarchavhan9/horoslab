@@ -163,8 +163,14 @@ export function LandingFooter() {
             </div>
 
             {/* Oversized Centered Full-Width HOROS LAB Wordmark */}
-            <div className="group pt-4 select-none overflow-hidden w-full flex justify-center">
-              <div className="w-full text-center font-sans font-semibold tracking-[0.15em] uppercase text-[clamp(48px,11.8vw,174px)] leading-[0.88] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default">
+            <div
+              className="group pt-4 select-none w-full flex justify-center"
+              style={{ containerType: "inline-size" }}
+            >
+              <div
+                className="w-full text-center font-sans font-semibold tracking-[0.1em] uppercase leading-[0.9] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default"
+                style={{ fontSize: "clamp(32px, 11.8cqw, 152px)" }}
+              >
                 HOROS LAB
               </div>
             </div>
