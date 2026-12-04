@@ -30,7 +30,7 @@ export function PartnerContactSection() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-5">
                 <h2 className="font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
-                  <span className="text-[#FFFFFF]">
+                  <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
                     Your data. Your models. Your physical edge.
                   </span>{" "}
                   Built for frontier research teams, robotics labs, and
@@ -75,8 +75,10 @@ export function PartnerContactSection() {
             {/* 2. Partner / Real-Time Collaboration Form */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-4">
               <div className="lg:col-span-4 flex flex-col gap-2">
-                <div className="inline-flex items-center gap-2 font-sans text-[20px] sm:text-[22px] font-normal text-[#FFFFFF]">
-                  <span>Work with our team</span>
+                <div className="inline-flex items-center gap-2 font-sans text-[20px] sm:text-[22px] font-normal text-[#FFFFFF] cursor-default">
+                  <span className="horos-heatmap-hover-text transition-colors duration-300">
+                    Work with our team
+                  </span>
                   <ArrowRight size={16} strokeWidth={2} />
                 </div>
                 <p className="font-sans text-[15px] leading-[1.45] text-[#888]">
