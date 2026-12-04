@@ -266,12 +266,7 @@ export default function Home() {
         />
 
         {/* 6. HOROS Research Infrastructure Showcase */}
-        <InfrastructureShowcaseSection
-          onOpenSignIn={() => {
-            setAuthModalMode("sign-in");
-            setAuthModalOpen(true);
-          }}
-        />
+        <InfrastructureShowcaseSection />
       </main>
 
       {/* Global Floating Composer that appears on scroll and docks using GSAP */}
