@@ -144,7 +144,7 @@ export function ResearchShowcaseSection() {
   return (
     <section
       id="research-contributions"
-      className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans border-t border-white/10"
+      className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans"
     >
       {/* Top Section Intro */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
@@ -178,10 +178,10 @@ export function ResearchShowcaseSection() {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToBlock(item.id)}
-                  className={`text-left pl-3 py-0.5 border-l transition-colors cursor-pointer ${
+                  className={`text-left py-0.5 transition-colors cursor-pointer ${
                     isActive
-                      ? "border-[#FFFFFF] text-[#FFFFFF]"
-                      : "border-transparent text-[#5f5f58] hover:text-[#a8a79c]"
+                      ? "text-[#FFFFFF]"
+                      : "text-[#5f5f58] hover:text-[#a8a79c]"
                   }`}
                 >
                   {item.label}
@@ -190,8 +190,8 @@ export function ResearchShowcaseSection() {
             })}
           </div>
 
-          {/* Framed Main Content Column */}
-          <div className="lg:border-x lg:border-white/10 divide-y divide-white/10">
+          {/* Main Content Column (no border lines) */}
+          <div className="flex flex-col">
             {/* ============================================================
                 1. HIGHLIGHTS
                ============================================================ */}
@@ -207,8 +207,8 @@ export function ResearchShowcaseSection() {
               </div>
 
               {/* Featured Split Card */}
-              <div className="border border-white/10 bg-[#0b0b0b]">
-                <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+              <div className="bg-[#0b0b0b]">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
                     <div className="flex flex-col gap-3">
                       <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
@@ -223,7 +223,7 @@ export function ResearchShowcaseSection() {
                         generalization tests before scaling compute or model
                         size.
                       </p>
-                      <div className="mt-2 px-3 py-2 border border-white/10 bg-[#121212] font-mono text-[10px] text-[#b5b5ac] overflow-x-auto whitespace-nowrap">
+                      <div className="mt-2 px-3 py-2 bg-[#121212] font-mono text-[10px] text-[#b5b5ac] overflow-x-auto whitespace-nowrap">
                         $ horos verify --tracks manifold,impulse,probe-1,aeroprobe-1
                       </div>
                     </div>
@@ -259,7 +259,7 @@ export function ResearchShowcaseSection() {
                 </div>
 
                 {/* 3 Secondary Highlight Row */}
-                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-t border-white/10">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#151515]">
                   {[
                     {
                       tag: "MANIFOLD-001",
@@ -283,7 +283,7 @@ export function ResearchShowcaseSection() {
                     <Link
                       key={item.tag}
                       href={item.href}
-                      className="p-5 flex flex-col justify-between gap-6 hover:bg-white/[0.02] transition-colors group"
+                      className="p-5 bg-[#0b0b0b] flex flex-col justify-between gap-6 hover:bg-[#111111] transition-colors group"
                     >
                       <div className="flex flex-col gap-2">
                         <span className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#6f6f68]">
@@ -324,7 +324,7 @@ export function ResearchShowcaseSection() {
                     disabled={!canPrev}
                     onClick={() => setPageOffset((p) => Math.max(0, p - 1))}
                     aria-label="Previous research notes"
-                    className="w-7 h-7 border border-white/15 flex items-center justify-center text-[#FFFFFF] disabled:opacity-30 hover:border-white/45 transition-colors cursor-pointer disabled:cursor-default"
+                    className="w-7 h-7 bg-[#0b0b0b] flex items-center justify-center text-[#FFFFFF] disabled:opacity-30 hover:bg-[#1e1e1e] transition-colors cursor-pointer disabled:cursor-default"
                   >
                     <ChevronLeft size={12} />
                   </button>
@@ -352,10 +352,10 @@ export function ResearchShowcaseSection() {
                         setActiveCategory(cat);
                         setPageOffset(0);
                       }}
-                      className={`pl-2 border-l transition-colors cursor-pointer ${
+                      className={`transition-colors cursor-pointer ${
                         isActive
-                          ? "border-[#FFFFFF] text-[#FFFFFF]"
-                          : "border-transparent text-[#6f6f68] hover:text-[#b5b5ac]"
+                          ? "text-[#FFFFFF]"
+                          : "text-[#6f6f68] hover:text-[#b5b5ac]"
                       }`}
                     >
                       {cat}
@@ -372,7 +372,7 @@ export function ResearchShowcaseSection() {
                     href={note.href}
                     className="group flex flex-col gap-3"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-[#0b0b0b]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0b]">
                       <img
                         src={note.image}
                         alt={note.title}
@@ -383,7 +383,7 @@ export function ResearchShowcaseSection() {
                         className="absolute inset-0 bg-black/45"
                       />
                       <div className="relative z-10 h-full w-full p-3 flex items-center justify-center text-center">
-                        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#FFFFFF] border border-white/25 bg-black/50 px-2.5 py-1">
+                        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#FFFFFF] bg-black/60 px-2.5 py-1">
                           {note.overlayLabel}
                         </span>
                       </div>
