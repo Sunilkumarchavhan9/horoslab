@@ -33,16 +33,17 @@ export function InfrastructureBannerSection({
             <h2 className="font-sans text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.025em] leading-[1.08] text-white">
               Research Infrastructure.
               <br />
-              Built for Physical AI.
+              Built for Frontier World Models.
             </h2>
           </div>
 
           {/* Right: Description + Two Actions */}
           <div className="lg:col-span-5 lg:col-start-8 flex flex-col items-start gap-6">
             <p className="font-sans text-[15px] sm:text-[16px] leading-[1.6] text-white/95 font-normal max-w-md">
-              The shared systems behind frontier model research. From grounded
-              physical data and simulation environments to experiment
-              orchestration, verification, and hardware deployment.
+              The research systems behind HOROS models. From data acquisition
+              and model training to simulation, sandboxed experiments,
+              evaluation, and compute, we are building the foundation for
+              reproducible frontier AI research.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
@@ -50,7 +51,7 @@ export function InfrastructureBannerSection({
                 href="/horos"
                 className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-white text-[#151515] font-mono font-semibold px-4 h-9 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
-                <span>Explore Infrastructure</span>
+                <span>Explore Research Systems</span>
                 <ArrowRight size={12} strokeWidth={2.2} />
               </Link>
 
