@@ -9,6 +9,7 @@ import { ResultInspectionSection } from "@/components/landing/result-inspection-
 import { ManifoldShowcaseSection } from "@/components/landing/manifold-showcase-section";
 import { InfrastructureBannerSection } from "@/components/landing/infrastructure-banner-section";
 import { InfrastructureShowcaseSection } from "@/components/landing/infrastructure-showcase-section";
+import { ResearchShowcaseSection } from "@/components/landing/research-showcase-section";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
@@ -267,6 +268,9 @@ export default function Home() {
 
         {/* 6. HOROS Research Infrastructure Showcase */}
         <InfrastructureShowcaseSection />
+
+        {/* 7. HOROS Research Contributions Showcase */}
+        <ResearchShowcaseSection />
       </main>
 
       {/* Global Floating Composer that appears on scroll and docks using GSAP */}
