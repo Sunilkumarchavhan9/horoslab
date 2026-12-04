@@ -162,9 +162,9 @@ export function LandingFooter() {
               ))}
             </div>
 
-            {/* Oversized Subtle HOROS LAB Wordmark */}
-            <div className="group pt-4 select-none overflow-hidden">
-              <div className="font-sans font-semibold tracking-[0.08em] uppercase text-[clamp(44px,9.4vw,132px)] leading-[0.9] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default">
+            {/* Oversized Centered Full-Width HOROS LAB Wordmark */}
+            <div className="group pt-4 select-none overflow-hidden w-full flex justify-center">
+              <div className="w-full text-center font-sans font-semibold tracking-[0.12em] uppercase text-[clamp(44px,10.2vw,148px)] leading-[0.9] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default">
                 HOROS LAB
               </div>
             </div>
