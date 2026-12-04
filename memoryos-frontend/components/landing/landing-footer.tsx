@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Monitor, Moon, Sun } from "lucide-react";
+import { useThemePreferenceContext } from "@/components/memoryos/theme-preference-provider";
 
 type FooterLinkItem = {
   label: string;
@@ -82,9 +83,11 @@ const FOOTER_COLUMNS: {
   ];
 
 export function LandingFooter() {
-  const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">(
-    "system",
-  );
+  const themeCtx = useThemePreferenceContext();
+  const themeMode = themeCtx?.preference ?? "system";
+  const setThemeMode = (mode: "system" | "light" | "dark") => {
+    themeCtx?.setThemePreference(mode);
+  };
   return (
     <footer className="relative w-full bg-[#151515] text-[#FFFFFF] font-sans overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">

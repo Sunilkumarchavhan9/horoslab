@@ -2605,3 +2605,36 @@ p,
 .text-gray-500 {
   color: #F0EFC1 !important;
 }
+
+/* Landing page real-time light mode support when footer/system theme is light */
+html[data-theme="light"] .horos-landing-root {
+  background-color: #f7f7f5 !important;
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(:has(img[src*="card-bg"])):not(:has(video.opacity-100)),
+html[data-theme="light"] .horos-landing-root footer {
+  background-color: #f7f7f5 !important;
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root footer h1,
+html[data-theme="light"] .horos-landing-root footer h2,
+html[data-theme="light"] .horos-landing-root footer span,
+html[data-theme="light"] .horos-landing-root footer a,
+html[data-theme="light"] .horos-landing-root section:not(:has(img[src*="card-bg"])) h1,
+html[data-theme="light"] .horos-landing-root section:not(:has(img[src*="card-bg"])) h2,
+html[data-theme="light"] .horos-landing-root section:not(:has(img[src*="card-bg"])) h3,
+html[data-theme="light"] .horos-landing-root section:not(:has(img[src*="card-bg"])) h4 {
+  color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root section:not(:has(img[src*="card-bg"])) p {
+  color: #4a4a44 !important;
+}
+html[data-theme="light"] .horos-landing-root input,
+html[data-theme="light"] .horos-landing-root textarea {
+  background-color: #ffffff !important;
+  color: #151515 !important;
+  border: 1px solid rgba(21, 21, 21, 0.14) !important;
+}
+html[data-theme="light"] .horos-landing-root footer .text-white\/\[0\.08\] {
+  color: rgba(21, 21, 21, 0.08) !important;
+}
