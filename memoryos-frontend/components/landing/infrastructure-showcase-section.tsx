@@ -669,111 +669,139 @@ env = EnvironmentContract(
                 </div>
               </div>
 
-              {/* Minimal Geometric Reality Learning Loop Triangle */}
-              <div className="border border-white/10 bg-[#0b0b0b] py-10 px-6 flex flex-col items-center justify-center gap-6">
-                <svg
-                  viewBox="0 0 520 260"
-                  className="w-full max-w-[480px] h-auto"
-                  aria-label="HOROS Reality Learning Loop"
-                >
-                  <polygon
-                    points="260,30 430,220 90,220"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.22)"
-                    strokeWidth="1"
-                  />
-                  <polygon
-                    points="260,96 322,190 198,190"
-                    fill="rgba(255,255,255,0.03)"
-                    stroke="rgba(255,255,255,0.55)"
-                    strokeWidth="1"
-                  />
-                  <line
-                    x1="260"
-                    y1="30"
-                    x2="260"
-                    y2="96"
-                    stroke="rgba(255,255,255,0.22)"
-                  />
-                  <line
-                    x1="430"
-                    y1="220"
-                    x2="322"
-                    y2="190"
-                    stroke="rgba(255,255,255,0.22)"
-                  />
-                  <line
-                    x1="90"
-                    y1="220"
-                    x2="198"
-                    y2="190"
-                    stroke="rgba(255,255,255,0.22)"
-                  />
-                  <circle cx="260" cy="30" r="3" fill="#FFFFFF" />
-                  <circle cx="430" cy="220" r="3" fill="#FFFFFF" />
-                  <circle cx="90" cy="220" r="3" fill="#FFFFFF" />
+              {/* HOROS Intelligence Graph & Closed-Loop Architecture */}
+              <div className="relative border border-white/10 bg-[#0b0b0b]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t border-l border-white/40 z-20"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -right-px w-2.5 h-2.5 border-t border-r border-white/40 z-20"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -left-px w-2.5 h-2.5 border-b border-l border-white/40 z-20"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b border-r border-white/40 z-20"
+                />
 
-                  <text
-                    x="260"
-                    y="16"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="10"
-                    fontFamily="monospace"
-                    letterSpacing="1.2"
-                  >
-                    OBSERVE REALITY
-                  </text>
-                  <text
-                    x="435"
-                    y="242"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="10"
-                    fontFamily="monospace"
-                    letterSpacing="1.2"
-                  >
-                    ACQUIRE &amp; VERIFY
-                  </text>
-                  <text
-                    x="85"
-                    y="242"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="10"
-                    fontFamily="monospace"
-                    letterSpacing="1.2"
-                  >
-                    TEACH &amp; EVOLVE
-                  </text>
-                  <text
-                    x="260"
-                    y="162"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="10"
-                    fontFamily="monospace"
-                    letterSpacing="1.5"
-                  >
-                    HOROS GRAPH
-                  </text>
-                </svg>
-
-                <div className="flex flex-col items-center gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#8e8e86]">
-                    ADMISSION GATE · PROVENANCE &amp; INTEGRITY VERIFIED
-                  </span>
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: 28 }).map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={`w-1 h-3 ${
-                          idx < 20 ? "bg-white/75" : "bg-white/15"
-                        }`}
-                      />
-                    ))}
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 min-h-[36px] border-b border-white/10 bg-[#121212] font-mono text-[10px] tracking-[0.08em] uppercase">
+                  <div className="flex items-center gap-2 text-[#8e8e86]">
+                    <span className="w-1.5 h-1.5 rounded-full horos-heatmap-line shrink-0" />
+                    <span className="text-[#FFFFFF]">
+                      HOROS INTELLIGENCE GRAPH
+                    </span>
+                    <span className="text-[#4a4a44]">·</span>
+                    <span className="hidden sm:inline text-[#7e7e76]">
+                      REALITY LEARNING LOOP
+                    </span>
                   </div>
+                  <span className="text-[#6f6f68]">
+                    PROVENANCE &amp; ADMISSION VERIFIED
+                  </span>
                 </div>
+
+                {/* 4-Stage Closed-Loop Pipeline */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-b border-white/10">
+                  {[
+                    {
+                      step: "01",
+                      title: "Observe Reality",
+                      detail: "Sensors, physical state, trajectories & telemetry",
+                    },
+                    {
+                      step: "02",
+                      title: "Knowledge Gap",
+                      detail: "Unknowns, uncertainty & failure mining",
+                    },
+                    {
+                      step: "03",
+                      title: "Verify & Admit",
+                      detail: "Ground truth, rights & leakage isolation",
+                    },
+                    {
+                      step: "04",
+                      title: "Teach & Evolve",
+                      detail: "Candidate training, promotion & next mission",
+                    },
+                  ].map((stage, idx) => (
+                    <div
+                      key={stage.step}
+                      className="p-5 flex flex-col justify-between gap-3 bg-[#0e0e0e]"
+                    >
+                      <div className="flex items-center justify-between font-mono text-[10px] uppercase">
+                        <span className="text-[#6f6f68]">STAGE {stage.step}</span>
+                        {idx < 3 ? (
+                          <ArrowRight size={11} className="text-[#6f6f68]" />
+                        ) : (
+                          <span className="text-[#8e8e86]">LOOP → 01</span>
+                        )}
+                      </div>
+                      <div>
+                        <div className="font-sans text-[14px] font-medium text-[#FFFFFF] mb-1">
+                          {stage.title}
+                        </div>
+                        <p className="font-sans text-[12px] text-[#888] leading-relaxed">
+                          {stage.detail}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 3-Pillar Intelligence Graph Matrix */}
+                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 bg-[#0b0b0b]">
+                  {[
+                    {
+                      pillar: "REALITY",
+                      items: [
+                        "World State",
+                        "Physical State",
+                        "Sensors & Telemetry",
+                        "Reality Knowledge",
+                      ],
+                    },
+                    {
+                      pillar: "INTELLIGENCE",
+                      items: [
+                        "Models & Versions",
+                        "Data & Context",
+                        "Training & Capabilities",
+                        "Runtime & Compute",
+                      ],
+                    },
+                    {
+                      pillar: "HISTORY",
+                      items: [
+                        "Experience & Lessons",
+                        "Verified Evidence",
+                        "Evaluations & Outcomes",
+                        "Lineage & Provenance",
+                      ],
+                    },
+                  ].map((col) => (
+                    <div key={col.pillar} className="p-5 flex flex-col gap-3">
+                      <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#FFFFFF]">
+                        {col.pillar}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {col.items.map((item) => (
+                          <span
+                            key={item}
+                            className="font-mono text-[10px] px-2 py-1 border border-white/10 bg-[#121212] text-[#9e9e94]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="h-[2px] w-full horos-heatmap-line opacity-70" />
               </div>
 
               {/* 01 / 02 / 03 Loop Breakdown */}
