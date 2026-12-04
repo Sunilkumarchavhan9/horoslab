@@ -847,7 +847,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Globe
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
@@ -866,7 +867,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Bot
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
@@ -885,7 +887,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Activity
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
@@ -904,7 +907,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Wind
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
