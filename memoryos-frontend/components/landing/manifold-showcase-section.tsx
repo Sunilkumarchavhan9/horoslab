@@ -344,8 +344,7 @@ export function ManifoldShowcaseSection() {
               <ModelFrame
                 experimentId="IMPULSE-001"
                 experimentLabel="Embodied Control"
-                videoSrc="/video/humanoidrobo.mp4"
-                trimEndSeconds={3.5}
+                videoSrc="/video/impulse-001.mp4"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
@@ -429,7 +428,7 @@ export function ManifoldShowcaseSection() {
               <ModelFrame
                 experimentId="PROBE-1-001"
                 experimentLabel="Physical Prediction"
-                videoSrc="/video/probe-001.mp4"
+                videoSrc="/video/probe-1.mp4"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
@@ -514,7 +513,7 @@ export function ManifoldShowcaseSection() {
               <ModelFrame
                 experimentId="AEROPROBE-1-001"
                 experimentLabel="Aerodynamics Flow Field"
-                videoSrc="/video/areo-probe001.mp4"
+                videoSrc="/video/areoprobe0.1.mp4"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
