@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendEarlyAccessConfirmationEmail } from "@/lib/email-service";
+import { sendPartnerInquiryEmail } from "@/lib/email-service";
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,10 +19,13 @@ export async function POST(request: NextRequest) {
     }
 
     const fullName = [firstName, lastName].filter(Boolean).join(" ");
-    const result = await sendEarlyAccessConfirmationEmail({
-      email: workEmail,
-      name: fullName || organization || undefined,
-      provider: "partner_inquiry",
+    const result = await sendPartnerInquiryEmail({
+      workEmail,
+      firstName,
+      lastName,
+      organization,
+      website,
+      details,
     });
 
     const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;

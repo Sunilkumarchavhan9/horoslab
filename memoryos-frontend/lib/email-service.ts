@@ -173,7 +173,31 @@ https://cal.com/vegito
 HOROS Infrastructure Group
 https://horoslab.io`;
 
-  // Path A: Resend API if key is present
+  return dispatchEmail({
+    to: normalizedEmail,
+    subject,
+    text: textContent,
+    html: htmlContent,
+    logLabel: `signup for ${normalizedEmail} (${provider})`,
+  });
+}
+
+async function dispatchEmail(params: {
+  to: string;
+  replyTo?: string;
+  subject: string;
+  text: string;
+  html: string;
+  logLabel: string;
+}): Promise<SendResult> {
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpPort = Number(process.env.SMTP_PORT || 587);
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+  const fromAddress =
+    process.env.SMTP_FROM || '"HOROS Access Group" <access@horoslab.io>';
+  const resendApiKey = process.env.RESEND_API_KEY;
+
   if (resendApiKey) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
@@ -184,24 +208,26 @@ https://horoslab.io`;
         },
         body: JSON.stringify({
           from: fromAddress,
-          to: normalizedEmail,
-          subject,
-          html: htmlContent,
-          text: textContent,
+          to: params.to,
+          reply_to: params.replyTo,
+          subject: params.subject,
+          html: params.html,
+          text: params.text,
         }),
       });
       const data = await res.json();
       if (res.ok) {
-        console.info(`[HOROS Email] Sent via Resend to ${normalizedEmail} (ID: ${data?.id})`);
+        console.info(
+          `[HOROS Email] Sent via Resend to ${params.to} (ID: ${data?.id})`,
+        );
         return { success: true, messageId: data?.id };
       }
       console.warn("[HOROS Email] Resend API returned error:", data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("[HOROS Email] Resend fetch error:", err);
     }
   }
 
-  // Path B: Standard SMTP via nodemailer if SMTP credentials present
   if (smtpHost && smtpUser && smtpPass) {
     try {
       const transporter = nodemailer.createTransport({
@@ -216,26 +242,126 @@ https://horoslab.io`;
 
       const info = await transporter.sendMail({
         from: fromAddress,
-        to: normalizedEmail,
-        subject,
-        text: textContent,
-        html: htmlContent,
+        to: params.to,
+        replyTo: params.replyTo,
+        subject: params.subject,
+        text: params.text,
+        html: params.html,
       });
 
-      console.info(`[HOROS Email] Real-time email delivered via SMTP to ${normalizedEmail} (MessageId: ${info.messageId})`);
+      console.info(
+        `[HOROS Email] Real-time email delivered via SMTP to ${params.to} (MessageId: ${info.messageId})`,
+      );
       return { success: true, messageId: info.messageId };
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "SMTP error";
       console.error("[HOROS Email] SMTP sendMail error:", err);
-      return { success: false, error: err?.message };
+      return { success: false, error: message };
     }
   }
 
-  // Path C: Local dev / preview mode logging
-  console.info(`[HOROS Email Simulation] Recorded signup for ${normalizedEmail} (${provider}). Configure SMTP_HOST/USER/PASS or RESEND_API_KEY in .env.local for live dispatch.`);
+  console.info(
+    `[HOROS Email Simulation] Recorded ${params.logLabel}. Configure SMTP_HOST/USER/PASS or RESEND_API_KEY in .env.local for live dispatch.`,
+  );
   return {
     success: true,
     simulated: true,
     messageId: `sim_${Date.now()}`,
   };
+}
+
+export interface PartnerInquiryEmailParams {
+  workEmail: string;
+  firstName?: string;
+  lastName?: string;
+  organization?: string;
+  website?: string;
+  details?: string;
+}
+
+function recordPartnerInquiryToFile(
+  record: PartnerInquiryEmailParams & { timestamp: string },
+) {
+  try {
+    const dataDir = path.join(process.cwd(), "data");
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+    const filePath = path.join(dataDir, "partner-inquiries.json");
+    let existing: unknown[] = [];
+    if (fs.existsSync(filePath)) {
+      try {
+        existing = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      } catch {
+        existing = [];
+      }
+    }
+    existing.unshift(record);
+    fs.writeFileSync(filePath, JSON.stringify(existing, null, 2), "utf8");
+  } catch (err) {
+    console.warn("[HOROS Partner Inquiry] Could not write to file:", err);
+  }
+}
+
+export async function sendPartnerInquiryEmail(
+  params: PartnerInquiryEmailParams,
+): Promise<SendResult> {
+  const toAddress = process.env.PARTNER_INQUIRY_TO || "sunil@horoslab.org";
+  const timestamp = new Date().toISOString();
+  const fullName = [params.firstName, params.lastName]
+    .filter(Boolean)
+    .join(" ");
+
+  recordPartnerInquiryToFile({ ...params, timestamp });
+
+  void triggerSignupWebhook({
+    email: params.workEmail,
+    name: fullName || params.organization || undefined,
+    provider: "partner_inquiry",
+    timestamp,
+  });
+
+  const subject = `HOROS Partner Inquiry: ${params.organization || fullName || params.workEmail}`;
+  const text = [
+    "NEW HOROS PARTNER INQUIRY",
+    `Work Email: ${params.workEmail}`,
+    `Name: ${fullName || "N/A"}`,
+    `Lab / Organization: ${params.organization || "N/A"}`,
+    `Website: ${params.website || "N/A"}`,
+    `Submitted At: ${timestamp}`,
+    "",
+    "Collaboration Details:",
+    params.details || "(None provided)",
+  ].join("\n");
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<body style="margin:0;padding:24px;background:#151515;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <div style="max-width:560px;margin:0 auto;background:#0b0b0b;border:1px solid rgba(255,255,255,0.12);padding:28px;">
+    <div style="font-family:monospace;font-size:11px;letter-spacing:0.08em;color:#888;text-transform:uppercase;margin-bottom:12px;">HOROS LAB // PARTNER INQUIRY</div>
+    <h2 style="margin:0 0 18px 0;font-size:18px;font-weight:500;color:#ffffff;">${params.organization || fullName || params.workEmail}</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;color:#d6d6ce;">
+      <tr><td style="padding:6px 0;color:#888;width:150px;">Work Email</td><td style="padding:6px 0;color:#fff;">${params.workEmail}</td></tr>
+      <tr><td style="padding:6px 0;color:#888;">Name</td><td style="padding:6px 0;">${fullName || "N/A"}</td></tr>
+      <tr><td style="padding:6px 0;color:#888;">Lab / Org</td><td style="padding:6px 0;">${params.organization || "N/A"}</td></tr>
+      <tr><td style="padding:6px 0;color:#888;">Website</td><td style="padding:6px 0;">${params.website || "N/A"}</td></tr>
+      <tr><td style="padding:6px 0;color:#888;">Timestamp</td><td style="padding:6px 0;">${timestamp}</td></tr>
+    </table>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+      <div style="font-family:monospace;font-size:10px;letter-spacing:0.08em;color:#888;text-transform:uppercase;margin-bottom:8px;">Collaboration Details</div>
+      <div style="font-size:13px;line-height:1.6;color:#ffffff;white-space:pre-wrap;">${params.details || "(None provided)"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  return dispatchEmail({
+    to: toAddress,
+    replyTo: params.workEmail,
+    subject,
+    text,
+    html,
+    logLabel: `partner inquiry from ${params.workEmail} to ${toAddress}`,
+  });
 }
 
