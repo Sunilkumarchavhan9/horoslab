@@ -30,6 +30,7 @@ interface ModelFrameProps {
   experimentLabel: string;
   videoSrc: string;
   videoClassName?: string;
+  viewportClassName?: string;
   trimEndSeconds?: number;
   headerControls?: React.ReactNode;
 }
@@ -39,6 +40,7 @@ function ModelFrame({
   experimentLabel,
   videoSrc,
   videoClassName = "w-full h-full object-cover object-center",
+  viewportClassName = "aspect-[21/9]",
   trimEndSeconds = 0,
   headerControls,
 }: ModelFrameProps) {
@@ -91,8 +93,10 @@ function ModelFrame({
         )}
       </div>
 
-      {/* Unobstructed 21:9 Video Viewport */}
-      <div className="relative aspect-[21/9] w-full bg-[#0b0b0b] overflow-hidden">
+      {/* Unobstructed Video Viewport */}
+      <div
+        className={`relative ${viewportClassName} w-full bg-[#0b0b0b] overflow-hidden`}
+      >
         <video
           key={videoSrc}
           autoPlay
@@ -429,6 +433,7 @@ export function ManifoldShowcaseSection() {
                 experimentId="PROBE-1-001"
                 experimentLabel="Physical Prediction"
                 videoSrc="/video/probe-1.mp4"
+                videoClassName="w-full h-full object-contain object-center"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
@@ -514,6 +519,8 @@ export function ManifoldShowcaseSection() {
                 experimentId="AEROPROBE-1-001"
                 experimentLabel="Aerodynamics Flow Field"
                 videoSrc="/video/areoprobe0.1.mp4"
+                viewportClassName="aspect-[21/9] max-h-[360px]"
+                videoClassName="w-full h-full object-contain object-center contrast-[1.04] saturate-[1.04]"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
