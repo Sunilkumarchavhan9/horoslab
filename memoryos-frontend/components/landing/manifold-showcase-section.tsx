@@ -417,7 +417,7 @@ export function ManifoldShowcaseSection() {
                 </div>
 
                 <Link
-                  href="/research#probe-1"
+                  href="/research/probe-1"
                   className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono text-[10px] tracking-[0.06em] uppercase px-4 h-8 transition-colors shrink-0"
                 >
                   <span>Explore PROBE-1</span>
