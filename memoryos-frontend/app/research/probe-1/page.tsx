@@ -107,10 +107,19 @@ function StaticHeatmapMechaBanner() {
       className="probe1-mecha-banner relative aspect-[16/9] w-full overflow-hidden bg-[#151515] mt-1"
       style={{ ["--probe1-banner-bg" as string]: "#151515" }}
     >
+      {/* Soft ambient green glow behind mecha */}
+      <div
+        aria-hidden="true"
+        className="probe1-mecha-glow absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 42%, rgba(132, 204, 22, 0.24) 0%, rgba(34, 197, 94, 0.1) 42%, transparent 72%)",
+        }}
+      />
       <img
         src="/images/probe1/probe1-mecha-hero.jpg"
         alt="PROBE-1 Transformers Mecha Particle Mesh"
-        className="w-full h-full object-cover object-center mix-blend-screen contrast-110"
+        className="probe1-mecha-float w-full h-full object-cover object-center mix-blend-screen contrast-110"
       />
       {/* Seamless #151515 (dark) / #f6f6f3 (light) edge integration (no hard image box) */}
       <div
