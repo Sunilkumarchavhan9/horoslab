@@ -396,35 +396,33 @@ export function LandingNavbar({
                           Spatial &amp; Embodied
                         </div>
                         <div className="flex flex-col gap-5">
-                          {MODELS.slice(0, 2).map((model) => {
-                            const Icon = model.icon;
-                            return (
-                              <Link
-                                key={model.title}
-                                href={model.href}
-                                onClick={handleItemClick}
-                                className="group flex items-start gap-3"
-                              >
-                                <Icon
-                                  size={16}
-                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
-                                />
-                                <div className="flex flex-col">
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                      {model.title}
-                                    </span>
-                                    <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
-                                      {model.experiment}
-                                    </span>
-                                  </div>
-                                  <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                    {model.desc}
+                          {MODELS.slice(0, 2).map((model) => (
+                            <Link
+                              key={model.title}
+                              href={model.href}
+                              onClick={handleItemClick}
+                              className="group flex items-start gap-3"
+                            >
+                              <HorosLogo
+                                variant="icon"
+                                size={16}
+                                className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              />
+                              <div className="flex flex-col">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                    {model.title}
+                                  </span>
+                                  <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
+                                    {model.experiment}
                                   </span>
                                 </div>
-                              </Link>
-                            );
-                          })}
+                                <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                  {model.desc}
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
                         </div>
                       </div>
 
@@ -434,35 +432,33 @@ export function LandingNavbar({
                           Physical Prediction
                         </div>
                         <div className="flex flex-col gap-5">
-                          {MODELS.slice(2, 4).map((model) => {
-                            const Icon = model.icon;
-                            return (
-                              <Link
-                                key={model.title}
-                                href={model.href}
-                                onClick={handleItemClick}
-                                className="group flex items-start gap-3"
-                              >
-                                <Icon
-                                  size={16}
-                                  className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
-                                />
-                                <div className="flex flex-col">
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                      {model.title}
-                                    </span>
-                                    <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
-                                      {model.experiment}
-                                    </span>
-                                  </div>
-                                  <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                    {model.desc}
+                          {MODELS.slice(2, 4).map((model) => (
+                            <Link
+                              key={model.title}
+                              href={model.href}
+                              onClick={handleItemClick}
+                              className="group flex items-start gap-3"
+                            >
+                              <HorosLogo
+                                variant="icon"
+                                size={16}
+                                className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              />
+                              <div className="flex flex-col">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                    {model.title}
+                                  </span>
+                                  <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
+                                    {model.experiment}
                                   </span>
                                 </div>
-                              </Link>
-                            );
-                          })}
+                                <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                  {model.desc}
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
                         </div>
                       </div>
 
@@ -851,7 +847,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Globe
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
@@ -870,7 +867,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Bot
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
@@ -889,7 +887,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Activity
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
@@ -908,7 +907,8 @@ export function LandingNavbar({
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
-                            <Wind
+                            <HorosLogo
+                              variant="icon"
                               size={16}
                               className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
                             />
