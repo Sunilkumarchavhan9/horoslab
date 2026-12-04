@@ -15,71 +15,71 @@ const FOOTER_COLUMNS: {
   heading: string;
   links: FooterLinkItem[];
 }[] = [
-  {
-    num: "01",
-    heading: "MODELS",
-    links: [
-      { label: "MANIFOLD", href: "/research#manifold" },
-      { label: "IMPULSE", href: "/research#impulse" },
-      { label: "PROBE-1", href: "/research#probe-1" },
-      { label: "AEROPROBE-1", href: "/research#aeroprobe-1" },
-      { label: "ALL PROGRAMS", href: "/research" },
-    ],
-  },
-  {
-    num: "02",
-    heading: "INFRASTRUCTURE",
-    links: [
-      { label: "DATA & GROUND TRUTH", href: "/research#data" },
-      { label: "TRAINING & RL", href: "/horos#training" },
-      { label: "SIMULATION", href: "/research#simulation" },
-      { label: "ORCHESTRATION", href: "/horos#orchestration" },
-      { label: "INFERENCE HARNESS", href: "/economics" },
-    ],
-  },
-  {
-    num: "03",
-    heading: "COMMUNITY",
-    links: [
-      { label: "X", href: "https://x.com/horoslab", external: true },
-      {
-        label: "LINKEDIN",
-        href: "https://www.linkedin.com/company/horoslab",
-        external: true,
-      },
-      {
-        label: "DISCORD",
-        href: "https://discord.gg/horoslab",
-        external: true,
-      },
-      {
-        label: "GITHUB",
-        href: "https://github.com/Sunilkumarchavhan9/horoslab",
-        external: true,
-      },
-    ],
-  },
-  {
-    num: "04",
-    heading: "RESEARCH",
-    links: [
-      { label: "RESEARCH THESIS", href: "/research" },
-      { label: "EVALUATION PRINCIPLES", href: "/research#evaluation" },
-      { label: "REPRODUCIBILITY", href: "/horos" },
-      { label: "GOVERNANCE & SAFETY", href: "/security" },
-    ],
-  },
-  {
-    num: "05",
-    heading: "LEGAL",
-    links: [
-      { label: "SECURITY", href: "/security" },
-      { label: "PRIVACY POLICY", href: "/privacy" },
-      { label: "TERMS OF SERVICE", href: "/terms" },
-      { label: "DATA PROVENANCE", href: "/horos#lineage" },
-    ],
-  },
-];
+    {
+      num: "01",
+      heading: "MODELS",
+      links: [
+        { label: "MANIFOLD", href: "/research#manifold" },
+        { label: "IMPULSE", href: "/research#impulse" },
+        { label: "PROBE-1", href: "/research#probe-1" },
+        { label: "AEROPROBE-1", href: "/research#aeroprobe-1" },
+        { label: "ALL PROGRAMS", href: "/research" },
+      ],
+    },
+    {
+      num: "02",
+      heading: "INFRASTRUCTURE",
+      links: [
+        { label: "DATA & GROUND TRUTH", href: "/research#data" },
+        { label: "TRAINING & RL", href: "/horos#training" },
+        { label: "SIMULATION", href: "/research#simulation" },
+        { label: "ORCHESTRATION", href: "/horos#orchestration" },
+        { label: "INFERENCE HARNESS", href: "/economics" },
+      ],
+    },
+    {
+      num: "03",
+      heading: "COMMUNITY",
+      links: [
+        { label: "X", href: "https://x.com/horoslab", external: true },
+        {
+          label: "LINKEDIN",
+          href: "https://www.linkedin.com/company/horoslab",
+          external: true,
+        },
+        {
+          label: "DISCORD",
+          href: "https://discord.gg/horoslab",
+          external: true,
+        },
+        {
+          label: "GITHUB",
+          href: "https://github.com/Sunilkumarchavhan9/horoslab",
+          external: true,
+        },
+      ],
+    },
+    {
+      num: "04",
+      heading: "RESEARCH",
+      links: [
+        { label: "RESEARCH THESIS", href: "/research" },
+        { label: "EVALUATION PRINCIPLES", href: "/research#evaluation" },
+        { label: "REPRODUCIBILITY", href: "/horos" },
+        { label: "GOVERNANCE & SAFETY", href: "/security" },
+      ],
+    },
+    {
+      num: "05",
+      heading: "LEGAL",
+      links: [
+        { label: "SECURITY", href: "/security" },
+        { label: "PRIVACY POLICY", href: "/privacy" },
+        { label: "TERMS OF SERVICE", href: "/terms" },
+        { label: "DATA PROVENANCE", href: "/horos#lineage" },
+      ],
+    },
+  ];
 
 export function LandingFooter() {
   const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">(
@@ -168,8 +168,8 @@ export function LandingFooter() {
               style={{ containerType: "inline-size" }}
             >
               <div
-                className="w-full text-center font-sans font-semibold tracking-[0.1em] uppercase leading-[0.9] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default"
-                style={{ fontSize: "clamp(32px, 11.8cqw, 152px)" }}
+                className="w-full text-center font-sans font-semibold tracking-[0.09em] uppercase leading-[0.88] whitespace-nowrap text-white/[0.08] horos-heatmap-hover-text transition-colors duration-500 cursor-default"
+                style={{ fontSize: "clamp(34px, 13.5cqw, 180px)" }}
               >
                 HOROS LAB
               </div>
@@ -191,11 +191,10 @@ export function LandingFooter() {
                     type="button"
                     onClick={() => setThemeMode("system")}
                     aria-label="System theme"
-                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${
-                      themeMode === "system"
+                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "system"
                         ? "bg-[#222222] text-[#FFFFFF]"
                         : "text-[#6f6f68] hover:text-[#FFFFFF]"
-                    }`}
+                      }`}
                   >
                     <Monitor size={13} />
                   </button>
@@ -203,11 +202,10 @@ export function LandingFooter() {
                     type="button"
                     onClick={() => setThemeMode("light")}
                     aria-label="Light theme"
-                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${
-                      themeMode === "light"
+                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "light"
                         ? "bg-[#222222] text-[#FFFFFF]"
                         : "text-[#6f6f68] hover:text-[#FFFFFF]"
-                    }`}
+                      }`}
                   >
                     <Sun size={13} />
                   </button>
@@ -215,11 +213,10 @@ export function LandingFooter() {
                     type="button"
                     onClick={() => setThemeMode("dark")}
                     aria-label="Dark theme"
-                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${
-                      themeMode === "dark"
+                    className={`w-7 h-7 flex items-center justify-center transition-colors cursor-pointer ${themeMode === "dark"
                         ? "bg-[#222222] text-[#FFFFFF]"
                         : "text-[#6f6f68] hover:text-[#FFFFFF]"
-                    }`}
+                      }`}
                   >
                     <Moon size={13} />
                   </button>
