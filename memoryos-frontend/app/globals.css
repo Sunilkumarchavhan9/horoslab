@@ -2782,3 +2782,36 @@ html[data-theme="light"] .horos-research-article svg line[stroke="rgba(255,255,2
 html[data-theme="light"] .horos-research-article svg text[fill="#ffffff"] {
   fill: #151515 !important;
 }
+
+/* Gentle movement & soft glow for PROBE-1 mecha hero */
+@keyframes probe1MechaFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1.01);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.028);
+  }
+}
+
+@keyframes probe1MechaGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.probe1-mecha-float {
+  animation: probe1MechaFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.probe1-mecha-glow {
+  animation: probe1MechaGlow 5.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}

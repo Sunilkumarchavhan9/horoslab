@@ -141,8 +141,8 @@ function StaticHeatmapMechaBanner() {
         <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/75 mb-1">
           PREDICTIVE TACTILE CONTROL BARRIER FUNCTIONS
         </span>
-        <div className="font-mono text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#FFFFFF]">
-          PROBE-1-001
+        <div className="font-mono text-2xl sm:text-3xl tracking-[0.16em] text-[#FFFFFF]">
+          PROBE-1 v.001
         </div>
       </div>
     </div>
