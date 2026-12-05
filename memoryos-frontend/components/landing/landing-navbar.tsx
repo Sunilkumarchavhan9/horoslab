@@ -1115,14 +1115,14 @@ export function LandingNavbar({
                           FEATURED
                         </div>
                         <Link
-                          href="/research/probe-1"
+                          href="/research"
                           onClick={handleItemClick}
                           className="group flex flex-col gap-3.5"
                         >
                           <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#0b110d]">
                             <img
                               src="/images/probe1/probe1-mecha-hero.jpg"
-                              alt="HOROS PROBE-1"
+                              alt="HOROS Frontier AI Research & Lab Infrastructure"
                               className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-85"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -1133,11 +1133,11 @@ export function LandingNavbar({
                             </div>
                           </div>
                           <div className="text-[13px] font-medium text-[#F0EFE2] leading-snug group-hover:text-white transition-colors">
-                            HOROS PROBE-1: predictive tactile CBFs, conformal uncertainty &amp; 100 Hz safety.
+                            HOROS — Frontier AI Research Lab &amp; Lab Infrastructure: world models &amp; research engine.
                           </div>
                           <div className="flex items-center justify-between pt-1">
                             <span className="font-mono text-[9px] tracking-[0.08em] uppercase px-1.5 py-0.5 bg-[#222222] text-[#C8C7BA] border border-white/10">
-                              RESEARCH
+                              ARCHITECTURE
                             </span>
                             <ArrowRight
                               size={12}
@@ -1164,16 +1164,16 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                Research
+                                Research Thesis
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Releases, frontier world models and technical reports.
+                                MANIFOLD, IMPULSE, PROBE-1 &amp; AEROPROBE-1 tracks.
                               </span>
                             </div>
                           </Link>
 
                           <Link
-                            href="/research/probe-1"
+                            href="/research#fabric"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
@@ -1183,16 +1183,16 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                PROBE-1 Paper
+                                Intelligence Graph
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Tactile Control Barrier Functions &amp; 100 Hz QP safety.
+                                Reality, Intelligence &amp; History lineage loop.
                               </span>
                             </div>
                           </Link>
 
                           <Link
-                            href="/capabilities"
+                            href="/research#simulation"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
@@ -1202,16 +1202,16 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                Capabilities
+                                Data &amp; RL Factory
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Guides, spatial modules and physical AI benchmarks.
+                                Ground Truth Factory, Isaac Lab &amp; Sim2Real.
                               </span>
                             </div>
                           </Link>
 
                           <Link
-                            href="/use-cases/embodied-humanoid-robots"
+                            href="/research#safety"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
@@ -1221,10 +1221,10 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                Use Cases
+                                Safety &amp; Governance
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Humanoid robotics, simulation and real-time control.
+                                Promotion gates, provenance &amp; physical bounds.
                               </span>
                             </div>
                           </Link>
@@ -1266,7 +1266,7 @@ export function LandingNavbar({
                           </a>
 
                           <Link
-                            href="/horos"
+                            href="/research/probe-1"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
@@ -1276,16 +1276,16 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                HOROS Platform
+                                PROBE-1 Paper
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Shared training, simulation and evaluation fabric.
+                                Predictive tactile control barrier functions.
                               </span>
                             </div>
                           </Link>
 
                           <Link
-                            href="/playground"
+                            href="/horos"
                             onClick={handleItemClick}
                             className="group flex items-start gap-3"
                           >
@@ -1295,10 +1295,10 @@ export function LandingNavbar({
                             />
                             <div className="flex flex-col">
                               <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
-                                Playground
+                                Inference Harness
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
-                                Live inference, telemetry and model evaluation.
+                                vLLM, SGLang, TensorRT-LLM &amp; kernel search.
                               </span>
                             </div>
                           </Link>
