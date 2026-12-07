@@ -279,18 +279,12 @@ export function LandingNavbar({
       {!bannerDismissed && (
         <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
           <div className="relative h-[28px] px-10 flex items-center justify-center">
-            <Link
-              href="/research"
-              className="group inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] hover:text-black transition-colors cursor-pointer truncate"
-            >
+            <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] truncate">
               <span className="w-1.5 h-1.5 rounded-full horos-heatmap-line shrink-0" />
               <span className="font-normal truncate">
                 Introducing HOROS: Frontier World Models and the Research Infrastructure Behind Them.
               </span>
-              <span className="font-semibold underline underline-offset-4 decoration-[#151515]/70 group-hover:decoration-[#151515] shrink-0">
-                Read Research Thesis
-              </span>
-            </Link>
+            </div>
 
             <button
               type="button"
@@ -362,34 +356,23 @@ export function LandingNavbar({
                   >
                     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr_240px] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Featured Visual Card (Right Column) */}
-                      <Link
-                        href="/research"
-                        onClick={handleItemClick}
-                        className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d] lg:order-4"
-                      >
+                      <div className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d] lg:order-4">
                         <img
                           src="/images/horos-models-card-bg.jpg"
                           alt=""
                           aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          className="absolute inset-0 w-full h-full object-cover object-center"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="relative z-10">
                           <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
                             HOROS MODELS
                           </div>
-                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
+                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug">
                             Specialized world models for the physical world.
                           </div>
-                          <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                            <span>Explore Research</span>
-                            <ArrowRight
-                              size={12}
-                              className="transition-transform group-hover:translate-x-0.5"
-                            />
-                          </div>
                         </div>
-                      </Link>
+                      </div>
 
                       {/* Column 2: Spatial & Embodied */}
                       <div>
@@ -398,31 +381,29 @@ export function LandingNavbar({
                         </div>
                         <div className="flex flex-col gap-5">
                           {MODELS.slice(0, 2).map((model) => (
-                            <Link
+                            <div
                               key={model.title}
-                              href={model.href}
-                              onClick={handleItemClick}
                               className="group flex items-start gap-3"
                             >
                               <HorosLogo
                                 variant="icon"
                                 size={16}
-                                className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                                className="text-[#7e7e76] mt-0.5 shrink-0"
                               />
                               <div className="flex flex-col">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                  <span className="text-[13px] font-medium text-[#F0EFE2]">
                                     {model.title}
                                   </span>
                                   <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
                                     {model.experiment}
                                   </span>
                                 </div>
-                                <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                   {model.desc}
                                 </span>
                               </div>
-                            </Link>
+                            </div>
                           ))}
                         </div>
                       </div>
@@ -434,31 +415,29 @@ export function LandingNavbar({
                         </div>
                         <div className="flex flex-col gap-5">
                           {MODELS.slice(2, 4).map((model) => (
-                            <Link
+                            <div
                               key={model.title}
-                              href={model.href}
-                              onClick={handleItemClick}
                               className="group flex items-start gap-3"
                             >
                               <HorosLogo
                                 variant="icon"
                                 size={16}
-                                className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                                className="text-[#7e7e76] mt-0.5 shrink-0"
                               />
                               <div className="flex flex-col">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                  <span className="text-[13px] font-medium text-[#F0EFE2]">
                                     {model.title}
                                   </span>
                                   <span className="bg-[#222222] text-[#9e9e94] font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 leading-none">
                                     {model.experiment}
                                   </span>
                                 </div>
-                                <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                   {model.desc}
                                 </span>
                               </div>
-                            </Link>
+                            </div>
                           ))}
                         </div>
                       </div>
@@ -533,34 +512,23 @@ export function LandingNavbar({
                   >
                     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr_240px] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Featured Visual Card (Right Column) */}
-                      <Link
-                        href="/horos"
-                        onClick={handleItemClick}
-                        className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d] lg:order-4"
-                      >
+                      <div className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d] lg:order-4">
                         <img
                           src="/images/horos-infra-card-bg.jpg"
                           alt=""
                           aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          className="absolute inset-0 w-full h-full object-cover object-center"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="relative z-10">
                           <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
                             HOROS RESEARCH INFRASTRUCTURE
                           </div>
-                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
+                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug">
                             The shared systems behind frontier model research.
                           </div>
-                          <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                            <span>Explore the complete research architecture</span>
-                            <ArrowRight
-                              size={12}
-                              className="transition-transform group-hover:translate-x-0.5"
-                            />
-                          </div>
                         </div>
-                      </Link>
+                      </div>
 
                       {/* Column 2: Research Foundation */}
                       <div>
@@ -568,62 +536,50 @@ export function LandingNavbar({
                           Research Foundation
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/capabilities"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <GitBranch
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Intelligence Graph
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Reality, models, datasets, experiments, evidence, and lineage.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#data"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Layers
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Data &amp; Ground Truth
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Data acquisition, curation, validation, and provenance.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/horos#training"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Compass
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Model Development &amp; Training
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Architecture, pretraining, fine-tuning, post-training, and RL.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
 
@@ -633,62 +589,50 @@ export function LandingNavbar({
                           Experimentation &amp; Validation
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/research#simulation"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Box
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Simulation &amp; Environments
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Synthetic worlds, RL environments, and Sim2Real research.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/horos#orchestration"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Activity
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Experiment Orchestration
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Experiment manifests, compute scheduling, checkpoints, and rollouts.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#evaluation"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <ShieldCheck
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Evaluation &amp; Verification
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Benchmarks, verifiers, integrity checks, and model promotion.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
 
@@ -698,62 +642,50 @@ export function LandingNavbar({
                           Optimization &amp; Evolution
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/economics"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Cpu
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Compute &amp; Inference
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Runtime optimization, profiling, kernels, and hardware co-design.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/horos#deployment"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Bot
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Deployment &amp; Physical Systems
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Inference, deployment, and integration with physical systems.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/horos#evolution"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Globe
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Observation &amp; Model Improvement
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Evidence, failure analysis, lessons, and model evolution.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -802,34 +734,23 @@ export function LandingNavbar({
                   >
                     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr_240px] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Featured Visual Card (Right Column) */}
-                      <Link
-                        href="/research"
-                        onClick={handleItemClick}
-                        className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d] lg:order-4"
-                      >
+                      <div className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d] lg:order-4">
                         <img
                           src="/images/horos-research-card-bg.jpg"
                           alt=""
                           aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          className="absolute inset-0 w-full h-full object-cover object-center"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="relative z-10">
                           <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#a8d882] mb-2">
                             HOROS RESEARCH
                           </div>
-                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug mb-4">
+                          <div className="text-[15px] font-medium text-[#F0EFE2] leading-snug">
                             Build the science before scaling the model.
                           </div>
-                          <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] group-hover:text-white transition-colors">
-                            <span>Read Research Thesis</span>
-                            <ArrowRight
-                              size={12}
-                              className="transition-transform group-hover:translate-x-0.5"
-                            />
-                          </div>
                         </div>
-                      </Link>
+                      </div>
 
                       {/* Column 2: Initial Experiments */}
                       <div>
@@ -837,45 +758,37 @@ export function LandingNavbar({
                           Initial Experiments
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/research#manifold"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <HorosLogo
                               variant="icon"
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 MANIFOLD-001
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Consistent 3D spatial reconstruction on held-out environments.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#impulse"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <HorosLogo
                               variant="icon"
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 IMPULSE-001
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Cross-environment robotic skill generalization and embodiment transfer.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
                           <Link
                             href="/research/probe-1"
@@ -897,25 +810,21 @@ export function LandingNavbar({
                             </div>
                           </Link>
 
-                          <Link
-                            href="/research#aeroprobe-1"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <HorosLogo
                               variant="icon"
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 AEROPROBE-1-001
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Generalizing aerodynamic flow fields and lift/drag across airfoils.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
 
@@ -925,62 +834,50 @@ export function LandingNavbar({
                           Frontier Research
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/research#fabric"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Layers
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Frontier Research Fabric
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Model, data, training, post-training, and test-time reasoning research.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#world-compute"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Cpu
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 World &amp; Compute Research
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Spatial, temporal, simulation, physical AI, and hardware placement.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#autonomous"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <GitBranch
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Autonomous Research
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Hypothesis, implementation, controlled experiment, and causal analysis.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
 
@@ -990,55 +887,35 @@ export function LandingNavbar({
                           Scientific Method
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/research#evaluation"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <ShieldCheck
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Evaluation Principles
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Held-out generalization, calibrated uncertainty, and sim/real split.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#reproducibility"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Box
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Data &amp; Reproducibility
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Immutable dataset manifests, experiment contracts, and provenance.
                               </span>
                             </div>
-                          </Link>
-
-                          <Link
-                            href="/research#roadmap"
-                            onClick={handleItemClick}
-                            className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F0EFE2] hover:text-white transition-colors pt-1"
-                          >
-                            <span>View Research Roadmap</span>
-                            <ArrowRight
-                              size={12}
-                              className="transition-transform group-hover:translate-x-0.5"
-                            />
-                          </Link>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1052,22 +929,16 @@ export function LandingNavbar({
           {/* Right: Lab Links & Actions (No theme toggle) */}
           <div className="flex items-center gap-3 xl:gap-5 shrink-0 whitespace-nowrap">
             <div className="hidden lg:flex items-center gap-4 xl:gap-5 font-mono text-[10px] tracking-[0.06em] uppercase text-[#C8C7BA]">
-              <Link
-                href="/research#safety"
-                className="hover:text-[#F0EFE2] transition-colors whitespace-nowrap"
-              >
+              <span className="whitespace-nowrap cursor-default">
                 Safety
-              </Link>
+              </span>
 
-              <Link
-                href="/horos"
-                className="hover:text-[#F0EFE2] transition-colors whitespace-nowrap flex items-center gap-1.5"
-              >
+              <span className="whitespace-nowrap flex items-center gap-1.5 cursor-default">
                 <span>HOROS</span>
                 <span className="bg-[#2a2a2a] text-[#F0EFE2] text-[9px] font-medium px-1.5 py-0.5 leading-none tracking-wider">
                   LAB
                 </span>
-              </Link>
+              </span>
 
               {/* Resources dropdown (Hover + Click) */}
               <div
@@ -1114,16 +985,12 @@ export function LandingNavbar({
                         <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
                           FEATURED
                         </div>
-                        <Link
-                          href="/research"
-                          onClick={handleItemClick}
-                          className="group flex flex-col gap-3.5"
-                        >
+                        <div className="flex flex-col gap-3.5">
                           <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#0b110d]">
                             <img
                               src="/images/probe1/probe1-mecha-hero.jpg"
                               alt="HOROS Frontier AI Research & Lab Infrastructure"
-                              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-85"
+                              className="w-full h-full object-cover object-center opacity-85"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                             <div className="absolute inset-0 flex items-center justify-center">
@@ -1132,19 +999,15 @@ export function LandingNavbar({
                               </div>
                             </div>
                           </div>
-                          <div className="text-[13px] font-medium text-[#F0EFE2] leading-snug group-hover:text-white transition-colors">
+                          <div className="text-[13px] font-medium text-[#F0EFE2] leading-snug">
                             HOROS — Frontier AI Research Lab &amp; Lab Infrastructure: world models &amp; research engine.
                           </div>
                           <div className="flex items-center justify-between pt-1">
                             <span className="font-mono text-[9px] tracking-[0.08em] uppercase px-1.5 py-0.5 bg-[#222222] text-[#C8C7BA] border border-white/10">
                               ARCHITECTURE
                             </span>
-                            <ArrowRight
-                              size={12}
-                              className="text-[#888] group-hover:text-white group-hover:translate-x-0.5 transition-all"
-                            />
                           </div>
-                        </Link>
+                        </div>
                       </div>
 
                       {/* Column 2: LEARN */}
@@ -1153,81 +1016,65 @@ export function LandingNavbar({
                           LEARN
                         </div>
                         <div className="flex flex-col gap-5">
-                          <Link
-                            href="/research"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <FileText
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Research Thesis
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 MANIFOLD, IMPULSE, PROBE-1 &amp; AEROPROBE-1 tracks.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#fabric"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Activity
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Intelligence Graph
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Reality, Intelligence &amp; History lineage loop.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#simulation"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <BookOpen
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Data &amp; RL Factory
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Ground Truth Factory, Isaac Lab &amp; Sim2Real.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
-                          <Link
-                            href="/research#safety"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Layers
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Safety &amp; Governance
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Promotion gates, provenance &amp; physical bounds.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
 
@@ -1284,24 +1131,20 @@ export function LandingNavbar({
                             </div>
                           </Link>
 
-                          <Link
-                            href="/horos"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Cpu
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Inference Harness
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 vLLM, SGLang, TensorRT-LLM &amp; kernel search.
                               </span>
                             </div>
-                          </Link>
+                          </div>
                         </div>
                       </div>
 
@@ -1339,24 +1182,20 @@ export function LandingNavbar({
                             </div>
                           </a>
 
-                          <Link
-                            href="/pilot"
-                            onClick={handleItemClick}
-                            className="group flex items-start gap-3"
-                          >
+                          <div className="flex items-start gap-3">
                             <Calendar
                               size={16}
-                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                              className="text-[#7e7e76] mt-0.5 shrink-0"
                             />
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                              <span className="text-[13px] font-medium text-[#F0EFE2]">
                                 Partner &amp; Pilots
                               </span>
-                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                              <span className="text-[12px] text-[#7e7e76] leading-snug mt-1">
                                 Deploy world models with our engineering team.
                               </span>
                             </div>
-                          </Link>
+                          </div>
 
                           <Link
                             href="/contact"
@@ -1445,18 +1284,15 @@ export function LandingNavbar({
                 {mobileModelsOpen && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
                     {MODELS.map((model) => (
-                      <Link
+                      <div
                         key={model.title}
-                        href={model.href}
-                        onClick={handleItemClick}
-                        className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
+                        className="py-1.5 px-2 text-xs text-[#a0a095] rounded-xs flex items-center justify-between"
                       >
                         <span>
                           {model.title}{" "}
                           <span className="text-[10px] text-[#666]">· {model.tag}</span>
                         </span>
-                        <ArrowUpRight size={12} className="text-[#555]" />
-                      </Link>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -1479,15 +1315,12 @@ export function LandingNavbar({
                 {mobileInfraOpen && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
                     {INFRASTRUCTURE.map((item) => (
-                      <Link
+                      <div
                         key={item.title}
-                        href={item.href}
-                        onClick={handleItemClick}
-                        className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
+                        className="py-1.5 px-2 text-xs text-[#a0a095] rounded-xs flex items-center justify-between"
                       >
                         <span>{item.title}</span>
-                        <ArrowUpRight size={12} className="text-[#555]" />
-                      </Link>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -1517,14 +1350,6 @@ export function LandingNavbar({
                       <span>PROBE-1 Paper</span>
                       <ArrowUpRight size={12} className="text-[#555]" />
                     </Link>
-                    <Link
-                      href="/capabilities"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>Capabilities</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </Link>
                     <a
                       href="https://github.com/Sunilkumarchavhan9/horos-probe-1"
                       target="_blank"
@@ -1535,42 +1360,28 @@ export function LandingNavbar({
                       <span>GitHub</span>
                       <ArrowUpRight size={12} className="text-[#555]" />
                     </a>
-                    <Link
-                      href="/playground"
+                    <a
+                      href="https://x.com/Horoslabs"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={handleItemClick}
                       className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
                     >
-                      <span>Playground</span>
+                      <span>Horos Labs on X</span>
+                      <ArrowUpRight size={12} className="text-[#555]" />
+                    </a>
+                    <Link
+                      href="/contact"
+                      onClick={handleItemClick}
+                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
+                    >
+                      <span>Contact Lab</span>
                       <ArrowUpRight size={12} className="text-[#555]" />
                     </Link>
                   </div>
                 )}
               </div>
 
-              <Link
-                href="/research"
-                onClick={handleItemClick}
-                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2]"
-              >
-                Research
-              </Link>
-              <Link
-                href="/research#safety"
-                onClick={handleItemClick}
-                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2]"
-              >
-                Safety
-              </Link>
-              <Link
-                href="/horos"
-                onClick={handleItemClick}
-                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2] flex items-center justify-between"
-              >
-                <span>HOROS</span>
-                <span className="bg-[#C3C2B6] text-black text-[9px] font-medium px-1.5 py-0.2 rounded-xs">
-                  LAB
-                </span>
-              </Link>
               <Link
                 href="#contact"
                 onClick={handleItemClick}
