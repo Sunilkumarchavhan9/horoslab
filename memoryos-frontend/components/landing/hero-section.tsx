@@ -16,7 +16,9 @@ export function HeroSection() {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
+        disablePictureInPicture
+        disableRemotePlayback
         className="absolute inset-0 z-[-1] h-full w-full object-cover pointer-events-none"
         style={{ transform: 'translateZ(0)', backfaceVisibility: 'hidden', willChange: 'transform' }}
       />
