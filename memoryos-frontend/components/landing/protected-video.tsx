@@ -23,40 +23,51 @@ export function ProtectedVideo({
   onTimeUpdate,
   externalRef,
 }: ProtectedVideoProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const internalRef = useRef<HTMLVideoElement | null>(null);
-  const [resolvedSrc, setResolvedSrc] = useState<string | null>(null);
-  const activeBlobUrlRef = useRef<string | null>(null);
+  const isNearViewportRef = useRef<boolean>(true);
+
+  const safePlay = (video: HTMLVideoElement | null) => {
+    if (!video || !isNearViewportRef.current) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+  };
 
   useEffect(() => {
-    let cancelled = false;
-    const controller = new AbortController();
+    const container = containerRef.current;
+    const video = internalRef.current;
+    if (!container || !video) return;
 
-    setResolvedSrc(null);
+    video.muted = true;
+    video.defaultMuted = true;
 
-    fetch(src, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.blob();
-      })
-      .then((blob) => {
-        if (cancelled) return;
-        const blobUrl = URL.createObjectURL(blob);
-        activeBlobUrlRef.current = blobUrl;
-        setResolvedSrc(blobUrl);
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setResolvedSrc(src);
+    if (typeof IntersectionObserver === "undefined") {
+      isNearViewportRef.current = true;
+      safePlay(video);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isNearViewportRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          safePlay(internalRef.current);
+        } else if (internalRef.current && !internalRef.current.paused) {
+          internalRef.current.pause();
         }
-      });
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 },
+    );
 
+    observer.observe(container);
     return () => {
-      cancelled = true;
-      controller.abort();
-      if (activeBlobUrlRef.current) {
-        URL.revokeObjectURL(activeBlobUrlRef.current);
-        activeBlobUrlRef.current = null;
-      }
+      observer.disconnect();
     };
   }, [src]);
 
@@ -67,22 +78,27 @@ export function ProtectedVideo({
     }
   };
 
-  const handleLoadedData = () => {
-    if (activeBlobUrlRef.current) {
-      URL.revokeObjectURL(activeBlobUrlRef.current);
-      activeBlobUrlRef.current = null;
+  const handleCanPlay = () => {
+    safePlay(internalRef.current);
+  };
+
+  const handleEnded = () => {
+    if (loop && internalRef.current) {
+      internalRef.current.currentTime = 0;
+      safePlay(internalRef.current);
     }
   };
 
   return (
     <div
+      ref={containerRef}
       className="relative w-full h-full select-none"
       onContextMenu={(e) => e.preventDefault()}
     >
       <video
         ref={setRefs}
         key={src}
-        src={resolvedSrc ?? undefined}
+        src={src}
         autoPlay
         loop={loop}
         muted
@@ -90,8 +106,10 @@ export function ProtectedVideo({
         preload={preload}
         controlsList="nodownload noplaybackrate"
         disablePictureInPicture
+        disableRemotePlayback
         draggable={false}
-        onLoadedData={handleLoadedData}
+        onCanPlay={handleCanPlay}
+        onEnded={handleEnded}
         onTimeUpdate={onTimeUpdate}
         onContextMenu={(e) => e.preventDefault()}
         className={`${className} pointer-events-none select-none`}
