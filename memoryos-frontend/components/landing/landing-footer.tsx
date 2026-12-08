@@ -125,11 +125,11 @@ export function LandingFooter() {
               </a>
 
               <Link
-                href="/research"
+                href="/sign-up"
                 className="group py-6 sm:pl-8 flex items-center justify-between gap-4 transition-colors"
               >
                 <span className="font-sans text-[18px] sm:text-[20px] font-normal text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300">
-                  Explore research
+                  Early Access
                 </span>
                 <ArrowRight
                   size={16}
