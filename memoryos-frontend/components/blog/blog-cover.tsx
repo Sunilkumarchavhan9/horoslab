@@ -25,8 +25,14 @@ export function BlogCover({
       {variant === "benchmarks" && (
         <svg viewBox="0 0 400 225" className="absolute inset-0 w-full h-full">
           <defs>
+            <linearGradient id="bmRainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="35%" stopColor="#2dd4bf" />
+              <stop offset="70%" stopColor="#facc15" />
+              <stop offset="100%" stopColor="#f43f5e" />
+            </linearGradient>
             <radialGradient id="bmGlow" cx="50%" cy="55%" r="55%">
-              <stop offset="0%" stopColor="#a3e635" stopOpacity="0.28" />
+              <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.22" />
               <stop offset="100%" stopColor="#0b0b0b" stopOpacity="0" />
             </radialGradient>
           </defs>
@@ -34,16 +40,16 @@ export function BlogCover({
           <path
             d="M 20 175 L 95 140 L 165 48 L 245 150 L 320 118 L 380 96"
             fill="none"
-            stroke="#a3e635"
-            strokeWidth="1.5"
-            strokeOpacity="0.85"
+            stroke="url(#bmRainbow)"
+            strokeWidth="1.8"
+            strokeOpacity="0.9"
           />
           <path
             d="M 20 190 L 95 162 L 165 110 L 245 165 L 320 142 L 380 128"
             fill="none"
-            stroke="#F0EFE2"
+            stroke="#FFFFFF"
             strokeWidth="1"
-            strokeOpacity="0.35"
+            strokeOpacity="0.3"
             strokeDasharray="3 3"
           />
           {[95, 165, 245, 320].map((x, idx) => (
@@ -52,7 +58,7 @@ export function BlogCover({
               cx={x}
               cy={[140, 48, 150, 118][idx]}
               r="3"
-              fill="#a3e635"
+              fill={["#3b82f6", "#2dd4bf", "#facc15", "#f43f5e"][idx]}
             />
           ))}
         </svg>
@@ -61,9 +67,14 @@ export function BlogCover({
       {variant === "scaling" && (
         <svg viewBox="0 0 400 225" className="absolute inset-0 w-full h-full">
           <defs>
+            <linearGradient id="scRainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="50%" stopColor="#2dd4bf" />
+              <stop offset="100%" stopColor="#facc15" />
+            </linearGradient>
             <radialGradient id="scGlow" cx="65%" cy="45%" r="60%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.25" />
-              <stop offset="60%" stopColor="#a3e635" stopOpacity="0.12" />
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
+              <stop offset="60%" stopColor="#f43f5e" stopOpacity="0.1" />
               <stop offset="100%" stopColor="#0b0b0b" stopOpacity="0" />
             </radialGradient>
           </defs>
@@ -73,9 +84,9 @@ export function BlogCover({
               key={offset}
               d={`M 0 ${115 + offset} Q 120 ${55 - offset} 220 ${115 + offset * 0.5} T 400 ${110 - offset}`}
               fill="none"
-              stroke={i === 2 ? "#a3e635" : "#7dd3fc"}
-              strokeOpacity={i === 2 ? 0.75 : 0.3}
-              strokeWidth={i === 2 ? 1.4 : 0.9}
+              stroke={i === 2 ? "url(#scRainbow)" : "#FFFFFF"}
+              strokeOpacity={i === 2 ? 0.85 : 0.18}
+              strokeWidth={i === 2 ? 1.6 : 0.9}
             />
           ))}
         </svg>
@@ -84,8 +95,13 @@ export function BlogCover({
       {variant === "governance" && (
         <svg viewBox="0 0 400 225" className="absolute inset-0 w-full h-full">
           <defs>
+            <linearGradient id="gvRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#2dd4bf" />
+              <stop offset="50%" stopColor="#facc15" />
+              <stop offset="100%" stopColor="#f43f5e" />
+            </linearGradient>
             <radialGradient id="gvGlow" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stopColor="#a3e635" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#facc15" stopOpacity="0.16" />
               <stop offset="100%" stopColor="#0b0b0b" stopOpacity="0" />
             </radialGradient>
           </defs>
@@ -98,10 +114,10 @@ export function BlogCover({
               width={r * 2.8}
               height={r * 1.4}
               fill="none"
-              stroke={i === 0 ? "#a3e635" : "#F0EFE2"}
-              strokeOpacity={i === 0 ? 0.7 : 0.22}
+              stroke={i === 0 ? "url(#gvRainbow)" : "#FFFFFF"}
+              strokeOpacity={i === 0 ? 0.85 : 0.2}
               strokeDasharray={i === 1 ? "4 4" : undefined}
-              strokeWidth="1"
+              strokeWidth="1.2"
             />
           ))}
         </svg>
@@ -110,8 +126,15 @@ export function BlogCover({
       {variant === "probe1" && (
         <svg viewBox="0 0 400 225" className="absolute inset-0 w-full h-full">
           <defs>
+            <linearGradient id="prRainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="35%" stopColor="#2dd4bf" />
+              <stop offset="70%" stopColor="#facc15" />
+              <stop offset="100%" stopColor="#f43f5e" />
+            </linearGradient>
             <radialGradient id="prGlow" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stopColor="#75bf00" stopOpacity="0.34" />
+              <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.2" />
+              <stop offset="55%" stopColor="#3b82f6" stopOpacity="0.14" />
               <stop offset="100%" stopColor="#0b0b0b" stopOpacity="0" />
             </radialGradient>
           </defs>
@@ -119,15 +142,15 @@ export function BlogCover({
           <polygon
             points="200,28 282,58 312,112 282,167 200,197 118,167 88,112 118,58"
             fill="none"
-            stroke="#a3e635"
-            strokeOpacity="0.65"
-            strokeWidth="1.2"
+            stroke="url(#prRainbow)"
+            strokeOpacity="0.85"
+            strokeWidth="1.4"
           />
           <polygon
             points="200,56 254,76 274,112 254,149 200,169 146,149 126,112 146,76"
             fill="none"
-            stroke="#F0EFE2"
-            strokeOpacity="0.28"
+            stroke="#FFFFFF"
+            strokeOpacity="0.25"
             strokeDasharray="3 3"
             strokeWidth="1"
           />

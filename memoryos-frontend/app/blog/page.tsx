@@ -54,7 +54,7 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
+    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-white selection:text-[#151515] flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar dark />
       </div>
@@ -64,16 +64,16 @@ export default function BlogPage() {
           {/* Split Header */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-12">
             <div>
-              <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#7e7e76] mb-2">
+              <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#6f6f68] mb-2">
                 RESOURCES /
               </div>
               <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-[#FFFFFF]">
                 Blog
               </h1>
             </div>
-            <p className="text-[16px] sm:text-[18px] leading-snug text-[#C8C7BA] md:max-w-md md:justify-self-end">
+            <p className="text-[16px] sm:text-[18px] leading-snug text-[#d6d6ce] md:max-w-md md:justify-self-end">
               Latest updates from HOROS Lab.{" "}
-              <span className="text-[#7e7e76]">
+              <span className="text-[#8a8a82]">
                 Releases, research, benchmarks and engineering notes.
               </span>
             </p>
@@ -94,7 +94,7 @@ export default function BlogPage() {
                       className={`transition-colors cursor-pointer ${
                         isActive
                           ? "text-[#FFFFFF] font-semibold"
-                          : "text-[#6f6f68] hover:text-[#C8C7BA]"
+                          : "text-[#6f6f68] hover:text-[#d6d6ce]"
                       }`}
                     >
                       {cat}
@@ -116,7 +116,7 @@ export default function BlogPage() {
                 }}
                 title="Search posts (Ctrl+K)"
                 aria-label="Search posts"
-                className="w-8 h-8 border border-white/10 bg-[#141414] hover:border-white/25 flex items-center justify-center text-[#A0A098] hover:text-[#FFFFFF] transition-colors shrink-0 cursor-pointer"
+                className="w-8 h-8 border border-white/10 bg-[#111111] hover:border-white/25 flex items-center justify-center text-[#9A9A92] hover:text-[#FFFFFF] transition-colors shrink-0 cursor-pointer"
               >
                 {searchOpen ? <X className="w-3.5 h-3.5" /> : <Search className="w-3.5 h-3.5" />}
               </button>
@@ -138,7 +138,7 @@ export default function BlogPage() {
             {/* 3-Column Card Grid */}
             <div className="p-5 sm:p-7">
               {filteredPosts.length === 0 ? (
-                <div className="py-16 text-center font-mono text-[12px] text-[#7e7e76]">
+                <div className="py-16 text-center font-mono text-[12px] text-[#6f6f68]">
                   No posts match &ldquo;{query}&rdquo;.
                 </div>
               ) : (
@@ -157,13 +157,13 @@ export default function BlogPage() {
                         />
                       </div>
 
-                      <div className="mt-3.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#7e7e76]">
+                      <div className="mt-3.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#6f6f68]">
                         <span>{post.date}</span>
                         <span>/</span>
-                        <span className="text-[#A0A098]">{post.category}</span>
+                        <span className="text-[#9A9A92]">{post.category}</span>
                       </div>
 
-                      <h2 className="mt-1.5 text-[15px] sm:text-[15.5px] font-medium leading-snug text-[#F0EFE2] group-hover:text-[#a3e635] transition-colors">
+                      <h2 className="mt-1.5 text-[15px] sm:text-[15.5px] font-medium leading-snug text-[#FFFFFF] group-hover:text-white/80 transition-colors">
                         {post.title}
                       </h2>
                     </Link>
