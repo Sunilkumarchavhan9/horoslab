@@ -35,7 +35,7 @@ export default function BlogPostPage({
   const rows = HCTT_STAGE3_BENCHMARKS.filter((r) => r.task === task);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
+    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar dark />
       </div>

@@ -54,7 +54,7 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
+    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar dark />
       </div>
@@ -80,7 +80,7 @@ export default function BlogPage() {
           </div>
 
           {/* Framed Filter + Search + Grid Container */}
-          <div className="border border-white/10 bg-[#0d0d0d]">
+          <div className="border border-white/10 bg-[#151515]">
             {/* Category Filter & Search Bar */}
             <div className="px-5 sm:px-7 py-4 border-b border-white/10 flex items-center justify-between gap-4">
               <div className="flex items-center flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.06em]">
@@ -130,7 +130,7 @@ export default function BlogPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search articles, benchmarks, and engineering notes"
-                  className="w-full bg-[#0a0a0a] border border-white/15 focus:border-white/35 outline-none px-3.5 py-2 font-sans text-[13.5px] text-[#FFFFFF] placeholder:text-[#6f6f68]"
+                  className="w-full bg-[#151515] border border-white/15 focus:border-white/35 outline-none px-3.5 py-2 font-sans text-[13.5px] text-[#FFFFFF] placeholder:text-[#6f6f68]"
                 />
               </div>
             )}
