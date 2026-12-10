@@ -9,7 +9,7 @@ export function generateStaticParams() {
   return RESEARCH_NOTES.map((note) => ({ slug: note.slug }));
 }
 
-export default async function ResearchNotePage({
+export default async function BlogPostPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -34,11 +34,11 @@ export default async function ResearchNotePage({
       <main className="flex-grow flex flex-col w-full relative z-10 pt-24 sm:pt-28 md:pt-32 pb-24">
         <article className="w-[94%] md:w-[84%] lg:w-[76%] xl:w-[66%] max-w-4xl mx-auto">
           <Link
-            href="/research"
+            href="/blog"
             className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#A0A098] hover:text-[#a3e635] transition-colors mb-8"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to HOROS Research</span>
+            <span>Back to HOROS Blog</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] text-[#A0A098] mb-4">

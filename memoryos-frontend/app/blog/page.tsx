@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { FooterCtaSection } from "@/components/landing/footer-cta-section";
 import {
   HCTT_STAGE3_BENCHMARKS,
   LAB_LOG_ENTRIES,
+  RESEARCH_NOTES,
   type BenchmarkRow,
 } from "@/content/research/research-data";
 
@@ -19,7 +20,7 @@ const TASK_LABELS: { id: TaskFilter; label: string }[] = [
   { id: "peg_in_hole", label: "peg_in_hole (50 ep)" },
 ];
 
-export default function ResearchLogPage() {
+export default function BlogPage() {
   const [task, setTask] = useState<TaskFilter>("aggregate");
   const rows = HCTT_STAGE3_BENCHMARKS.filter((r) => r.task === task);
 
@@ -38,32 +39,86 @@ export default function ResearchLogPage() {
 
       <main className="flex-grow flex flex-col w-full relative z-10 pt-24 sm:pt-28 md:pt-32 pb-24">
         <div className="w-[94%] md:w-[84%] lg:w-[80%] xl:w-[72%] 2xl:w-[64%] 2xl:max-w-7xl mx-auto">
-          <Link
-            href="/research"
-            className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#A0A098] hover:text-[#a3e635] transition-colors mb-8"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to HOROS Research</span>
-          </Link>
-
-          <div className="mb-10">
-            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-medium tracking-tight text-[#F0EFE2]">
-              <span className="bg-[#a3e635] text-black font-semibold px-2 py-0.5 mr-2.5 inline-block">
-                Lab Log
+          <div className="mb-12">
+            <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-medium tracking-tight text-[#F0EFE2] leading-tight flex items-center flex-wrap gap-2.5">
+              <span className="bg-[#a3e635] text-black font-semibold px-2 py-0.5 inline-block">
+                Blog
               </span>
-              &amp; Stage 3 Benchmarks
+              <span>&amp; Lab Log</span>
             </h1>
             <p className="mt-3 text-[#C8C7BA] text-[13.5px] sm:text-[14px] max-w-2xl leading-relaxed">
-              Versioned experiment checkpoints, honest improvements and regressions, and milestone engineering logs from HOROS Lab. All HCTT-256 metrics below are measured on the identical 100-episode (2,500-window) Stage 3 validation split with conformal calibration still pending.
+              Engineering notes, training diagnostics, and live Stage 3 benchmark progression from HOROS Lab. Formal peer-level papers remain archived separately under{" "}
+              <Link href="/research" className="text-[#a3e635] hover:underline">
+                /research
+              </Link>
+              .
             </p>
           </div>
+
+          {/* Engineering & Research Notes */}
+          <section className="mb-14">
+            <div className="mb-4">
+              <h2 className="text-lg sm:text-xl font-medium text-[#F0EFE2]">
+                Engineering &amp; Research Notes
+              </h2>
+              <p className="text-[12px] font-mono text-[#A0A098]">
+                TECHNICAL DEEP DIVES · WORLD MODELS &amp; ML INFRASTRUCTURE
+              </p>
+            </div>
+
+            <div className="border border-dashed border-[#333] bg-[#151515] grid grid-cols-1 md:grid-cols-2">
+              {RESEARCH_NOTES.map((note, idx) => (
+                <article
+                  key={note.slug}
+                  className={`p-5 sm:p-6 flex flex-col justify-between hover:bg-[#1a1a1a] transition-colors ${
+                    idx === 0 ? "border-b md:border-b-0 md:border-r border-dashed border-[#333]" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#A0A098] mb-3">
+                      <span className="text-[#a3e635]">{note.category.toUpperCase()}</span>
+                      <span>{note.date} · {note.readTime}</span>
+                    </div>
+                    <Link href={`/blog/${note.slug}`} className="group/note block">
+                      <h3 className="text-[#F0EFE2] font-medium text-[16px] sm:text-[17px] leading-snug group-hover/note:text-[#a3e635] transition-colors">
+                        {note.title}
+                      </h3>
+                    </Link>
+                    <p className="mt-2 text-[#A0A098] text-[13px] leading-relaxed">
+                      {note.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {note.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-1.5 py-0.5 border border-dashed border-[#3d3d3d] font-mono text-[10.5px] text-[#C8C7BA]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <Link
+                      href={`/blog/${note.slug}`}
+                      className="font-mono text-[12px] text-[#a3e635] hover:text-[#bef264] inline-flex items-center gap-1"
+                    >
+                      <span>Read Post</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
           {/* Stage 3 Benchmark Registry */}
           <section className="mb-14">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-medium text-[#F0EFE2]">
-                  HCTT-256 Stage 3 Validation Registry
+                  HCTT-256 Stage 3 Validation Benchmarks
                 </h2>
                 <p className="text-[12px] font-mono text-[#A0A098]">
                   SPLIT: STAGE3_VAL (100 EPISODES / 2,500 WINDOWS) · STATUS: UNCALIBRATED_PRETRAINING
@@ -136,7 +191,7 @@ export default function ResearchLogPage() {
                 Chronological Lab Log
               </h2>
               <p className="text-[12px] font-mono text-[#A0A098]">
-                MILESTONE EXPERIMENTS, FORENSIC AUDITS, AND GOVERNANCE RELEASES
+                DAILY MILESTONES, FORENSIC AUDITS, AND GOVERNANCE RELEASES
               </p>
             </div>
 
@@ -180,7 +235,7 @@ export default function ResearchLogPage() {
                         href={entry.href}
                         className="inline-flex items-center gap-1 font-mono text-[12px] text-[#a3e635] hover:text-[#bef264]"
                       >
-                        <span>{entry.linkLabel || "Read Note"}</span>
+                        <span>{entry.linkLabel || "Read Post"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                     )}

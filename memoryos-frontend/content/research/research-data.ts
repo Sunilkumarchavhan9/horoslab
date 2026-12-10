@@ -147,7 +147,7 @@ export const LAB_LOG_ENTRIES: LabLogEntry[] = [
     summary:
       "Unit-invariant state scaling (active_std_eps=0.0) eliminated Exp 2's state MSE blowup (peg_in_hole H20 134.22 -> 9.31) and raised peg_in_hole OOD AUROC to 0.8918. Epoch 1 selected as best due to 3e-4 warmup schedule; Macro-F1 (0.7993) and Friction R^2 (0.3029) flagged for Exp 3B.",
     metrics: ["val_loss: 0.9497", "PIH H20 MSE: 9.31", "PIH OOD AUROC: 0.8918", "UNCALIBRATED"],
-    href: "/research/notes/unit-invariant-state-scaling",
+    href: "/blog/unit-invariant-state-scaling",
     linkLabel: "Read Exp 3A Note",
   },
   {
@@ -159,7 +159,7 @@ export const LAB_LOG_ENTRIES: LabLogEntry[] = [
     summary:
       "Bound AUTH-HCTT256-STAGE3-EXP3A-UNIT-SCALING-02 to normalization schema v1.4, verified v1/best.pt SHA-256 and 700/100 Stage 3 splits on CUDA prior to launch.",
     metrics: ["PR #103 merged", "56/56 targeted tests"],
-    href: "/research/notes/fail-closed-ml-governance",
+    href: "/blog/fail-closed-ml-governance",
     linkLabel: "Read Infra Note",
   },
   {
