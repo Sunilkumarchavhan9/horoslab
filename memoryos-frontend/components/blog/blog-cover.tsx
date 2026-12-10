@@ -27,7 +27,7 @@ export function BlogCover({
       <img
         src={imageSrc}
         alt={title}
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-transform duration-500 group-hover:scale-[1.03]"
       />
 
       {/* Rainbow heatmap top hairline */}
@@ -39,12 +39,12 @@ export function BlogCover({
         }}
       />
 
-      {/* Dark scrim + crisp centered typographic mark */}
+      {/* Light vignette + crisp centered typographic mark */}
       <div
         className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center"
         style={{
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.18) 45%, rgba(0,0,0,0.68) 100%)",
+            "radial-gradient(circle at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.12) 70%, rgba(0,0,0,0.35) 100%)",
         }}
       >
         <span
