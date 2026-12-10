@@ -1,240 +1,177 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import { BlogCover } from "@/components/blog/blog-cover";
 import {
-  HCTT_STAGE3_BENCHMARKS,
-  LAB_LOG_ENTRIES,
   RESEARCH_NOTES,
-  type BenchmarkRow,
+  type BlogCategory,
 } from "@/content/research/research-data";
 
-type TaskFilter = BenchmarkRow["task"];
+type FilterOption = "ALL" | BlogCategory;
 
-const TASK_LABELS: { id: TaskFilter; label: string }[] = [
-  { id: "aggregate", label: "Aggregate (100 ep)" },
-  { id: "compliant_prelift", label: "compliant_prelift (50 ep)" },
-  { id: "peg_in_hole", label: "peg_in_hole (50 ep)" },
+const FILTERS: FilterOption[] = [
+  "ALL",
+  "BENCHMARKS",
+  "RESEARCH",
+  "ENGINEERING",
+  "ANNOUNCEMENTS",
 ];
 
 export default function BlogPage() {
-  const [task, setTask] = useState<TaskFilter>("aggregate");
-  const rows = HCTT_STAGE3_BENCHMARKS.filter((r) => r.task === task);
+  const [activeFilter, setActiveFilter] = useState<FilterOption>("ALL");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+        setTimeout(() => inputRef.current?.focus(), 0);
+      } else if (e.key === "Escape" && searchOpen) {
+        setSearchOpen(false);
+        setQuery("");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [searchOpen]);
+
+  const filteredPosts = RESEARCH_NOTES.filter((post) => {
+    const matchesCat = activeFilter === "ALL" || post.category === activeFilter;
+    const q = query.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      post.title.toLowerCase().includes(q) ||
+      post.summary.toLowerCase().includes(q) ||
+      post.tags.some((t) => t.toLowerCase().includes(q));
+    return matchesCat && matchesQuery;
+  });
 
   return (
-    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
+    <div className="min-h-screen bg-[#0a0a0a] text-[#F0EFE2] font-sans selection:bg-[#a3e635] selection:text-black flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar dark />
       </div>
 
       <main className="flex-grow w-full pt-28 sm:pt-32 pb-24">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="mb-12 pb-8 border-b border-white/10">
-            <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-[#7e7e76] mb-3">
-              HOROS LAB · BLOG &amp; BENCHMARKS
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          {/* Split Header */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-12">
+            <div>
+              <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#7e7e76] mb-2">
+                RESOURCES /
+              </div>
+              <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-[#FFFFFF]">
+                Blog
+              </h1>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#FFFFFF]">
-              Engineering Notes &amp; Lab Log
-            </h1>
-            <p className="mt-3 text-[#A0A098] text-[14px] sm:text-[15px] max-w-2xl leading-relaxed">
-              Technical notes, training diagnostics, and Stage 3 benchmark progression from HOROS Lab. Formal papers are archived under{" "}
-              <Link href="/research" className="text-[#F0EFE2] underline underline-offset-4 hover:text-[#a3e635]">
-                /research
-              </Link>
-              .
+            <p className="text-[16px] sm:text-[18px] leading-snug text-[#C8C7BA] md:max-w-md md:justify-self-end">
+              Latest updates from HOROS Lab.{" "}
+              <span className="text-[#7e7e76]">
+                Releases, research, benchmarks and engineering notes.
+              </span>
             </p>
           </div>
 
-          {/* Engineering & Research Notes */}
-          <section className="mb-16">
-            <div className="mb-5">
-              <h2 className="text-lg sm:text-xl font-medium text-[#FFFFFF]">
-                Engineering &amp; Research Notes
-              </h2>
-              <p className="mt-1 text-[12px] font-mono text-[#7e7e76]">
-                WORLD MODELS · LOSS SCALING · ML GOVERNANCE
-              </p>
+          {/* Framed Filter + Search + Grid Container */}
+          <div className="border border-white/10 bg-[#0d0d0d]">
+            {/* Category Filter & Search Bar */}
+            <div className="px-5 sm:px-7 py-4 border-b border-white/10 flex items-center justify-between gap-4">
+              <div className="flex items-center flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.06em]">
+                {FILTERS.map((cat) => {
+                  const isActive = activeFilter === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setActiveFilter(cat)}
+                      className={`transition-colors cursor-pointer ${
+                        isActive
+                          ? "text-[#FFFFFF] font-semibold"
+                          : "text-[#6f6f68] hover:text-[#C8C7BA]"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !searchOpen;
+                  setSearchOpen(next);
+                  if (next) {
+                    setTimeout(() => inputRef.current?.focus(), 0);
+                  } else {
+                    setQuery("");
+                  }
+                }}
+                title="Search posts (Ctrl+K)"
+                aria-label="Search posts"
+                className="w-8 h-8 border border-white/10 bg-[#141414] hover:border-white/25 flex items-center justify-center text-[#A0A098] hover:text-[#FFFFFF] transition-colors shrink-0 cursor-pointer"
+              >
+                {searchOpen ? <X className="w-3.5 h-3.5" /> : <Search className="w-3.5 h-3.5" />}
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {RESEARCH_NOTES.map((note) => (
-                <article
-                  key={note.slug}
-                  className="p-6 border border-white/10 bg-[#111111] hover:border-white/25 transition-colors flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#7e7e76] mb-3">
-                      <span className="text-[#a3e635]">{note.category.toUpperCase()}</span>
-                      <span>{note.date} · {note.readTime}</span>
-                    </div>
-                    <Link href={`/blog/${note.slug}`} className="group block">
-                      <h3 className="text-[#FFFFFF] font-medium text-[17px] leading-snug group-hover:text-[#a3e635] transition-colors">
-                        {note.title}
-                      </h3>
-                    </Link>
-                    <p className="mt-2.5 text-[#A0A098] text-[13.5px] leading-relaxed">
-                      {note.summary}
-                    </p>
-                  </div>
+            {searchOpen && (
+              <div className="px-5 sm:px-7 py-3 border-b border-white/10 bg-[#111111]">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search articles, benchmarks, and engineering notes"
+                  className="w-full bg-[#0a0a0a] border border-white/15 focus:border-white/35 outline-none px-3.5 py-2 font-sans text-[13.5px] text-[#FFFFFF] placeholder:text-[#6f6f68]"
+                />
+              </div>
+            )}
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
-                    <div className="flex flex-wrap gap-1.5">
-                      {note.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 border border-white/10 font-mono text-[10.5px] text-[#A0A098]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+            {/* 3-Column Card Grid */}
+            <div className="p-5 sm:p-7">
+              {filteredPosts.length === 0 ? (
+                <div className="py-16 text-center font-mono text-[12px] text-[#7e7e76]">
+                  No posts match &ldquo;{query}&rdquo;.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+                  {filteredPosts.map((post) => (
                     <Link
-                      href={`/blog/${note.slug}`}
-                      className="font-mono text-[12px] text-[#F0EFE2] hover:text-[#a3e635] inline-flex items-center gap-1"
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className="group flex flex-col"
                     >
-                      <span>Read Post</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <div className="transition-transform duration-300 group-hover:scale-[1.01]">
+                        <BlogCover
+                          variant={post.coverVariant}
+                          title={post.coverTitle}
+                          subtitle={post.coverSubtitle}
+                        />
+                      </div>
+
+                      <div className="mt-3.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#7e7e76]">
+                        <span>{post.date}</span>
+                        <span>/</span>
+                        <span className="text-[#A0A098]">{post.category}</span>
+                      </div>
+
+                      <h2 className="mt-1.5 text-[15px] sm:text-[15.5px] font-medium leading-snug text-[#F0EFE2] group-hover:text-[#a3e635] transition-colors">
+                        {post.title}
+                      </h2>
                     </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* Stage 3 Benchmark Registry */}
-          <section className="mb-16">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
-              <div>
-                <h2 className="text-lg sm:text-xl font-medium text-[#FFFFFF]">
-                  HCTT-256 Stage 3 Validation Benchmarks
-                </h2>
-                <p className="mt-1 text-[11.5px] font-mono text-[#7e7e76]">
-                  SPLIT: STAGE3_VAL (100 EPISODES / 2,500 WINDOWS) · STATUS: UNCALIBRATED_PRETRAINING
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {TASK_LABELS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setTask(item.id)}
-                    className={`px-3 py-1 border font-mono text-[11px] transition-colors ${
-                      task === item.id
-                        ? "border-[#a3e635] bg-[#a3e635]/10 text-[#a3e635]"
-                        : "border-white/10 text-[#A0A098] hover:border-white/25 hover:text-[#FFFFFF]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="border border-white/10 overflow-x-auto bg-[#111111]">
-              <table className="w-full text-left border-collapse font-mono text-[12px]">
-                <thead>
-                  <tr className="border-b border-white/10 text-[#7e7e76] bg-[#161616]">
-                    <th className="py-3 px-4">Model / Run</th>
-                    <th className="py-3 px-3">H1 MSE</th>
-                    <th className="py-3 px-3">H5 MSE</th>
-                    <th className="py-3 px-3">H20 MSE</th>
-                    <th className="py-3 px-3">Wrench H1</th>
-                    <th className="py-3 px-3">Macro-F1</th>
-                    <th className="py-3 px-3">Friction R²</th>
-                    <th className="py-3 px-3">Mass R²</th>
-                    <th className="py-3 px-3">OOD AUROC</th>
-                    <th className="py-3 px-3">ECE</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr
-                      key={`${r.model}-${r.task}`}
-                      className="border-b border-white/5 last:border-b-0 hover:bg-white/[0.02]"
-                    >
-                      <td className="py-3 px-4">
-                        <div className="text-[#FFFFFF] font-medium">{r.model}</div>
-                        <div className="text-[10.5px] text-[#7e7e76]">{r.checkpoint}</div>
-                      </td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.h1StateMse}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.h5StateMse}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.h20StateMse}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.h1WrenchMse}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.macroF1}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.frictionR2}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.massR2}</td>
-                      <td className="py-3 px-3 text-[#a3e635]">{r.oodAuroc}</td>
-                      <td className="py-3 px-3 text-[#C8C7BA]">{r.ece}</td>
-                    </tr>
                   ))}
-                </tbody>
-              </table>
+                </div>
+              )}
             </div>
-          </section>
-
-          {/* Chronological Lab Changelog */}
-          <section>
-            <div className="mb-5">
-              <h2 className="text-lg sm:text-xl font-medium text-[#FFFFFF]">
-                Chronological Lab Log
-              </h2>
-              <p className="mt-1 text-[11.5px] font-mono text-[#7e7e76]">
-                EXPERIMENT MILESTONES, FORENSIC AUDITS, AND GOVERNANCE RELEASES
-              </p>
-            </div>
-
-            <div className="border border-white/10 bg-[#111111] divide-y divide-white/10">
-              {LAB_LOG_ENTRIES.map((entry) => (
-                <article
-                  key={entry.id}
-                  className="p-5 hover:bg-white/[0.02] transition-colors"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
-                      <span className="text-[#a3e635]">{entry.date}</span>
-                      <span className="text-[#555]">/</span>
-                      <span className="text-[#A0A098]">{entry.tag}</span>
-                    </div>
-                    <span className="px-2 py-0.5 border border-white/10 font-mono text-[10.5px] text-[#C8C7BA]">
-                      {entry.status}
-                    </span>
-                  </div>
-
-                  <h3 className="text-[16px] sm:text-[17px] font-medium text-[#FFFFFF]">
-                    {entry.title}
-                  </h3>
-                  <p className="mt-1.5 text-[13.5px] text-[#A0A098] leading-relaxed">
-                    {entry.summary}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {entry.metrics?.map((m) => (
-                        <span
-                          key={m}
-                          className="px-2 py-0.5 border border-white/10 font-mono text-[10.5px] text-[#A0A098]"
-                        >
-                          {m}
-                        </span>
-                      ))}
-                    </div>
-                    {entry.href && (
-                      <Link
-                        href={entry.href}
-                        className="inline-flex items-center gap-1 font-mono text-[12px] text-[#F0EFE2] hover:text-[#a3e635]"
-                      >
-                        <span>{entry.linkLabel || "Read Post"}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+          </div>
         </div>
       </main>
 

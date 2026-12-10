@@ -1,3 +1,5 @@
+export type BlogCategory = "RESEARCH" | "ENGINEERING" | "BENCHMARKS" | "ANNOUNCEMENTS";
+
 export interface ResearchNoteSection {
   heading: string;
   paragraphs: string[];
@@ -7,13 +9,17 @@ export interface ResearchNoteSection {
 
 export interface ResearchNote {
   slug: string;
-  index: string;
   date: string;
-  category: "Research Note" | "Infra & Governance";
+  category: BlogCategory;
   readTime: string;
   title: string;
   summary: string;
   tags: string[];
+  coverVariant: "benchmarks" | "scaling" | "governance" | "probe1";
+  coverTitle: string;
+  coverSubtitle?: string;
+  showBenchmarks?: boolean;
+  externalAction?: { label: string; href: string; internal?: boolean };
   repoRef?: { label: string; url: string };
   sections: ResearchNoteSection[];
 }
@@ -48,15 +54,51 @@ export interface BenchmarkRow {
 
 export const RESEARCH_NOTES: ResearchNote[] = [
   {
-    slug: "unit-invariant-state-scaling",
-    index: "01",
+    slug: "hctt256-stage3-benchmarks",
     date: "DEC 10, 2026",
-    category: "Research Note",
+    category: "BENCHMARKS",
+    readTime: "3 MIN READ",
+    title: "HCTT-256 Stage 3 Benchmarks: Exp 1 vs Exp 2 vs Exp 3A",
+    summary:
+      "Side-by-side Stage 3 validation results across 100 episodes (2,500 windows), tracking state prediction, contact mode Macro-F1, system identification, and OOD AUROC with full disclosure of regressions and uncalibrated status.",
+    tags: ["HCTT-256", "Stage 3 Val", "Benchmarks"],
+    coverVariant: "benchmarks",
+    coverTitle: "HCTT-256 STAGE 3",
+    coverSubtitle: "EXP 1 -> EXP 2 -> EXP 3A BENCHMARKS",
+    showBenchmarks: true,
+    repoRef: {
+      label: "horos-probe-1",
+      url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
+    },
+    sections: [
+      {
+        heading: "1. Evaluation Protocol",
+        paragraphs: [
+          "All three HCTT-256 checkpoints (v1/best.pt at epoch 39, Exp 2 v2_1_resume_01/best.pt at epoch 40, and Exp 3A exp3a_v2/best.pt at epoch 1) are evaluated read-only on the identical allowlisted 100-episode Stage 3 validation partition (50 compliant_prelift, 50 peg_in_hole; 2,500 windows).",
+          "Conformal calibration remains UNCALIBRATED_PRETRAINING; calibration, test, and final holdout splits were never accessed.",
+        ],
+      },
+      {
+        heading: "2. Key Takeaways (Improvements & Regressions)",
+        paragraphs: [
+          "Experiment 3A reversed Experiment 2's state-prediction regression (peg_in_hole H20 state MSE dropped from 134.22 to 9.31; compliant_prelift H1 MSE dropped from 0.0662 to 0.0118), recovered aggregate Mass R^2 (-0.1532 -> 0.5486), and reached 0.8918 OOD AUROC on peg_in_hole.",
+          "However, Exp 3A early-stopped at epoch 9 with epoch 1 selected as best due to the 3e-4 warmup schedule from v1/best.pt, leaving Contact Macro-F1 (0.7993 vs 0.8331 in v1) and Friction R^2 (0.3029 vs 0.4902 in Exp 2) as targets for Experiment 3B.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "unit-invariant-state-scaling",
+    date: "DEC 10, 2026",
+    category: "RESEARCH",
     readTime: "4 MIN READ",
     title: "Unit-Invariant State Scaling in Multi-Task Tactile World Models",
     summary:
       "How naive per-channel inverse-variance normalization caused a 13x state-prediction regression in HCTT-256 Experiment 2, and how bounded relative group scaling restored physical accuracy and improved OOD discrimination.",
     tags: ["HCTT-256", "Loss Scaling", "Unit Invariance"],
+    coverVariant: "scaling",
+    coverTitle: "UNIT-INVARIANT",
+    coverSubtitle: "BOUNDED RELATIVE GROUP SCALING",
     repoRef: {
       label: "horos-probe-1 (Exp 3A)",
       url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
@@ -101,14 +143,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
   },
   {
     slug: "fail-closed-ml-governance",
-    index: "02",
     date: "DEC 10, 2026",
-    category: "Infra & Governance",
+    category: "ENGINEERING",
     readTime: "3 MIN READ",
     title: "Fail-Closed Cryptographic Governance for ML Training",
     summary:
       "How HOROS binds frozen configs, parent checkpoints, dataset split manifests, and single-use human approvals with SHA-256 and TOCTOU-safe locking before a single GPU tensor is allocated.",
     tags: ["ML Infra", "Reproducibility", "Safety"],
+    coverVariant: "governance",
+    coverTitle: "FAIL-CLOSED AUTH",
+    coverSubtitle: "SHA-256 CONFIG & CHECKPOINT BINDING",
     repoRef: {
       label: "scoped_training_auth_v2.py",
       url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
@@ -131,6 +175,43 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
           { label: "Pre-Deserialization Gate", value: "Stage A", note: "Verifies SHA-256 & approval before torch.load()" },
           { label: "Consumption Lock", value: "Atomic", note: "Exclusive lock + TOCTOU re-verification" },
           { label: "Protected Splits", value: "Isolated", note: "calib / test / holdout inaccessible during training" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "horos-probe-1-release",
+    date: "OCT 2026",
+    category: "ANNOUNCEMENTS",
+    readTime: "5 MIN READ",
+    title: "Introducing HOROS PROBE-1: Predictive Tactile Control Barrier Functions",
+    summary:
+      "Coupling linearized Hunt-Crossley dynamics with an 8-sided predictive Control Barrier Function (p-CBF) and Adaptive Conformal Inference inside a 100 Hz convex QP safety filter for multifingered manipulation.",
+    tags: ["PROBE-1", "p-CBF", "Humanoid Hands"],
+    coverVariant: "probe1",
+    coverTitle: "PROBE-1 v.001",
+    coverSubtitle: "PREDICTIVE TACTILE CONTROL BARRIER FUNCTIONS",
+    externalAction: {
+      label: "Read Full Paper",
+      href: "/research/probe-1",
+      internal: true,
+    },
+    repoRef: {
+      label: "GitHub Repository",
+      url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
+    },
+    sections: [
+      {
+        heading: "1. Overview",
+        paragraphs: [
+          "Safe manipulation of fragile, dynamic objects fails in vision-only VLA policies due to tactile blindness and slow control rates (5–10 Hz), while reactive reflexes act only after macroscopic slip begins.",
+          "HOROS PROBE-1 combines linearized Hunt-Crossley action sensitivity, an 8-sided polyhedral discrete-time predictive Control Barrier Function (p-CBF), and Adaptive Conformal Inference (ACI) inside a 100 Hz convex QP safety filter.",
+        ],
+        metrics: [
+          { label: "Regime D Drops", value: "0.0%", note: "Across 3,200 Isaac Lab + PhysX 5 trials" },
+          { label: "QP Solve Latency", value: "0.193 ms", note: "Inside 100 Hz real-time control loop" },
+          { label: "ACI Coverage", value: "96.10%", note: "Under coupled nonstationarity" },
+          { label: "Control Horizon", value: "30 ms", note: "Predictive slip & crush prevention" },
         ],
       },
     ],
