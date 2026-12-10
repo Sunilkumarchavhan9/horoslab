@@ -75,13 +75,13 @@ export default function BlogPostPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-white selection:text-[#151515] flex flex-col">
+    <div className="horos-landing-root min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-white selection:text-[#151515] flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar dark />
       </div>
 
-      <main className="flex-grow w-full pt-28 sm:pt-32 pb-24">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <main className="horos-research-article flex-grow w-full pt-28 sm:pt-32 pb-24">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Header & Cover aligned with article column */}
           <div className="max-w-[680px] mx-auto">
             <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#6f6f68] mb-3">
@@ -157,13 +157,13 @@ export default function BlogPostPage({
                     {section.paragraphs.map((p, pIdx) => (
                       <p
                         key={pIdx}
-                        className="text-[#9A9A92] text-[14.5px] leading-[1.75]"
+                        className="text-[#d6d6ce] text-[14.5px] leading-[1.75]"
                       >
                         {p}
                       </p>
                     ))}
                     {section.codeBlock && (
-                      <pre className="p-4 border border-white/10 bg-[#111111] text-[#d6d6ce] font-mono text-[12px] overflow-x-auto leading-relaxed">
+                      <pre className="p-4 border border-white/10 bg-[#0b0b0b] text-[#d6d6ce] font-mono text-[12px] overflow-x-auto leading-relaxed">
                         {section.codeBlock}
                       </pre>
                     )}
@@ -172,7 +172,7 @@ export default function BlogPostPage({
                         {section.metrics.map((m) => (
                           <div
                             key={m.label}
-                            className="p-4 border border-white/10 bg-[#111111]"
+                            className="p-4 border border-white/10 bg-[#0b0b0b]"
                           >
                             <div className="font-mono text-[10.5px] text-[#6f6f68] uppercase tracking-wide">
                               {m.label}
@@ -181,7 +181,7 @@ export default function BlogPostPage({
                               {m.value}
                             </div>
                             {m.note && (
-                              <div className="mt-1 text-[12px] text-[#8a8a82]">
+                              <div className="mt-1 text-[12px] text-[#888]">
                                 {m.note}
                               </div>
                             )}
@@ -212,7 +212,7 @@ export default function BlogPostPage({
                               onClick={() => setTask(item.id)}
                               className={`px-2.5 py-1 border font-mono text-[11px] transition-colors cursor-pointer ${
                                 task === item.id
-                                  ? "bg-[#FFFFFF] text-[#151515] border-[#FFFFFF]"
+                                  ? "bg-white text-[#151515] border-white"
                                   : "bg-[#151515] border-white/10 text-[#888] hover:text-[#FFFFFF]"
                               }`}
                             >
@@ -222,10 +222,10 @@ export default function BlogPostPage({
                         </div>
                       </div>
 
-                      <div className="border border-white/10 overflow-x-auto bg-[#111111]">
+                      <div className="border border-white/10 overflow-x-auto bg-[#0b0b0b]">
                         <table className="w-full text-left border-collapse font-mono text-[12px]">
                           <thead>
-                            <tr className="border-b border-white/10 text-[#6f6f68] bg-[#181818]">
+                            <tr className="border-b border-white/10 text-[#6f6f68] bg-[#121212]">
                               <th className="py-3 px-4">Model / Run</th>
                               <th className="py-3 px-3">H1 MSE</th>
                               <th className="py-3 px-3">H5 MSE</th>
@@ -242,7 +242,7 @@ export default function BlogPostPage({
                             {rows.map((r) => (
                               <tr
                                 key={`${r.model}-${r.task}`}
-                                className="border-b border-white/5 last:border-b-0 hover:bg-white/[0.02]"
+                                className="border-b border-white/10 last:border-b-0 hover:bg-white/[0.02]"
                               >
                                 <td className="py-3 px-4">
                                   <div className="text-[#FFFFFF] font-medium">{r.model}</div>
@@ -268,7 +268,7 @@ export default function BlogPostPage({
                       <h2 className="text-[19px] sm:text-[21px] font-medium text-[#FFFFFF]">
                         4. Milestone Lab Log
                       </h2>
-                      <div className="border border-white/10 bg-[#111111] divide-y divide-white/10">
+                      <div className="border border-white/10 bg-[#0b0b0b] divide-y divide-white/10">
                         {LAB_LOG_ENTRIES.map((entry) => (
                           <div key={entry.id} className="p-4 sm:p-5">
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 font-mono text-[11px]">
@@ -280,7 +280,7 @@ export default function BlogPostPage({
                             <div className="text-[15px] font-medium text-[#FFFFFF]">
                               {entry.title}
                             </div>
-                            <p className="mt-1 text-[13px] text-[#9A9A92] leading-relaxed">
+                            <p className="mt-1 text-[13px] text-[#888] leading-relaxed">
                               {entry.summary}
                             </p>
                           </div>
@@ -316,7 +316,7 @@ export default function BlogPostPage({
                       href={note.repoRef.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11.5px] text-[#9A9A92] hover:text-[#FFFFFF]"
+                      className="inline-flex items-center gap-1 font-mono text-[11.5px] text-[#888] hover:text-[#FFFFFF]"
                     >
                       <span>{note.repoRef.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -325,7 +325,7 @@ export default function BlogPostPage({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/10 hover:border-white/25 font-mono text-[11px] text-[#9A9A92] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/10 hover:border-white/25 font-mono text-[11px] text-[#888] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-3 h-3 text-[#2dd4bf]" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? "Copied" : "Copy Link"}</span>
@@ -357,7 +357,7 @@ export default function BlogPostPage({
                   <div className="mt-3 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#6f6f68]">
                     {post.date}
                   </div>
-                  <h3 className="mt-1 text-[14.5px] font-medium leading-snug text-[#FFFFFF] group-hover:text-white/80 transition-colors">
+                  <h3 className="mt-1 text-[14.5px] font-medium leading-snug text-[#FFFFFF] group-hover:text-white/75 transition-colors">
                     {post.title}
                   </h3>
                 </Link>

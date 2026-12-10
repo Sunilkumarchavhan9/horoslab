@@ -54,13 +54,13 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-white selection:text-[#151515] flex flex-col">
+    <div className="horos-landing-root min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-white selection:text-[#151515] flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar dark />
       </div>
 
-      <main className="flex-grow w-full pt-28 sm:pt-32 pb-24">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <main className="horos-research-article flex-grow w-full pt-28 sm:pt-32 pb-24">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Split Header */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-12">
             <div>
@@ -73,7 +73,7 @@ export default function BlogPage() {
             </div>
             <p className="text-[16px] sm:text-[18px] leading-snug text-[#d6d6ce] md:max-w-md md:justify-self-end">
               Latest updates from HOROS Lab.{" "}
-              <span className="text-[#8a8a82]">
+              <span className="text-[#888]">
                 Releases, research, benchmarks and engineering notes.
               </span>
             </p>
@@ -91,10 +91,10 @@ export default function BlogPage() {
                       key={cat}
                       type="button"
                       onClick={() => setActiveFilter(cat)}
-                      className={`transition-colors cursor-pointer ${
+                      className={`px-2 py-0.5 transition-colors cursor-pointer ${
                         isActive
-                          ? "text-[#FFFFFF] font-semibold"
-                          : "text-[#6f6f68] hover:text-[#d6d6ce]"
+                          ? "bg-white text-[#151515] font-semibold"
+                          : "text-[#6f6f68] hover:text-[#FFFFFF]"
                       }`}
                     >
                       {cat}
@@ -116,14 +116,14 @@ export default function BlogPage() {
                 }}
                 title="Search posts (Ctrl+K)"
                 aria-label="Search posts"
-                className="w-8 h-8 border border-white/10 bg-[#111111] hover:border-white/25 flex items-center justify-center text-[#9A9A92] hover:text-[#FFFFFF] transition-colors shrink-0 cursor-pointer"
+                className="w-8 h-8 border border-white/10 bg-[#0b0b0b] hover:border-white/25 flex items-center justify-center text-[#888] hover:text-[#FFFFFF] transition-colors shrink-0 cursor-pointer"
               >
                 {searchOpen ? <X className="w-3.5 h-3.5" /> : <Search className="w-3.5 h-3.5" />}
               </button>
             </div>
 
             {searchOpen && (
-              <div className="px-5 sm:px-7 py-3 border-b border-white/10 bg-[#111111]">
+              <div className="px-5 sm:px-7 py-3 border-b border-white/10 bg-[#0b0b0b]">
                 <input
                   ref={inputRef}
                   type="text"
@@ -160,10 +160,10 @@ export default function BlogPage() {
                       <div className="mt-3.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#6f6f68]">
                         <span>{post.date}</span>
                         <span>/</span>
-                        <span className="text-[#9A9A92]">{post.category}</span>
+                        <span className="text-[#888]">{post.category}</span>
                       </div>
 
-                      <h2 className="mt-1.5 text-[15px] sm:text-[15.5px] font-medium leading-snug text-[#FFFFFF] group-hover:text-white/80 transition-colors">
+                      <h2 className="mt-1.5 text-[15px] sm:text-[15.5px] font-medium leading-snug text-[#FFFFFF] group-hover:text-white/75 transition-colors">
                         {post.title}
                       </h2>
                     </Link>
