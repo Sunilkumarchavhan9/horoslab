@@ -21,7 +21,7 @@ export function BlogCover({
 
   return (
     <div
-      className="probe1-mecha-banner relative aspect-[16/9] w-full overflow-hidden border border-white/10"
+      className="relative aspect-[16/9] w-full overflow-hidden border border-white/10"
       style={{ backgroundColor: "#0a0a0a" }}
     >
       <img
