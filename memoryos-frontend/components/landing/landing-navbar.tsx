@@ -275,9 +275,9 @@ export function LandingNavbar({
         }}
       />
 
-      {/* Top Research Announcement Banner (scrolls naturally out of view) */}
+      {/* Top Research Announcement Banner (fixed above navbar) */}
       {!bannerDismissed && (
-        <div className="absolute top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
+        <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
           <div className="relative h-[28px] px-10 flex items-center justify-center">
             <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] truncate">
               <span className="font-normal truncate">
@@ -305,10 +305,10 @@ export function LandingNavbar({
 
       <header
         ref={navbarRef}
-        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-200 ${
-          bannerDismissed || isScrolled ? "top-0" : "top-[28px]"
+        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-colors duration-200 ${
+          bannerDismissed ? "top-0" : "top-[28px]"
         } ${
-          isScrolled
+          isScrolled && !mobileMenuOpen
             ? "bg-[#151515]/70 backdrop-blur-md"
             : "bg-[#151515]"
         }`}
@@ -1307,170 +1307,146 @@ export function LandingNavbar({
           </div>
         </div>
 
-        {/* Mobile Drawer Menu */}
+        {/* Mobile Full-Screen Drawer Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-b border-[#282828] bg-[#141414] px-4 py-4 space-y-3 font-sans tracking-tight text-sm font-medium max-h-[80vh] overflow-y-auto">
-            <div className="flex flex-col space-y-2.5">
-              {/* Mobile Models Accordion */}
+          <div
+            className={`lg:hidden fixed inset-x-0 bottom-0 z-[99] bg-[#151515] flex flex-col ${
+              bannerDismissed ? "top-[56px]" : "top-[84px]"
+            }`}
+          >
+            <div className="flex-1 overflow-y-auto px-6 py-6 space-y-8">
               <div>
-                <button
-                  type="button"
-                  onClick={() => setMobileModelsOpen(!mobileModelsOpen)}
-                  className="w-full flex items-center justify-between py-2 text-[#C8C7BA] hover:text-[#F0EFE2] font-semibold cursor-pointer"
-                >
-                  <span>Models</span>
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${mobileModelsOpen ? "rotate-180 text-[#75bf00]" : ""
-                      }`}
-                  />
-                </button>
-                {mobileModelsOpen && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
-                    {MODELS.map((model) => (
-                      <div
-                        key={model.title}
-                        className="py-1.5 px-2 text-xs text-[#a0a095] rounded-xs flex items-center justify-between"
-                      >
-                        <span>
-                          {model.title}{" "}
-                          <span className="text-[10px] text-[#666]">· {model.tag}</span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <div className="font-mono text-[10.5px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                  Models
+                </div>
+                <div className="flex flex-col space-y-3">
+                  {MODELS.map((model) => (
+                    <Link
+                      key={model.title}
+                      href={model.href}
+                      onClick={handleItemClick}
+                      className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                    >
+                      {model.title}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
-              {/* Mobile Infrastructure Accordion */}
               <div>
-                <button
-                  type="button"
-                  onClick={() => setMobileInfraOpen(!mobileInfraOpen)}
-                  className="w-full flex items-center justify-between py-2 text-[#C8C7BA] hover:text-[#F0EFE2] font-semibold cursor-pointer"
-                >
-                  <span>Infrastructure</span>
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${mobileInfraOpen ? "rotate-180 text-[#75bf00]" : ""
-                      }`}
-                  />
-                </button>
-                {mobileInfraOpen && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
-                    {INFRASTRUCTURE.map((item) => (
-                      <div
-                        key={item.title}
-                        className="py-1.5 px-2 text-xs text-[#a0a095] rounded-xs flex items-center justify-between"
-                      >
-                        <span>{item.title}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <div className="font-mono text-[10.5px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                  Infrastructure
+                </div>
+                <div className="flex flex-col space-y-3">
+                  {INFRASTRUCTURE.map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      onClick={handleItemClick}
+                      className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
-              {/* Mobile Resources Accordion */}
               <div>
-                <button
-                  type="button"
-                  onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
-                  className="w-full flex items-center justify-between py-2 text-[#C8C7BA] hover:text-[#F0EFE2] font-semibold cursor-pointer"
-                >
-                  <span>Resources</span>
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${mobileResourcesOpen ? "rotate-180 text-[#75bf00]" : ""
-                      }`}
-                  />
-                </button>
-                {mobileResourcesOpen && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-2 py-2 border-l border-dashed border-[#333] my-1">
-                    <Link
-                      href="/research/probe-1"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>PROBE-1 Paper</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </Link>
-                    <Link
-                      href="/blog"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>Blog &amp; Lab Log</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </Link>
-                    <Link
-                      href="/changelog"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>Changelog</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </Link>
-                    <a
-                      href="https://github.com/Sunilkumarchavhan9/horos-probe-1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </a>
-                    <a
-                      href="https://x.com/Horoslabs"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>Horos Labs on X</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </a>
-                    <Link
-                      href="/contact"
-                      onClick={handleItemClick}
-                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
-                    >
-                      <span>Contact Lab</span>
-                      <ArrowUpRight size={12} className="text-[#555]" />
-                    </Link>
-                  </div>
-                )}
+                <div className="font-mono text-[10.5px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                  Research
+                </div>
+                <div className="flex flex-col space-y-3">
+                  <Link
+                    href="/research"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    All Research
+                  </Link>
+                  <Link
+                    href="/research/probe-1"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    PROBE-1 Paper
+                  </Link>
+                  <Link
+                    href="/security"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    Safety &amp; Governance
+                  </Link>
+                </div>
               </div>
 
-              <Link
-                href="#contact"
-                onClick={handleItemClick}
-                className="py-1.5 text-[#C8C7BA] hover:text-[#F0EFE2]"
+              <div>
+                <div className="font-mono text-[10.5px] tracking-[0.08em] uppercase text-[#6f6f68] mb-3">
+                  Resources
+                </div>
+                <div className="flex flex-col space-y-3">
+                  <Link
+                    href="/blog"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    Blog &amp; Lab Log
+                  </Link>
+                  <Link
+                    href="/changelog"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    Changelog
+                  </Link>
+                  <a
+                    href="https://github.com/Sunilkumarchavhan9/horos-probe-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    GitHub
+                  </a>
+                  <Link
+                    href="/horos"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    HOROS Lab
+                  </Link>
+                  <Link
+                    href="/contact"
+                    onClick={handleItemClick}
+                    className="text-[20px] font-normal tracking-tight text-[#F0EFE2] hover:text-white/75 transition-colors"
+                  >
+                    Contact
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-white/10 p-4 grid grid-cols-2 gap-3 bg-[#151515]">
+              <button
+                type="button"
+                onClick={() => {
+                  handleItemClick();
+                  handleSignUpClick();
+                }}
+                className="h-10 border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] font-mono text-[10.5px] tracking-[0.06em] uppercase cursor-pointer flex items-center justify-center"
               >
-                Contact
-              </Link>
-
-              <div className="pt-3 border-t border-[#222] flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleItemClick();
-                    handleSignUpClick();
-                  }}
-                  className="flex-1 py-2 text-center bg-[#1e1e1e] border border-[#333] text-[#F0EFE2] rounded-none font-semibold cursor-pointer flex items-center justify-center"
-                >
-                  Early Access
-                </button>
-                <a
-                  href="https://cal.com/vegito"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleItemClick}
-                  className="flex-1 py-2 text-center bg-[#75bf00] hover:bg-[#86dc00] text-black font-extrabold rounded-none cursor-pointer flex items-center justify-center"
-                >
-                  Partner
-                </a>
-              </div>
+                Early Access
+              </button>
+              <a
+                href="https://cal.com/vegito"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleItemClick}
+                className="h-10 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold text-[10.5px] tracking-[0.06em] uppercase cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span>Partner</span>
+                <ArrowRight size={11} strokeWidth={2.2} />
+              </a>
             </div>
           </div>
         )}
