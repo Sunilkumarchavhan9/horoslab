@@ -6,11 +6,6 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { FooterCtaSection } from "@/components/landing/footer-cta-section";
 import { HorosIcon } from "@/components/horos/primitives/horos-logo";
-import {
-  HCTT_STAGE3_BENCHMARKS,
-  LAB_LOG_ENTRIES,
-  RESEARCH_NOTES,
-} from "@/content/research/research-data";
 
 function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
@@ -164,29 +159,6 @@ export default function ResearchPage() {
             <div className="mt-3.5 flex items-center gap-2.5 text-[11.5px] sm:text-[12px] text-[#A0A098] font-mono">
               <HorosIcon className="w-5 h-5 text-[#a3e635] shrink-0" />
               <span>HOROS Lab / Physical intelligence for humanoid robots</span>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[11.5px]">
-              <Link
-                href="/research/probe-1"
-                className="px-2.5 py-1 border border-dashed border-[#a3e635] text-[#a3e635] hover:bg-[#a3e635]/10 transition-colors inline-flex items-center gap-1"
-              >
-                <span>PROBE-1 Paper</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </Link>
-              <Link
-                href="#notes"
-                className="px-2.5 py-1 border border-dashed border-[#333] text-[#C8C7BA] hover:border-[#a3e635] hover:text-[#a3e635] transition-colors"
-              >
-                Research &amp; Infra Notes ({RESEARCH_NOTES.length})
-              </Link>
-              <Link
-                href="/research/log"
-                className="px-2.5 py-1 border border-dashed border-[#333] text-[#C8C7BA] hover:border-[#a3e635] hover:text-[#a3e635] transition-colors inline-flex items-center gap-1"
-              >
-                <span>Lab Log &amp; Benchmarks</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </Link>
             </div>
           </div>
 
@@ -398,143 +370,6 @@ export default function ResearchPage() {
                 </div>
               </section>
             ))}
-
-            {/* Research & Infra Notes */}
-            <section id="notes" className="relative">
-              <div className="mb-4 sm:mb-5 flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <h2 className="text-xl sm:text-[22px] font-medium tracking-tight text-[#F0EFE2]">
-                    Research &amp; Infra Notes
-                  </h2>
-                  <p className="mt-1 text-[#A0A098] text-[13px] font-sans">
-                    Technical deep dives on world-model loss scaling, empirical failures, and fail-closed training infrastructure.
-                  </p>
-                </div>
-              </div>
-
-              <div className="border border-dashed border-[#333] bg-[#151515] grid grid-cols-1 md:grid-cols-2">
-                {RESEARCH_NOTES.map((note, idx) => (
-                  <article
-                    key={note.slug}
-                    className={`p-5 sm:p-6 flex flex-col justify-between hover:bg-[#1a1a1a] transition-colors ${
-                      idx === 0 ? "border-b md:border-b-0 md:border-r border-dashed border-[#333]" : ""
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#A0A098] mb-3">
-                        <span className="text-[#a3e635]">{note.category.toUpperCase()}</span>
-                        <span>{note.date} · {note.readTime}</span>
-                      </div>
-                      <Link href={`/research/notes/${note.slug}`} className="group/note block">
-                        <h3 className="text-[#F0EFE2] font-medium text-[16px] sm:text-[17px] leading-snug group-hover/note:text-[#a3e635] transition-colors">
-                          {note.title}
-                        </h3>
-                      </Link>
-                      <p className="mt-2 text-[#A0A098] text-[13px] leading-relaxed">
-                        {note.summary}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {note.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-1.5 py-0.5 border border-dashed border-[#3d3d3d] font-mono text-[10.5px] text-[#C8C7BA]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <Link
-                        href={`/research/notes/${note.slug}`}
-                        className="font-mono text-[12px] text-[#a3e635] hover:text-[#bef264] inline-flex items-center gap-1"
-                      >
-                        <span>Read Note</span>
-                        <ArrowUpRight className="w-3 h-3" />
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            {/* Stage 3 Benchmark Snapshot & Lab Log */}
-            <section className="relative">
-              <div className="mb-4 sm:mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <h2 className="text-xl sm:text-[22px] font-medium tracking-tight text-[#F0EFE2]">
-                    Stage 3 Benchmark Snapshot &amp; Lab Log
-                  </h2>
-                  <p className="mt-1 text-[#A0A098] text-[13px] font-sans">
-                    Live progression across HCTT-256 experiments on the 100-episode Stage 3 validation split (conformal calibration pending).
-                  </p>
-                </div>
-                <Link
-                  href="/research/log"
-                  className="font-mono text-[12px] text-[#a3e635] hover:text-[#bef264] inline-flex items-center gap-1"
-                >
-                  <span>Full Benchmarks &amp; Lab Log</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-              <div className="border border-dashed border-[#333] bg-[#151515] overflow-x-auto mb-4">
-                <table className="w-full text-left border-collapse font-mono text-[12px]">
-                  <thead>
-                    <tr className="border-b border-dashed border-[#333] text-[#A0A098] bg-[#181818]">
-                      <th className="py-2.5 px-3.5">Model (Aggregate)</th>
-                      <th className="py-2.5 px-3">H1 MSE</th>
-                      <th className="py-2.5 px-3">H20 MSE</th>
-                      <th className="py-2.5 px-3">Macro-F1</th>
-                      <th className="py-2.5 px-3">Friction R²</th>
-                      <th className="py-2.5 px-3">Mass R²</th>
-                      <th className="py-2.5 px-3">OOD AUROC</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {HCTT_STAGE3_BENCHMARKS.filter((r) => r.task === "aggregate").map((r) => (
-                      <tr key={r.model} className="border-b border-dashed border-[#2b2b2b] last:border-b-0">
-                        <td className="py-2.5 px-3.5 text-[#F0EFE2]">
-                          {r.model} <span className="text-[#777] text-[10.5px]">({r.checkpoint})</span>
-                        </td>
-                        <td className="py-2.5 px-3 text-[#C8C7BA]">{r.h1StateMse}</td>
-                        <td className="py-2.5 px-3 text-[#C8C7BA]">{r.h20StateMse}</td>
-                        <td className="py-2.5 px-3 text-[#C8C7BA]">{r.macroF1}</td>
-                        <td className="py-2.5 px-3 text-[#C8C7BA]">{r.frictionR2}</td>
-                        <td className="py-2.5 px-3 text-[#C8C7BA]">{r.massR2}</td>
-                        <td className="py-2.5 px-3 text-[#a3e635]">{r.oodAuroc}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="border border-dashed border-[#333] bg-[#151515]">
-                {LAB_LOG_ENTRIES.slice(0, 2).map((entry) => (
-                  <div
-                    key={entry.id}
-                    className="p-4 border-b border-dashed border-[#333] last:border-b-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
-                  >
-                    <div>
-                      <div className="font-mono text-[11px] text-[#a3e635]">
-                        {entry.date} · {entry.tag}
-                      </div>
-                      <div className="text-[14px] text-[#F0EFE2] font-medium mt-0.5">
-                        {entry.title}
-                      </div>
-                    </div>
-                    <Link
-                      href="/research/log"
-                      className="font-mono text-[11.5px] text-[#C8C7BA] hover:text-[#a3e635] shrink-0 inline-flex items-center gap-1"
-                    >
-                      <span>View Log</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </section>
           </div>
         </div>
       </main>
