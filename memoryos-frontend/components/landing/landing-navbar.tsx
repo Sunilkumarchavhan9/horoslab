@@ -301,11 +301,8 @@ export function LandingNavbar({
 
       <header
         ref={navbarRef}
-        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-300 ${bannerDismissed ? "top-0" : "top-[28px]"
-          } ${isScrolled
-            ? "bg-[#151515]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-            : "bg-[#151515]"
-          }`}
+        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] bg-[#151515] transition-colors duration-200 ${bannerDismissed ? "top-0" : "top-[28px]"
+          } ${isScrolled ? "border-b border-white/10" : ""}`}
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
@@ -350,7 +347,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "models" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -506,7 +503,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "infrastructure" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -728,7 +725,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "research" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("research")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -975,7 +972,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "resources" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("resources")}
                     onMouseLeave={handleMouseLeave}
                   >
