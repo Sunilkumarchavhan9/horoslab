@@ -19,16 +19,16 @@ export default function ChangelogPage() {
           <div className="lg:pl-[152px]">
             <div className="lg:px-10">
               {/* Split Header */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-14">
                 <div>
-                  <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#6f6f68] mb-2">
+                  <div className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#6f6f68] mb-2">
                     RESOURCES /
                   </div>
-                  <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-[#FFFFFF]">
+                  <h1 className="text-[34px] sm:text-[40px] font-normal tracking-tight text-[#FFFFFF] leading-none">
                     Changelog
                   </h1>
                 </div>
-                <p className="text-[16px] sm:text-[18px] leading-snug text-[#d6d6ce] md:max-w-md md:justify-self-end">
+                <p className="text-[16px] sm:text-[18px] leading-[1.45] text-[#FFFFFF] md:max-w-md md:justify-self-end font-normal">
                   What&apos;s new at HOROS Lab.{" "}
                   <span className="text-[#888]">
                     Releases across evaluations, training runs, governance, and world models.
@@ -36,52 +36,38 @@ export default function ChangelogPage() {
                 </p>
               </div>
 
-              {/* Timeline Entries */}
-              <div className="border-y border-white/10 divide-y divide-white/10">
+              {/* Left-bordered Timeline Entries */}
+              <div className="border-t border-l border-white/10 divide-y divide-white/10">
                 {LAB_LOG_ENTRIES.map((entry) => (
                   <article
                     key={entry.id}
-                    className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-[200px_minmax(0,680px)] gap-4 md:gap-8"
+                    className="relative py-12 sm:py-14 pl-6 sm:pl-8 grid grid-cols-1 md:grid-cols-[170px_minmax(0,560px)] gap-4 md:gap-10"
                   >
-                    {/* Left Date & Marker */}
-                    <div className="flex items-start gap-3 pt-1.5 font-mono text-[10.5px] tracking-[0.08em] uppercase text-[#6f6f68]">
-                      <span
-                        className="mt-1 inline-block w-1.5 h-1.5 shrink-0 bg-current"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <div>{entry.date}</div>
-                        <div className="mt-1 text-[9.5px] text-[#888]">{entry.tag}</div>
-                      </div>
+                    {/* Square dot sitting directly on the left vertical border */}
+                    <span
+                      className="absolute -left-[3.5px] top-[54px] sm:top-[62px] w-[6px] h-[6px] bg-current text-[#FFFFFF]"
+                      aria-hidden="true"
+                    />
+
+                    {/* Left Date */}
+                    <div className="pt-1 font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
+                      {entry.date}
                     </div>
 
-                    {/* Right Release Content */}
+                    {/* Right Content */}
                     <div>
-                      <h2 className="text-xl sm:text-[23px] font-medium tracking-tight text-[#FFFFFF] leading-snug">
+                      <h2 className="text-[22px] sm:text-[25px] font-normal tracking-tight text-[#FFFFFF] leading-[1.25]">
                         {entry.title}
                       </h2>
-                      <p className="mt-3.5 text-[14.5px] leading-[1.75] text-[#d6d6ce]">
+                      <p className="mt-4 text-[13.5px] sm:text-[14px] leading-[1.7] text-[#d6d6ce]">
                         {entry.summary}
                       </p>
-
-                      {entry.metrics && entry.metrics.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {entry.metrics.map((m) => (
-                            <span
-                              key={m}
-                              className="px-2 py-0.5 border border-white/10 font-mono text-[10.5px] text-[#888]"
-                            >
-                              {m}
-                            </span>
-                          ))}
-                        </div>
-                      )}
 
                       <div className="mt-5 flex flex-col items-start gap-2">
                         {entry.href && (
                           <Link
                             href={entry.href}
-                            className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#FFFFFF] hover:text-white/75 transition-colors"
+                            className="group inline-flex items-center gap-1.5 text-[13px] font-normal text-[#FFFFFF] hover:text-white/75 transition-colors"
                           >
                             <span>{entry.linkLabel || "Read release note"}</span>
                             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -89,7 +75,7 @@ export default function ChangelogPage() {
                         )}
                         <Link
                           href="/blog/hctt256-stage3-benchmarks"
-                          className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#888] hover:text-[#FFFFFF] transition-colors"
+                          className="group inline-flex items-center gap-1.5 text-[13px] font-normal text-[#888] hover:text-[#FFFFFF] transition-colors"
                         >
                           <span>View Stage 3 benchmarks</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
