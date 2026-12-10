@@ -71,6 +71,7 @@ const FOOTER_COLUMNS: {
       links: [
         { label: "RESEARCH THESIS", href: "/research" },
         { label: "BLOG & LAB LOG", href: "/blog" },
+        { label: "CHANGELOG", href: "/changelog" },
         { label: "EVALUATION PRINCIPLES", href: "/research#evaluation" },
         { label: "REPRODUCIBILITY", href: "/horos" },
         { label: "GOVERNANCE & SAFETY", href: "/security" },

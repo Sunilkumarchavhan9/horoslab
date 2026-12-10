@@ -1150,6 +1150,25 @@ export function LandingNavbar({
                             </div>
                           </Link>
 
+                          <Link
+                            href="/changelog"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Compass
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                Changelog
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Releases across training, evals, and governance.
+                              </span>
+                            </div>
+                          </Link>
+
                           <div className="flex items-start gap-3">
                             <Cpu
                               size={16}
@@ -1375,6 +1394,14 @@ export function LandingNavbar({
                       className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
                     >
                       <span>Blog &amp; Lab Log</span>
+                      <ArrowUpRight size={12} className="text-[#555]" />
+                    </Link>
+                    <Link
+                      href="/changelog"
+                      onClick={handleItemClick}
+                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
+                    >
+                      <span>Changelog</span>
                       <ArrowUpRight size={12} className="text-[#555]" />
                     </Link>
                     <a
