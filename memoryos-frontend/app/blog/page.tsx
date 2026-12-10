@@ -61,7 +61,9 @@ export default function BlogPage() {
 
       <main className="horos-research-article flex-grow w-full pt-28 sm:pt-32 pb-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Split Header */}
+          <div className="lg:pl-[152px]">
+            <div className="lg:px-10">
+              {/* Split Header */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-12">
             <div>
               <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#6f6f68] mb-2">
@@ -170,6 +172,8 @@ export default function BlogPage() {
                   ))}
                 </div>
               )}
+            </div>
+          </div>
             </div>
           </div>
         </div>

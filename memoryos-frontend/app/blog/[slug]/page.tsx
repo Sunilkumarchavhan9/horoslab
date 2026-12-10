@@ -82,7 +82,9 @@ export default function BlogPostPage({
 
       <main className="horos-research-article flex-grow w-full pt-28 sm:pt-32 pb-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Centered Header & Cover aligned with article column */}
+          <div className="lg:pl-[152px]">
+            <div className="lg:px-10">
+              {/* Centered Header & Cover aligned with article column */}
           <div className="max-w-[680px] mx-auto">
             <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#6f6f68] mb-3">
               BLOG / {note.category}
@@ -364,6 +366,8 @@ export default function BlogPostPage({
               ))}
             </div>
           </section>
+            </div>
+          </div>
         </div>
       </main>
 
