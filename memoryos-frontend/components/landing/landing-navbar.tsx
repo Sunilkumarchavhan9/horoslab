@@ -275,15 +275,20 @@ export function LandingNavbar({
         }}
       />
 
-      {/* Top Research Announcement Banner (Fixed, light bar with flowing heatmap hairline) */}
+      {/* Top Research Announcement Banner */}
       {!bannerDismissed && (
         <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
           <div className="relative h-[28px] px-10 flex items-center justify-center">
             <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] truncate">
-              <span className="w-1.5 h-1.5 rounded-full horos-heatmap-line shrink-0" />
               <span className="font-normal truncate">
-                Introducing HOROS: Frontier World Models and the Research Infrastructure Behind Them.
+                Introducing HOROS PROBE-1.
               </span>
+              <Link
+                href="/research/probe-1"
+                className="underline underline-offset-4 font-medium hover:opacity-75 transition-opacity shrink-0"
+              >
+                Read the Announcement
+              </Link>
             </div>
 
             <button
@@ -294,7 +299,6 @@ export function LandingNavbar({
             >
               <X size={13} />
             </button>
-            <div className="absolute bottom-0 left-0 right-0 h-[2px] horos-heatmap-line opacity-90 pointer-events-none" />
           </div>
         </div>
       )}
@@ -302,7 +306,7 @@ export function LandingNavbar({
       <header
         ref={navbarRef}
         className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] bg-[#151515] transition-colors duration-200 ${bannerDismissed ? "top-0" : "top-[28px]"
-          } ${isScrolled ? "border-b border-white/10" : ""}`}
+          }`}
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
