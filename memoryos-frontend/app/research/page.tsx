@@ -186,9 +186,8 @@ export default function ResearchPage() {
                         key={paper.id}
                         onMouseEnter={() => setActiveHoverId(paper.id)}
                         onMouseLeave={() => setActiveHoverId(null)}
-                        className={`group grid grid-cols-1 md:grid-cols-[48px_250px_1fr] border-b border-dashed border-[#333] last:border-b-0 transition-colors duration-200 ${
-                          isHovered ? "bg-[#1c1c1c]" : "hover:bg-[#1a1a1a]"
-                        }`}
+                        className={`group grid grid-cols-1 md:grid-cols-[48px_250px_1fr] border-b border-dashed border-[#333] last:border-b-0 transition-colors duration-200 ${isHovered ? "bg-[#1c1c1c]" : "hover:bg-[#1a1a1a]"
+                          }`}
                       >
                         {/* Column 1: Index Number */}
                         <div className="px-3 py-4 sm:px-4 sm:py-6 flex items-start md:border-r border-dashed border-[#333]">
@@ -270,39 +269,39 @@ export default function ResearchPage() {
                             {paper.socials && (
                               <div className="flex items-center gap-1.5">
                                 {paper.socials.map((social, sIdx) => (
-                                    <Link
-                                      key={sIdx}
-                                      href={social.url}
-                                      target={social.platform === "email" ? undefined : "_blank"}
-                                      rel={social.platform === "email" ? undefined : "noopener noreferrer"}
-                                      title={
-                                        social.platform === "x"
-                                          ? "X (@FrostbytHitsuG)"
-                                          : social.platform === "linkedin"
-                                            ? "LinkedIn"
-                                            : social.label || "sunil@horoslab.org"
-                                      }
-                                      aria-label={
-                                        social.platform === "x"
-                                          ? "X profile"
-                                          : social.platform === "linkedin"
-                                            ? "LinkedIn profile"
-                                            : "Email sunil@horoslab.org"
-                                      }
-                                      className="w-6 h-6 flex items-center justify-center rounded-none border border-dashed border-[#3d3d3d] hover:border-[#a3e635] bg-[#141414] hover:bg-[#1a1a1a] text-[#C8C7BA] hover:text-[#a3e635] transition-colors group/social shrink-0"
-                                    >
-                                      <div className="text-[#C8C7BA] group-hover/social:text-[#a3e635] transition-colors">
-                                        {social.platform === "x" ? (
-                                          <XIcon className="w-3 h-3" />
-                                        ) : social.platform === "linkedin" ? (
-                                          <LinkedInIcon className="w-3 h-3" />
-                                        ) : social.platform === "email" ? (
-                                          <Mail className="w-3 h-3" />
-                                        ) : (
-                                          <GithubIcon className="w-3 h-3" />
-                                        )}
-                                      </div>
-                                    </Link>
+                                  <Link
+                                    key={sIdx}
+                                    href={social.url}
+                                    target={social.platform === "email" ? undefined : "_blank"}
+                                    rel={social.platform === "email" ? undefined : "noopener noreferrer"}
+                                    title={
+                                      social.platform === "x"
+                                        ? "X (@FrostbytHitsuG)"
+                                        : social.platform === "linkedin"
+                                          ? "LinkedIn"
+                                          : social.label || "sunil@horoslab.org"
+                                    }
+                                    aria-label={
+                                      social.platform === "x"
+                                        ? "X profile"
+                                        : social.platform === "linkedin"
+                                          ? "LinkedIn profile"
+                                          : "Email sunil@horoslab.org"
+                                    }
+                                    className="w-6 h-6 flex items-center justify-center rounded-none border border-dashed border-[#3d3d3d] hover:border-[#a3e635] bg-[#141414] hover:bg-[#1a1a1a] text-[#C8C7BA] hover:text-[#a3e635] transition-colors group/social shrink-0"
+                                  >
+                                    <div className="text-[#C8C7BA] group-hover/social:text-[#a3e635] transition-colors">
+                                      {social.platform === "x" ? (
+                                        <XIcon className="w-3 h-3" />
+                                      ) : social.platform === "linkedin" ? (
+                                        <LinkedInIcon className="w-3 h-3" />
+                                      ) : social.platform === "email" ? (
+                                        <Mail className="w-3 h-3" />
+                                      ) : (
+                                        <GithubIcon className="w-3 h-3" />
+                                      )}
+                                    </div>
+                                  </Link>
                                 ))}
                               </div>
                             )}
@@ -328,7 +327,14 @@ export default function ResearchPage() {
                           </div>
 
                           {/* Action Links */}
-                          <div className="flex items-center gap-5 font-mono text-[12px]">
+                          <div className="flex flex-wrap items-center gap-5 font-mono text-[12px]">
+                            <Link
+                              href="/research/probe-1"
+                              className="text-[#a3e635] hover:text-[#bef264] font-medium inline-flex items-center gap-1 group/link transition-colors"
+                            >
+                              <span>Read Report</span>
+                              <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                            </Link>
                             <Link
                               href={paper.pdfUrl}
                               target="_blank"

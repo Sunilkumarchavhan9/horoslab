@@ -275,15 +275,20 @@ export function LandingNavbar({
         }}
       />
 
-      {/* Top Research Announcement Banner (Fixed, light bar with flowing heatmap hairline) */}
+      {/* Top Research Announcement Banner */}
       {!bannerDismissed && (
         <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
           <div className="relative h-[28px] px-10 flex items-center justify-center">
             <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] truncate">
-              <span className="w-1.5 h-1.5 rounded-full horos-heatmap-line shrink-0" />
               <span className="font-normal truncate">
-                Introducing HOROS: Frontier World Models and the Research Infrastructure Behind Them.
+                Introducing HOROS PROBE-1.
               </span>
+              <Link
+                href="/research/probe-1"
+                className="underline underline-offset-4 font-medium hover:opacity-75 transition-opacity shrink-0"
+              >
+                Read the Announcement
+              </Link>
             </div>
 
             <button
@@ -294,17 +299,13 @@ export function LandingNavbar({
             >
               <X size={13} />
             </button>
-            <div className="absolute bottom-0 left-0 right-0 h-[2px] horos-heatmap-line opacity-90 pointer-events-none" />
           </div>
         </div>
       )}
 
       <header
         ref={navbarRef}
-        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-all duration-300 ${bannerDismissed ? "top-0" : "top-[28px]"
-          } ${isScrolled
-            ? "bg-[#151515]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-            : "bg-[#151515]"
+        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] bg-[#151515] transition-colors duration-200 ${bannerDismissed ? "top-0" : "top-[28px]"
           }`}
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
@@ -350,7 +351,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "models" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -506,7 +507,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "infrastructure" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -728,7 +729,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "research" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("research")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -975,7 +976,7 @@ export function LandingNavbar({
 
                 {activeDropdown === "resources" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-auto"
+                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("resources")}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -1127,6 +1128,44 @@ export function LandingNavbar({
                               </span>
                               <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
                                 Predictive tactile control barrier functions.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/blog"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Activity
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                Blog &amp; Lab Log
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Engineering notes, benchmarks, and experiment updates.
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            href="/changelog"
+                            onClick={handleItemClick}
+                            className="group flex items-start gap-3"
+                          >
+                            <Compass
+                              size={16}
+                              className="text-[#7e7e76] group-hover:text-[#F0EFE2] transition-colors mt-0.5 shrink-0"
+                            />
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-medium text-[#F0EFE2] horos-heatmap-hover-text transition-colors">
+                                Changelog
+                              </span>
+                              <span className="text-[12px] text-[#7e7e76] group-hover:text-[#b8b7a9] transition-colors leading-snug mt-1">
+                                Releases across training, evals, and governance.
                               </span>
                             </div>
                           </Link>
@@ -1348,6 +1387,22 @@ export function LandingNavbar({
                       className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
                     >
                       <span>PROBE-1 Paper</span>
+                      <ArrowUpRight size={12} className="text-[#555]" />
+                    </Link>
+                    <Link
+                      href="/blog"
+                      onClick={handleItemClick}
+                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
+                    >
+                      <span>Blog &amp; Lab Log</span>
+                      <ArrowUpRight size={12} className="text-[#555]" />
+                    </Link>
+                    <Link
+                      href="/changelog"
+                      onClick={handleItemClick}
+                      className="py-1.5 px-2 text-xs text-[#a0a095] hover:text-[#75bf00] hover:bg-[#1a1a1a] rounded-xs flex items-center justify-between"
+                    >
+                      <span>Changelog</span>
                       <ArrowUpRight size={12} className="text-[#555]" />
                     </Link>
                     <a
