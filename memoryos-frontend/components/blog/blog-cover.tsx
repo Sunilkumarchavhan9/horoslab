@@ -6,6 +6,8 @@ const COVER_IMAGES: Record<ResearchNote["coverVariant"], string> = {
   scaling: "/blog/cover-scaling.jpg",
   governance: "/blog/cover-governance.jpg",
   probe1: "/blog/cover-probe1.jpg",
+  world3d: "/blog/cover-3d-world-model.jpg",
+  exp3b: "/blog/cover-exp3b.jpg",
 };
 
 export function BlogCover({

@@ -15,7 +15,7 @@ export interface ResearchNote {
   title: string;
   summary: string;
   tags: string[];
-  coverVariant: "benchmarks" | "scaling" | "governance" | "probe1";
+  coverVariant: "benchmarks" | "scaling" | "governance" | "probe1" | "world3d" | "exp3b";
   coverTitle: string;
   coverSubtitle?: string;
   showBenchmarks?: boolean;
@@ -54,17 +54,95 @@ export interface BenchmarkRow {
 
 export const RESEARCH_NOTES: ResearchNote[] = [
   {
+    slug: "frontier-3d-world-model-transition",
+    date: "DEC 12, 2026",
+    category: "RESEARCH",
+    readTime: "4 MIN READ",
+    title: "From 1D Tactile State Vectors to Force-Grounded 3D World Models",
+    summary:
+      "Auditing 8 frontier 3D world-model papers, verifying Stage 3's missing RGB-D modalities, and building fail-closed Franka Panda, HDF5, and Isaac Lab v2.3.2 preflight infrastructure.",
+    tags: ["3D World Model", "Isaac Lab 2.3", "Benchmark v0.1"],
+    coverVariant: "world3d",
+    coverTitle: "3D BENCHMARK v0.1",
+    coverSubtitle: "FORCE-GROUNDED 3D WORLD MODEL TRANSITION",
+    repoRef: {
+      label: "horos-probe-1 (Research-003)",
+      url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
+    },
+    sections: [
+      {
+        heading: "1. Why Move Beyond 1D State Vectors",
+        paragraphs: [
+          "Targeted physical error analysis of HCTT-256 Experiment 3B showed that 1D state-vector rollouts concentrate errors at contact transitions: compliant_prelift H1 state MSE is 385x higher on mode transitions (0.0887 vs 0.00023), and peg_in_hole Sliding F1 remains 0.2851 due to missing surface-normal and clearance geometry.",
+          "An audit of all 1,000 Stage 3 episodes confirmed zero RGB-D images, point clouds, camera matrices, or URDF/mesh geometry exist in the Stage 3 dataset (stage3_episodes_rgbd_compatible = false).",
+        ],
+      },
+      {
+        heading: "2. Literature Verification & Benchmark v0.1 Infrastructure",
+        paragraphs: [
+          "We verified 8 frontier methods and benchmarks (PointWorld, ContactWM, ContactWorld, ParticleFormer, PIN-WM, GWM, RoboWM-Bench, and RoboWorld100) and designed Benchmark v0.1 for contact-rich peg_in_hole with 100 Hz control / 20 Hz observations, dual 320x180 RGB-D cameras, 64x3 tactile arrays, and paired counterfactuals.",
+          "Phase 0.2.1–0.3A.2.1 delivered the Apache-2.0 Franka Panda 7-DoF URDF (franka_ros @ ddd2fffd), watertight peg/hole meshes, chunked gzip HDF5 storage separating /observables/ from /privileged_targets/, recursive SplitFirewall, and a fail-closed Isaac Sim 5.1.0 / Isaac Lab v2.3.2 runtime preflight with RT-GPU and Git-root verification.",
+        ],
+        metrics: [
+          { label: "Research-003 CI", value: "35 / 35", note: "CPU unit, mesh, HDF5, SO(3), and preflight tests" },
+          { label: "Control / Obs Clock", value: "100 / 20 Hz", note: "5 control sub-actions per observation frame" },
+          { label: "Live Isaac Sim", value: "BLOCKED", note: "Requires >=16-24 GiB RT-capable Ubuntu 22.04 host" },
+          { label: "ContactWorld", value: "BLOCKED", note: "Pending upstream LICENSE & Linux Isaac Gym env" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "conservative-fine-tuning-exp3b",
+    date: "DEC 11, 2026",
+    category: "RESEARCH",
+    readTime: "4 MIN READ",
+    title: "Conservative Fine-Tuning in Exp 3B: Halving Backbone Drift",
+    summary:
+      "Lowering peak learning rate from 3e-4 to 5e-5 with 5-epoch warmup eliminated Exp 3A's Epoch 2–4 divergence, halved Transformer backbone drift (14.06% vs 28.82%), and cut H1 wrench MSE by 32%.",
+    tags: ["HCTT-256", "Exp 3B", "Fine-Tuning"],
+    coverVariant: "exp3b",
+    coverTitle: "EXPERIMENT 3B",
+    coverSubtitle: "CONSERVATIVE LR & BACKBONE PRESERVATION",
+    repoRef: {
+      label: "horos-probe-1 (Exp 3B)",
+      url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
+    },
+    sections: [
+      {
+        heading: "1. Testing the Exp 3B Hypothesis",
+        paragraphs: [
+          "Experiment 3A's forensic audit showed that a 3e-4 peak learning rate caused 28.82% Transformer backbone drift and early stopping at Epoch 9 (selecting Epoch 1 as best).",
+          "Experiment 3B froze the exact Exp 3A unit-invariant objective (active_std_eps=0.0) and parent checkpoint (v1/best.pt), changing only the schedule to 3e-5 -> 5e-5 -> 5e-6 over 40 epochs with a 5-epoch linear warmup.",
+        ],
+        metrics: [
+          { label: "Best Epoch", value: "Epoch 35", note: "vs Epoch 1 in Exp 3A (val_loss 0.6396 vs 0.9497)" },
+          { label: "Backbone Drift vs v1", value: "14.06%", note: "Halved vs Exp 3A's 28.82% drift in 9 epochs" },
+          { label: "Agg H1 Wrench MSE", value: "0.0385", note: "-31.5% vs v1 (0.0562) and -35.8% vs Exp 3A (0.0600)" },
+          { label: "Agg Contact Macro-F1", value: "0.8480", note: "vs 0.8331 (v1) and 0.7993 (Exp 3A)" },
+        ],
+      },
+      {
+        heading: "2. Remaining Regressions (Honest Disposition)",
+        paragraphs: [
+          "Experiment 3B is classified IMPROVED_OVER_EXP3A_BUT_REGRESSIONS_REMAIN: compliant_prelift state MSE improved over Exp 3A across all horizons (H3: 0.0008 vs 0.0053) but remains above v1 (0.0005), and peg_in_hole Sliding F1 (0.2851 vs 0.4954 in v1) and constant-mass RMSE (0.0613 vs 0.0040) still show regressions.",
+          "Output trust and conformal quantiles remain UNCALIBRATED_PRETRAINING; Exp 3B is preserved as our frozen 1D reference baseline as PROBE-1 transitions to 3D world modeling.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "hctt256-stage3-benchmarks",
-    date: "DEC 10, 2026",
+    date: "DEC 12, 2026",
     category: "BENCHMARKS",
     readTime: "3 MIN READ",
-    title: "HCTT-256 Stage 3 Benchmarks: Exp 1 vs Exp 2 vs Exp 3A",
+    title: "HCTT-256 Stage 3 Benchmarks: Exp 1 vs Exp 2 vs Exp 3A vs Exp 3B",
     summary:
       "Side-by-side Stage 3 validation results across 100 episodes (2,500 windows), tracking state prediction, contact mode Macro-F1, system identification, and OOD AUROC with full disclosure of regressions and uncalibrated status.",
     tags: ["HCTT-256", "Stage 3 Val", "Benchmarks"],
     coverVariant: "benchmarks",
     coverTitle: "HCTT-256 STAGE 3",
-    coverSubtitle: "EXP 1 -> EXP 2 -> EXP 3A BENCHMARKS",
+    coverSubtitle: "EXP 1 -> EXP 2 -> EXP 3A -> EXP 3B BENCHMARKS",
     showBenchmarks: true,
     repoRef: {
       label: "horos-probe-1",
@@ -220,6 +298,60 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "phase03a-runtime-qual",
+    date: "2026-12-12",
+    tag: "PHASE 0.3A · PR #112–#114",
+    status: "MERGED",
+    title: "Isaac Lab v2.3.2 / Isaac Sim 5.1.0 Runtime Qualification & Preflight Hardening",
+    summary:
+      "Implemented fail-closed runtime_preflight.py enforcing Ubuntu 22.04, Python 3.11, glibc >= 2.35, NVIDIA driver >= 580.65.06, >= 32 GiB RAM, RT-capable GPU gate (blocking A100/H100), and git rev-parse --show-toplevel verification, plus full SO(3) & finiteness static scene validation.",
+    metrics: ["PR #112–#114 merged", "35/35 Research-003 tests", "Live sim BLOCKED on 6 GB local"],
+    href: "/blog/frontier-3d-world-model-transition",
+    linkLabel: "Read 3D Transition Note",
+  },
+  {
+    id: "phase021-physical-interfaces",
+    date: "2026-12-12",
+    tag: "PHASE 0.2.1 · PR #111",
+    status: "MERGED",
+    title: "Franka Panda 7-DoF Asset, HCTT 15D Adapter, Chunked HDF5 & SplitFirewall",
+    summary:
+      "Integrated Apache-2.0 Franka Panda URDF (franka_ros @ ddd2fffd), watertight peg/hole meshes, non-privileged HCTT 15D adapter (omega x r + wrench moment-arm), gzip HDF5 storage separating /observables/ from /privileged_targets/, recursive SplitFirewall, and Research-003 CI.",
+    metrics: ["PR #111 merged", "Apache-2.0 Panda FK verified", "HDF5 round-trip verified"],
+  },
+  {
+    id: "phase01-02-literature-audit",
+    date: "2026-12-12",
+    tag: "PHASE 0.1–0.2 · PR #108–#110",
+    status: "MERGED",
+    title: "3D World-Model Literature Verification, Stage 3 Modality Audit & Benchmark v0.1",
+    summary:
+      "Verified 8 frontier papers/repos (PointWorld, ContactWM, ContactWorld, ParticleFormer, PIN-WM, GWM, RoboWM-Bench, RoboWorld100), audited Stage 3 episodes (zero RGB-D/point clouds), and specified Benchmark v0.1 peg_in_hole (100 Hz control / 20 Hz obs + paired counterfactuals).",
+    metrics: ["8 methods verified", "stage3_rgbd_compatible: false", "ContactWorld formally blocked"],
+  },
+  {
+    id: "exp3b-eval",
+    date: "2026-12-12",
+    tag: "EXP 3B · STAGE 3 EVAL",
+    status: "COMPLETED",
+    title: "Experiment 3B Stage 3 Evaluation & Targeted Physical Error Analysis (PR #107)",
+    summary:
+      "Evaluated exp3b_v1/best.pt (epoch 35): aggregate H1 wrench MSE improved to 0.0385 (-31.5% vs v1), Contact Macro-F1 reached 0.8480, and PIH Friction R^2 rose to 0.1874. Documented remaining prelift state, PIH Sliding F1 (0.2851), and 385x contact-transition error spikes.",
+    metrics: ["Agg Wrench MSE: 0.0385", "Macro-F1: 0.8480", "Backbone drift: 14.06%", "IMPROVED_OVER_EXP3A_BUT_REGRESSIONS_REMAIN"],
+    href: "/blog/conservative-fine-tuning-exp3b",
+    linkLabel: "Read Exp 3B Note",
+  },
+  {
+    id: "exp3b-train",
+    date: "2026-12-11",
+    tag: "EXP 3B · TRAINING",
+    status: "COMPLETED",
+    title: "HCTT-256 Experiment 3B Conservative Fine-Tuning Run (40 Epochs, 28m40s)",
+    summary:
+      "Executed single-use authorized Exp 3B run on RTX 4050 (3e-5 -> 5e-5 -> 5e-6, 5-epoch warmup). Eliminated Exp 3A's Epoch 2–4 divergence and advanced best checkpoint from Epoch 1 to Epoch 35 (internal val_loss 0.639589).",
+    metrics: ["PR #106 merged", "40/40 epochs", "Best epoch: 35", "val_loss: 0.6396"],
+  },
+  {
     id: "exp3a-run",
     date: "2026-12-10",
     tag: "EXP 3A · TRAINING + EVAL",
@@ -266,6 +398,21 @@ export const LAB_LOG_ENTRIES: LabLogEntry[] = [
 ];
 
 export const HCTT_STAGE3_BENCHMARKS: BenchmarkRow[] = [
+  {
+    model: "HCTT-256 Exp 3B (v1)",
+    checkpoint: "exp3b_v1/best.pt (ep 35)",
+    task: "aggregate",
+    h1StateMse: "3.1677",
+    h5StateMse: "4.1372",
+    h20StateMse: "9.4293",
+    h1WrenchMse: "0.0385",
+    macroF1: "0.8480",
+    frictionR2: "0.4181",
+    massR2: "0.4445",
+    oodAuroc: "0.6471",
+    ece: "0.0770",
+    calibrationStatus: "UNCALIBRATED_PRETRAINING",
+  },
   {
     model: "HCTT-256 v1",
     checkpoint: "v1/best.pt (ep 39)",
@@ -357,6 +504,21 @@ export const HCTT_STAGE3_BENCHMARKS: BenchmarkRow[] = [
     calibrationStatus: "UNCALIBRATED_PRETRAINING",
   },
   {
+    model: "HCTT-256 Exp 3B (v1)",
+    checkpoint: "exp3b_v1/best.pt (ep 35)",
+    task: "compliant_prelift",
+    h1StateMse: "0.0095",
+    h5StateMse: "0.0013",
+    h20StateMse: "0.0087",
+    h1WrenchMse: "0.0062",
+    macroF1: "0.7756",
+    frictionR2: "0.5604",
+    massR2: "0.4513",
+    oodAuroc: "0.6176",
+    ece: "0.0853",
+    calibrationStatus: "UNCALIBRATED_PRETRAINING",
+  },
+  {
     model: "HCTT-256 v1",
     checkpoint: "v1/best.pt (ep 39)",
     task: "peg_in_hole",
@@ -399,6 +561,21 @@ export const HCTT_STAGE3_BENCHMARKS: BenchmarkRow[] = [
     massR2: "N/A",
     oodAuroc: "0.8918",
     ece: "0.1499",
+    calibrationStatus: "UNCALIBRATED_PRETRAINING",
+  },
+  {
+    model: "HCTT-256 Exp 3B (v1)",
+    checkpoint: "exp3b_v1/best.pt (ep 35)",
+    task: "peg_in_hole",
+    h1StateMse: "5.2732",
+    h5StateMse: "6.6823",
+    h20StateMse: "10.2857",
+    h1WrenchMse: "0.0600",
+    macroF1: "0.6867",
+    frictionR2: "0.1874",
+    massR2: "N/A",
+    oodAuroc: "0.8565",
+    ece: "0.0751",
     calibrationStatus: "UNCALIBRATED_PRETRAINING",
   },
 ];
