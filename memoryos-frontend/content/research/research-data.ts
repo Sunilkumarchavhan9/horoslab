@@ -15,7 +15,7 @@ export interface ResearchNote {
   title: string;
   summary: string;
   tags: string[];
-  coverVariant: "benchmarks" | "scaling" | "governance" | "probe1" | "world3d" | "exp3b";
+  coverVariant: "benchmarks" | "scaling" | "governance" | "probe1" | "world3d" | "exp3b" | "r580";
   coverTitle: string;
   coverSubtitle?: string;
   showBenchmarks?: boolean;
@@ -53,6 +53,44 @@ export interface BenchmarkRow {
 }
 
 export const RESEARCH_NOTES: ResearchNote[] = [
+  {
+    slug: "isaac-sim-r580-crash-diagnosis-and-budget-guard",
+    date: "DEC 16, 2026",
+    category: "ENGINEERING",
+    readTime: "4 MIN READ",
+    title: "Diagnosing Isaac Sim 5.1.0 Headless RTX Crashes Across Modal and AWS L40S",
+    summary:
+      "Reproducing the identical librtx.scenedb.plugin.so SIGSEGV on both Modal gVisor (620.70.10) and native AWS Linux (595.112.13), enforcing the R580 driver gate, and wiring a $5 / 75-minute pre-provisioning budget guard.",
+    tags: ["Isaac Sim 5.1", "R580 Driver", "Crash Supervision"],
+    coverVariant: "r580",
+    coverTitle: "R580 RUNTIME GATE",
+    coverSubtitle: "CROSS-PROVIDER CRASH DIAGNOSIS & BUDGET GUARD",
+    repoRef: {
+      label: "horos-probe-1 (Phase 0.4.5–0.4.11)",
+      url: "https://github.com/Sunilkumarchavhan9/horos-probe-1",
+    },
+    sections: [
+      {
+        heading: "1. Cross-Provider Crash Signature: Ruling Out gVisor as Sole Cause",
+        paragraphs: [
+          "During Operation A qualification on Modal L40S (4.19.0-gvisor, driver 620.70.10), Isaac Sim 5.1.0 initialized CUDA and Vulkan GPU Foundation before terminating natively inside omni::usd::UsdManager::createHydraEngine -> librtx.scenedb.plugin.so!carbOnPluginStartup+0x3b4de.",
+          "Running the identical pinned container on native AWS Linux (NVIDIA Brev g6e.2xlarge, kernel 6.8.0-1073-aws, driver 595.112.13, Vulkan 1.3.204) reproduced the exact same librtx.scenedb.plugin.so SIGSEGV at 11s uptime—establishing that gVisor nvproxy was not the sole cause and isolating the post-R580 driver branch (595.x/620.x) alongside Kit's bypassed verifyDriverVersion flag as the leading hypothesis.",
+        ],
+        metrics: [
+          { label: "Modal L40S (620.70.10)", value: "SIGSEGV (21s)", note: "librtx.scenedb.plugin.so!carbOnPluginStartup+0x3b4de" },
+          { label: "Brev AWS L40S (595.112.13)", value: "SIGSEGV (11s)", note: "Native kernel 6.8.0-1073-aws, Vulkan 1.3.204" },
+          { label: "Required Driver Gate", value: "580.65.06–580.x", note: "Enforced fail-closed in runtime_preflight.py" },
+          { label: "Research-003 Suite", value: "212 / 212", note: "CPU unit, schema, stage-gate, and budget tests" },
+        ],
+      },
+      {
+        heading: "2. Fail-Closed R580 Gate, Crash Supervision & $5 / 75-Min Guard",
+        paragraphs: [
+          "To eliminate unguarded cloud spend before the first live R580 physics-only run, we removed the unconditional --/rtx/verifyDriverVersion/enabled=false bypass, fixed TERM=xterm for isaaclab.sh --install, wired SHA-256 detached-manifest verification into the --physics-only-report stage gate, and implemented StageACBudgetAndDeadlineGuard ($5.00 hard ceiling, 75-minute wall-clock deadline started before brev create, subprocess-tree kill, and idempotent instance deletion).",
+        ],
+      },
+    ],
+  },
   {
     slug: "frontier-3d-world-model-transition",
     date: "DEC 12, 2026",
@@ -297,6 +335,58 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 ];
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
+  {
+    id: "phase045-0411-r580-gate-and-budget",
+    date: "2026-12-16",
+    tag: "PHASE 0.4.5–0.4.11 · PR #146–#152",
+    status: "MERGED",
+    title: "Cross-Provider Isaac Sim 5.1.0 Crash Diagnosis, R580 Driver Gate & $5 / 75-Min Budget Guard",
+    summary:
+      "Live Operation A on Brev AWS g6e.2xlarge (native kernel 6.8.0-1073-aws, driver 595.112.13, Vulkan 1.3.204) reproduced the exact librtx.scenedb.plugin.so SIGSEGV seen on Modal (620.70.10), ruling out gVisor as the sole cause. Enforced 580.65.06 <= driver < 581.0.0, removed the unconditional verifyDriverVersion bypass, fixed TERM=xterm for isaaclab.sh, wired SHA-256 --physics-only-report stage gating, and implemented StageACBudgetAndDeadlineGuard ($5.00 ceiling, 75-min pre-provisioning deadline, subprocess-tree kill, and idempotent cleanup).",
+    metrics: ["212/212 Research-003 tests", "Brev + Modal crash sig matched", "R580 gate enforced", "PENDING_FOUNDER_AUTHORIZATION"],
+    href: "/blog/isaac-sim-r580-crash-diagnosis-and-budget-guard",
+    linkLabel: "Read R580 Crash & Budget Note",
+  },
+  {
+    id: "phase041-0410-world-model-contract",
+    date: "2026-12-15",
+    tag: "PHASE 0.4.7–0.4.10 · PR #141–#144",
+    status: "MERGED",
+    title: "PROBE-1 PyTorch World Model, 34D/37D Data Adapter & Causal Simulator-to-Training Contract",
+    summary:
+      "Implemented the action-conditioned PyTorch physical world model (probe1_pytorch_world_model.py), HDF5-to-tensor data adapter (probe1_data_adapter.py), and end-to-end simulator-to-training contract verification enforcing monotonic timestamps, causal windowing, explicit action-type separation, availability masks, and hash-gated resume.",
+    metrics: ["PR #141–#144 merged", "Isaac Sim -> HDF5 -> Tensor provenance verified", "Zero training started"],
+  },
+  {
+    id: "phase044-046-physics-supervisor-brev",
+    date: "2026-12-15",
+    tag: "PHASE 0.4.4–0.4.6 · PR #131–#140",
+    status: "MERGED",
+    title: "Franka Peg-in-Hole Physics Closure, Crash-Safe Supervisor & Brev Native Linux Prep",
+    summary:
+      "Closed SimulationContext USD stage lifecycle, FixedJoint hand-frame offsets, PhysX mass/friction queries, and differential IK limits (PR #131–#132). Verified Modal L40S CUDA + Vulkan GPU Foundation startup, added out-of-process --supervised crash reporting with detached SHA-256 manifests and --physics-only fail-closed mode (PR #138), and prepared zero-cost Brev native Linux preflight (PR #140).",
+    metrics: ["PR #131–#140 merged", "Vulkan 1.3.204 + CUDA verified", "Crash-safe supervisor live"],
+  },
+  {
+    id: "phase041-043-exp01-trajectory-collector",
+    date: "2026-12-14",
+    tag: "PHASE 0.4.1–0.4.3 · PR #128–#130",
+    status: "MERGED",
+    title: "Experiment 01 World Model Specification, Dynamics Trainer & 60-Config Trajectory Collector",
+    summary:
+      "Formalized Experiment 01 protocol and world_model_interface.py (PR #128), implemented dynamics training foundations (PR #129), and built the Franka peg-in-hole episode recorder with 60 distinct physical configurations and configuration-independent train/val/test splits (PR #130).",
+    metrics: ["PR #128–#130 merged", "60 distinct physical configs", "Split-independent evaluation"],
+  },
+  {
+    id: "phase03b-03g-sim-infra-and-qual",
+    date: "2026-12-13",
+    tag: "PHASE 0.3B–0.3G · PR #115–#127",
+    status: "MERGED",
+    title: "Isaac Sim 5.1.0 Container, Franka InteractiveScene & 11-Point Qualification Runner",
+    summary:
+      "Built pinned Dockerfile.isaaclab23 (Python 3.11.11, PyTorch 2.7.0+cu128, Isaac Sim 5.1.0, Isaac Lab v2.3.2 @ 37ddf62, franka_ros @ ddd2fffd), Franka Panda peg-in-hole InteractiveSceneCfg with dual 320x180 RGB-D + contact sensors, 5-flag HumanApprovalGate + EULA validation, and the 11-point qualification runner.",
+    metrics: ["PR #115–#127 merged", "11-point qual + detached SHA-256"],
+  },
   {
     id: "phase03a-runtime-qual",
     date: "2026-12-12",

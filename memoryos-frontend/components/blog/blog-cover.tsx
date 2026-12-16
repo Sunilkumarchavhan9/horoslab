@@ -8,6 +8,7 @@ const COVER_IMAGES: Record<ResearchNote["coverVariant"], string> = {
   probe1: "/blog/cover-probe1.jpg",
   world3d: "/blog/cover-3d-world-model.jpg",
   exp3b: "/blog/cover-exp3b.jpg",
+  r580: "/blog/cover-r580-gate.jpg",
 };
 
 export function BlogCover({
