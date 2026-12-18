@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-insertanything-force-matrix-remediation",
+    date: "2026-12-18",
+    tag: "EXP-001 · INSERTANYTHING INTEGRATION & SMOKE-09",
+    status: "VERIFIED_LIVE",
+    title: "Filtered force_matrix_w Peg-Wall Contact Verified on Modal L40S (38 kN Phantom Coupling Eliminated)",
+    summary:
+      "Integrated InsertAnything's filtered force_matrix_w contact-extraction pattern (BSD 3-Clause) into isaac_live_scene.py and trajectory_collector.py, excluding panda_hand/FixedJoint coupling forces from HoleFixture wall contacts. Live Modal L40S diagnostic episode phase043-modal-smoke-09 confirmed |F| = 0.0 N in free air (down from 37–41 kN), unlocking genuine approach -> alignment -> terminal mode transitions [0,0,0,1,1,1,1,1,1,4] and eliminating false high_contact_jam.",
+    metrics: ["284/284 Research-003 tests", "0.0 N free-air |F| verified", "SHA-256 manifest PASS", "Pilot-03 held pending approach IK fix"],
+  },
+  {
     id: "exp001-pilot02-isolated-subprocesses-and-forensics",
     date: "2026-12-18",
     tag: "EXP-001 · SMOKE-08 & PILOT-02",
