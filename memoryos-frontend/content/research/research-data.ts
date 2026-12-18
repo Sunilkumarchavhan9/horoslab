@@ -336,6 +336,26 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke-collection-hardening",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-01 TO SMOKE-04 REMEDIATION",
+    status: "VERIFIED_OFFLINE",
+    title: "EXP-001 Franka Peg-in-Hole Smoke Collection Lifecycle, PhysX Extraction & Bounded Shutdown",
+    summary:
+      "Diagnosed four controlled Modal L40S smoke runs (phase043-modal-smoke-01 through -04): fixed AppLauncher-before-imports ordering, moved resolve_body_index() after sim.reset() (_root_physx_view), and isolated a 0.298 ms physx_config_extract failure masked by a 180s simulation_app.close() teardown hang. Hardened _run_op() stderr traceback flushing, nested Isaac Lab v2.3.2 USD/PhysX ground-truth extraction, 15s bounded collection shutdown, and supervisor timeout error preservation.",
+    metrics: ["266/266 Research-003 tests", "0.298ms failure isolated", "15s bounded shutdown", "Ready for smoke-05"],
+  },
+  {
+    id: "phase03g-modal-l40s-physics-qualification",
+    date: "2026-12-17",
+    tag: "PHASE 0.3G · MODAL L40S PHYSICS PASS",
+    status: "QUALIFIED",
+    title: "Isaac Sim 5.1.0 + Isaac Lab v2.3.2 Passes 8/8 Physics-Only Qualification on Modal L40S",
+    summary:
+      "Executed controlled physics-only qualification (phase03g-modal-phys-03) on Modal NVIDIA L40S using pinned image im-wL9XuJayzChwRHFFcTmd43 and isaaclab.python.headless.kit (cameras disabled, sim.step(render=False)). Eliminated the RTX Hydra createHydraEngine SIGSEGV and passed all 8 physics checks: GPU identity, CUDA, Vulkan enumeration, Isaac Sim 5.1.0 startup, Isaac Lab 2.3.2 compatibility, Franka scene init, physics stepping, and gravity/contact measurement, with SHA-256 manifest verification.",
+    metrics: ["8/8 physics checks PASS", "No RTX Hydra SIGSEGV", "SHA-256 manifest verified", "bounded_simulation_app_shutdown"],
+  },
+  {
     id: "phase045-0411-r580-gate-and-budget",
     date: "2026-12-16",
     tag: "PHASE 0.4.5–0.4.11 · PR #146–#152",
