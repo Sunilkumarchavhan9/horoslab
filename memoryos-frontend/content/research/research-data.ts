@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke10-live-approach-validation-pass",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-10 LIVE VALIDATION",
+    status: "VERIFIED_LIVE",
+    title: "Smoke-10 Live Modal L40S Validation PASS: Monotonic +X/-Z Approach & 0.0 N Free-Air Contact",
+    summary:
+      "Authorized live Modal L40S diagnostic run phase043-modal-smoke-10 (commit 286f47b, image im-wL9XuJayzChwRHFFcTmd43) passed all five validation criteria (A–E). End-effector moved monotonically +X (0.3414 m -> 0.4640 m toward +0.500 m) and descended -Z (0.3638 m -> 0.3228 m), reducing radial error from 15.86 cm to 4.49 cm in 0.50 s with |F| = 0.0 N, max|dq| = 1.7210 rad/s, and mode progression [0,0,0,1,1,1,1,1,1,4]. Honest outcome horizon_reached_no_insertion; Pilot-03 (200–250 steps / 2.0–2.5 s) ready for owner authorization.",
+    metrics: ["15.86 cm -> 4.49 cm err_xy", "0.0 N free-air |F|", "max|dq| 1.721 rad/s", "SHA-256 manifest PASS"],
+  },
+  {
     id: "exp001-controller-direction-and-gravity-fix",
     date: "2026-12-18",
     tag: "EXP-001 · CONTROLLER & GRAVITY REMEDIATION",
