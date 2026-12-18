@@ -336,6 +336,26 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke12-xy-damping-and-safety-gate-remediation",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-12 & XY DAMPING REMEDIATION",
+    status: "VERIFIED_OFFLINE",
+    title: "Smoke-12 Safety Gate Verified Live (0.0 N Collision-Free); Damped XY PD Control & Peg-Tip Velocity Implemented",
+    summary:
+      "Authorized 250-step live Modal L40S run phase043-modal-smoke-12 (commit 098d8db, fc-01MA572F8QME9SZPYBVQQ6AQ1Z) confirmed the geometry-gated safety controller blocked misaligned descent (0.0 N across 50 frames, 0 insertion-authorized steps) while exposing underdamped XY overshoot (159.66 mm -> 11.90 mm -> 171.45 mm). Implemented rigid-body peg-tip velocity (v_root + cross(omega, r_tip)), velocity-aware damped XY PD control (kp=75 s^-2, kd=10 s^-1), and 0.03 rad _q_ref lag; synthetic 2nd-order plant converges to 0.14 mm with zero overshoot.",
+    metrics: ["323/323 Research-003 tests", "0.14 mm synthetic XY err", "0.0 N Smoke-12 safety gate", "Ready for Smoke-13"],
+  },
+  {
+    id: "exp001-smoke11-diagnostic-and-geometry-gate",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-11 & GEOMETRY GATING",
+    status: "VERIFIED_LIVE",
+    title: "Smoke-11 250-Step Diagnostic PASS_APPROACH_AND_CONTACT & Geometry-Gated Peg-Tip Controller",
+    summary:
+      "Authorized 250-step live run phase043-modal-smoke-11 (fc-01MA52G4C19GWSJWT021XK08BR, $0.0426 settled) verified 0.0 N free-air approach, 24 real peg-wall contact frames (peak 33.05 N), and honest high_contact_jam classification after Z descent outpaced XY alignment (71.46 mm off-center). Implemented configurable --episode-steps, separate insertion/recovery scientific qualification profiles, and strict peg-tip geometry gating (4.0 mm coarse, 8 mm hover, 0.2925 mm fine tolerance).",
+    metrics: ["$0.0426 Modal settled cost", "24 real contact frames (33.05 N)", "0.2925 mm fine tolerance", "SHA-256 manifest PASS"],
+  },
+  {
     id: "exp001-smoke10-live-approach-validation-pass",
     date: "2026-12-18",
     tag: "EXP-001 · SMOKE-10 LIVE VALIDATION",
