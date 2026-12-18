@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke13-live-coarse-hover-reached",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-13 LIVE DIAGNOSTIC",
+    status: "VERIFIED_LIVE",
+    title: "Smoke-13 Reached SAFE_HOVER (159.66 mm -> 4.29 mm) with 0.0 N Collision-Free Safety Gate",
+    summary:
+      "Authorized 250-step live Modal L40S run phase043-modal-smoke-13 (commit 7107464, fc-01MA58DG6QXHTQG3AZ3GJ2D0T8) eliminated Smoke-12's rapid oscillation and converged monotonically from 159.66 mm to 4.29 mm (entering SAFE_HOVER) with 0.0 N contact and 0 unauthorized insertions, before wrist-to-tip Jacobian lever-arm coupling caused Y drift (-129.8 mm) in frames 31–49.",
+    metrics: ["159.66 mm -> 4.29 mm min err", "SAFE_HOVER reached", "0.0 N free-air |F|", "SHA-256 manifest PASS"],
+  },
+  {
     id: "exp001-smoke13-preflight-and-xy-math-audit",
     date: "2026-12-19",
     tag: "EXP-001 · SMOKE-13 PREFLIGHT & MATH AUDIT",
