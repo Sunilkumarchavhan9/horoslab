@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke13-preflight-and-xy-math-audit",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-13 PREFLIGHT & MATH AUDIT",
+    status: "VERIFIED_OFFLINE",
+    title: "Smoke-13 Preflight Ready: Velocity-Servo Gain Audit & Sustained Settling/Overshoot Metrics",
+    summary:
+      "Audited _compute_damped_xy_command() as a velocity-servo formulation (kp_xy_vel_s1=7.5 s^-1, kv_xy_damp=0.35) without altering dynamics, and replaced first-entry settling with sustained 0.20s settling (<=4.0 mm) and signed-axis overshoot metrics (nominal 8.60 mm single-pass overshoot, 1.35 s sustained settling to 0.14 mm under 60 ms synthetic lag). Full suite 323 passed, 3 skipped; Smoke-13 dry-run DRY_RUN_ONLY.",
+    metrics: ["323/323 Research-003 tests", "1.35s sustained settling", "8.60 mm bounded overshoot", "Ready for Smoke-13"],
+  },
+  {
     id: "exp001-smoke12-xy-damping-and-safety-gate-remediation",
     date: "2026-12-19",
     tag: "EXP-001 · SMOKE-12 & XY DAMPING REMEDIATION",
