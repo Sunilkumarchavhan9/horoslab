@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-pilot02-isolated-subprocesses-and-forensics",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-08 & PILOT-02",
+    status: "VALIDATED_DIAGNOSTIC",
+    title: "12/12 EXP-001 Pilot Episodes Collected via Isolated Subprocesses & Forensic Contact-Sensor Root Cause",
+    summary:
+      "Implemented causal 5:1 temporal aggregation (100 Hz control subactions to 20 Hz observations) and isolated per-scene_hash simulator subprocesses, collecting 12/12 valid HDF5 episodes (8 train / 2 val / 2 test, SHA-256 verified) in 303s on Modal L40S. Forensic trajectory analysis of pilot-02 isolated why all 12 episodes triggered high_contact_jam: unfiltered net_forces_w reported 37–41 kN peg-hand coupling forces in free air instead of HoleFixture-filtered force_matrix_w, trapping the controller in recovery mode over a 0.50s horizon.",
+    metrics: ["12/12 HDF5 episodes VALID", "282/282 Research-003 tests", "100Hz->20Hz causal 5:1", "force_matrix_w root cause isolated"],
+  },
+  {
     id: "exp001-smoke-collection-hardening",
     date: "2026-12-18",
     tag: "EXP-001 · SMOKE-01 TO SMOKE-04 REMEDIATION",
