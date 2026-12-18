@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-controller-direction-and-gravity-fix",
+    date: "2026-12-18",
+    tag: "EXP-001 · CONTROLLER & GRAVITY REMEDIATION",
+    status: "VERIFIED_OFFLINE",
+    title: "Fixed Franka Approach Direction Distortion Under Joint Acceleration Clipping & Gravity Droop",
+    summary:
+      "Forensic Jacobian inspection of phase043-modal-smoke-09 verified exact FK agreement (0.0000 m) with Isaac Lab but isolated two causes of negative-X drift (0.337 m -> 0.195 m): per-joint acceleration clipping rotated J @ dq_cmd from -Z descent to +Z, while enabled gravity pulled shoulder joint q[1] by +0.67 rad as q_target chased q_curr. Switched to uniform direction-preserving accel/vel scaling, reference posture integration (_q_ref), and disable_gravity=True.",
+    metrics: ["288/288 Research-003 tests", "0.0000m FK verified", "Direction-preserving scaling", "Ready for smoke-10"],
+  },
+  {
     id: "exp001-insertanything-force-matrix-remediation",
     date: "2026-12-18",
     tag: "EXP-001 · INSERTANYTHING INTEGRATION & SMOKE-09",
