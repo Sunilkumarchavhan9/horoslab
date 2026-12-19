@@ -1290,7 +1290,7 @@ export function LandingNavbar({
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-3.5 h-7 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
-                <span>Partner</span>
+                <span>Book Demo</span>
                 <ArrowRight size={11} strokeWidth={2.2} />
               </a>
 
@@ -1444,7 +1444,7 @@ export function LandingNavbar({
                 onClick={handleItemClick}
                 className="h-10 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold text-[10.5px] tracking-[0.06em] uppercase cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <span>Partner</span>
+                <span>Book Demo</span>
                 <ArrowRight size={11} strokeWidth={2.2} />
               </a>
             </div>

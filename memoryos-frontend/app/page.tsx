@@ -250,9 +250,8 @@ export default function Home() {
 
         {/* 3. HOROS Models Aurora Banner */}
         <ResultInspectionSection
-          onOpenSignIn={() => {
-            setAuthModalMode("sign-in");
-            setAuthModalOpen(true);
+          onOpenSignUp={() => {
+            setSignUpModalOpen(true);
           }}
           dark={true}
         />
@@ -262,9 +261,8 @@ export default function Home() {
 
         {/* 5. HOROS Research Infrastructure Banner */}
         <InfrastructureBannerSection
-          onOpenSignIn={() => {
-            setAuthModalMode("sign-in");
-            setAuthModalOpen(true);
+          onOpenSignUp={() => {
+            setSignUpModalOpen(true);
           }}
         />
 

@@ -6,11 +6,14 @@ import { ArrowRight } from "lucide-react";
 
 interface InfrastructureBannerSectionProps {
   onOpenSignIn?: () => void;
+  onOpenSignUp?: () => void;
 }
 
 export function InfrastructureBannerSection({
   onOpenSignIn,
+  onOpenSignUp,
 }: InfrastructureBannerSectionProps) {
+  const handleEarlyAccess = onOpenSignUp ?? onOpenSignIn;
   return (
     <section className="horos-media-banner relative w-full overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans">
       {/* Full-Width Infrastructure Spectrum Background */}
@@ -55,10 +58,10 @@ export function InfrastructureBannerSection({
                 <ArrowRight size={12} strokeWidth={2.2} />
               </Link>
 
-              {onOpenSignIn ? (
+              {handleEarlyAccess ? (
                 <button
                   type="button"
-                  onClick={onOpenSignIn}
+                  onClick={handleEarlyAccess}
                   className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
                 >
                   <span>Early Access</span>

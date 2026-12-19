@@ -1,17 +1,19 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 interface ResultInspectionSectionProps {
   onOpenSignIn?: () => void;
+  onOpenSignUp?: () => void;
   dark?: boolean;
 }
 
 export function ResultInspectionSection({
   onOpenSignIn,
+  onOpenSignUp,
 }: ResultInspectionSectionProps) {
+  const handleEarlyAccess = onOpenSignUp ?? onOpenSignIn;
   return (
     <section className="horos-media-banner relative w-full overflow-hidden bg-[#151515] text-[#FFFFFF] font-sans">
       {/* Full-Width Spectrum Heatmap Background */}
@@ -48,18 +50,20 @@ export function ResultInspectionSection({
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/research"
-                className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-white text-[#151515] font-mono font-semibold px-4 h-9 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
+              <button
+                type="button"
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+                className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] text-[#151515] font-mono font-semibold px-4 h-9 rounded-none transition-colors cursor-default text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
               >
                 <span>Explore Models</span>
                 <ArrowRight size={12} strokeWidth={2.2} />
-              </Link>
+              </button>
 
-              {onOpenSignIn ? (
+              {handleEarlyAccess ? (
                 <button
                   type="button"
-                  onClick={onOpenSignIn}
+                  onClick={handleEarlyAccess}
                   className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
                 >
                   <span>Early Access</span>
@@ -71,7 +75,7 @@ export function ResultInspectionSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
                 >
-                  <span>Partner With Us</span>
+                  <span>Book Demo</span>
                 </a>
               )}
             </div>
