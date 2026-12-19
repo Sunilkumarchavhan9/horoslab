@@ -336,6 +336,116 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke14-pegtip-jacobian-remediation",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-14 PEGTIP JACOBIAN",
+    status: "VERIFIED_OFFLINE",
+    title: "Implemented Analytical Peg-Tip Jacobian & Verified Against Central-Difference Oracle & Smoke-13 Replay",
+    summary:
+      "Replayed Smoke-13 HDF5 and proved link8 Jacobian underpredicted peg-tip velocity by up to 0.0253 m/s (vs 0.0004–0.0090 m/s for J_tip) due to the 0.1634 m panda_hand-to-peg_tip offset. Implemented compute_franka_7dof_peg_tip_fk_and_jacobian() (J_tip = J_link8_v - skew(r_world) @ J_link8_w), verified against central-difference oracle across all 7 joints and wrist rotations, and audited exact 4.00 mm SAFE_HOVER boundaries. Full suite 328 passed, 3 skipped.",
+    metrics: ["328/328 Research-003 tests", "J_tip vs central-diff PASS", "28x vel error reduction", "Ready for Smoke-14"],
+  },
+  {
+    id: "exp001-smoke13-live-coarse-hover-reached",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-13 LIVE DIAGNOSTIC",
+    status: "VERIFIED_LIVE",
+    title: "Smoke-13 Reached SAFE_HOVER (159.66 mm -> 4.29 mm) with 0.0 N Collision-Free Safety Gate",
+    summary:
+      "Authorized 250-step live Modal L40S run phase043-modal-smoke-13 (commit 7107464, fc-01MA58DG6QXHTQG3AZ3GJ2D0T8) eliminated Smoke-12's rapid oscillation and converged monotonically from 159.66 mm to 4.29 mm (entering SAFE_HOVER) with 0.0 N contact and 0 unauthorized insertions, before wrist-to-tip Jacobian lever-arm coupling caused Y drift (-129.8 mm) in frames 31–49.",
+    metrics: ["159.66 mm -> 4.29 mm min err", "SAFE_HOVER reached", "0.0 N free-air |F|", "SHA-256 manifest PASS"],
+  },
+  {
+    id: "exp001-smoke13-preflight-and-xy-math-audit",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-13 PREFLIGHT & MATH AUDIT",
+    status: "VERIFIED_OFFLINE",
+    title: "Smoke-13 Preflight Ready: Velocity-Servo Gain Audit & Sustained Settling/Overshoot Metrics",
+    summary:
+      "Audited _compute_damped_xy_command() as a velocity-servo formulation (kp_xy_vel_s1=7.5 s^-1, kv_xy_damp=0.35) without altering dynamics, and replaced first-entry settling with sustained 0.20s settling (<=4.0 mm) and signed-axis overshoot metrics (nominal 8.60 mm single-pass overshoot, 1.35 s sustained settling to 0.14 mm under 60 ms synthetic lag). Full suite 323 passed, 3 skipped; Smoke-13 dry-run DRY_RUN_ONLY.",
+    metrics: ["323/323 Research-003 tests", "1.35s sustained settling", "8.60 mm bounded overshoot", "Ready for Smoke-13"],
+  },
+  {
+    id: "exp001-smoke12-xy-damping-and-safety-gate-remediation",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-12 & XY DAMPING REMEDIATION",
+    status: "VERIFIED_OFFLINE",
+    title: "Smoke-12 Safety Gate Verified Live (0.0 N Collision-Free); Damped XY PD Control & Peg-Tip Velocity Implemented",
+    summary:
+      "Authorized 250-step live Modal L40S run phase043-modal-smoke-12 (commit 098d8db, fc-01MA572F8QME9SZPYBVQQ6AQ1Z) confirmed the geometry-gated safety controller blocked misaligned descent (0.0 N across 50 frames, 0 insertion-authorized steps) while exposing underdamped XY overshoot (159.66 mm -> 11.90 mm -> 171.45 mm). Implemented rigid-body peg-tip velocity (v_root + cross(omega, r_tip)), velocity-aware damped XY PD control (kp=75 s^-2, kd=10 s^-1), and 0.03 rad _q_ref lag; synthetic 2nd-order plant converges to 0.14 mm with zero overshoot.",
+    metrics: ["323/323 Research-003 tests", "0.14 mm synthetic XY err", "0.0 N Smoke-12 safety gate", "Ready for Smoke-13"],
+  },
+  {
+    id: "exp001-smoke11-diagnostic-and-geometry-gate",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-11 & GEOMETRY GATING",
+    status: "VERIFIED_LIVE",
+    title: "Smoke-11 250-Step Diagnostic PASS_APPROACH_AND_CONTACT & Geometry-Gated Peg-Tip Controller",
+    summary:
+      "Authorized 250-step live run phase043-modal-smoke-11 (fc-01MA52G4C19GWSJWT021XK08BR, $0.0426 settled) verified 0.0 N free-air approach, 24 real peg-wall contact frames (peak 33.05 N), and honest high_contact_jam classification after Z descent outpaced XY alignment (71.46 mm off-center). Implemented configurable --episode-steps, separate insertion/recovery scientific qualification profiles, and strict peg-tip geometry gating (4.0 mm coarse, 8 mm hover, 0.2925 mm fine tolerance).",
+    metrics: ["$0.0426 Modal settled cost", "24 real contact frames (33.05 N)", "0.2925 mm fine tolerance", "SHA-256 manifest PASS"],
+  },
+  {
+    id: "exp001-smoke10-live-approach-validation-pass",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-10 LIVE VALIDATION",
+    status: "VERIFIED_LIVE",
+    title: "Smoke-10 Live Modal L40S Validation PASS: Monotonic +X/-Z Approach & 0.0 N Free-Air Contact",
+    summary:
+      "Authorized live Modal L40S diagnostic run phase043-modal-smoke-10 (commit 286f47b, image im-wL9XuJayzChwRHFFcTmd43) passed all five validation criteria (A–E). End-effector moved monotonically +X (0.3414 m -> 0.4640 m toward +0.500 m) and descended -Z (0.3638 m -> 0.3228 m), reducing radial error from 15.86 cm to 4.49 cm in 0.50 s with |F| = 0.0 N, max|dq| = 1.7210 rad/s, and mode progression [0,0,0,1,1,1,1,1,1,4]. Honest outcome horizon_reached_no_insertion; Pilot-03 (200–250 steps / 2.0–2.5 s) ready for owner authorization.",
+    metrics: ["15.86 cm -> 4.49 cm err_xy", "0.0 N free-air |F|", "max|dq| 1.721 rad/s", "SHA-256 manifest PASS"],
+  },
+  {
+    id: "exp001-controller-direction-and-gravity-fix",
+    date: "2026-12-18",
+    tag: "EXP-001 · CONTROLLER & GRAVITY REMEDIATION",
+    status: "VERIFIED_OFFLINE",
+    title: "Fixed Franka Approach Direction Distortion Under Joint Acceleration Clipping & Gravity Droop",
+    summary:
+      "Forensic Jacobian inspection of phase043-modal-smoke-09 verified exact FK agreement (0.0000 m) with Isaac Lab but isolated two causes of negative-X drift (0.337 m -> 0.195 m): per-joint acceleration clipping rotated J @ dq_cmd from -Z descent to +Z, while enabled gravity pulled shoulder joint q[1] by +0.67 rad as q_target chased q_curr. Switched to uniform direction-preserving accel/vel scaling, reference posture integration (_q_ref), and disable_gravity=True.",
+    metrics: ["288/288 Research-003 tests", "0.0000m FK verified", "Direction-preserving scaling", "Ready for smoke-10"],
+  },
+  {
+    id: "exp001-insertanything-force-matrix-remediation",
+    date: "2026-12-18",
+    tag: "EXP-001 · INSERTANYTHING INTEGRATION & SMOKE-09",
+    status: "VERIFIED_LIVE",
+    title: "Filtered force_matrix_w Peg-Wall Contact Verified on Modal L40S (38 kN Phantom Coupling Eliminated)",
+    summary:
+      "Integrated InsertAnything's filtered force_matrix_w contact-extraction pattern (BSD 3-Clause) into isaac_live_scene.py and trajectory_collector.py, excluding panda_hand/FixedJoint coupling forces from HoleFixture wall contacts. Live Modal L40S diagnostic episode phase043-modal-smoke-09 confirmed |F| = 0.0 N in free air (down from 37–41 kN), unlocking genuine approach -> alignment -> terminal mode transitions [0,0,0,1,1,1,1,1,1,4] and eliminating false high_contact_jam.",
+    metrics: ["284/284 Research-003 tests", "0.0 N free-air |F| verified", "SHA-256 manifest PASS", "Pilot-03 held pending approach IK fix"],
+  },
+  {
+    id: "exp001-pilot02-isolated-subprocesses-and-forensics",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-08 & PILOT-02",
+    status: "VALIDATED_DIAGNOSTIC",
+    title: "12/12 EXP-001 Pilot Episodes Collected via Isolated Subprocesses & Forensic Contact-Sensor Root Cause",
+    summary:
+      "Implemented causal 5:1 temporal aggregation (100 Hz control subactions to 20 Hz observations) and isolated per-scene_hash simulator subprocesses, collecting 12/12 valid HDF5 episodes (8 train / 2 val / 2 test, SHA-256 verified) in 303s on Modal L40S. Forensic trajectory analysis of pilot-02 isolated why all 12 episodes triggered high_contact_jam: unfiltered net_forces_w reported 37–41 kN peg-hand coupling forces in free air instead of HoleFixture-filtered force_matrix_w, trapping the controller in recovery mode over a 0.50s horizon.",
+    metrics: ["12/12 HDF5 episodes VALID", "282/282 Research-003 tests", "100Hz->20Hz causal 5:1", "force_matrix_w root cause isolated"],
+  },
+  {
+    id: "exp001-smoke-collection-hardening",
+    date: "2026-12-18",
+    tag: "EXP-001 · SMOKE-01 TO SMOKE-04 REMEDIATION",
+    status: "VERIFIED_OFFLINE",
+    title: "EXP-001 Franka Peg-in-Hole Smoke Collection Lifecycle, PhysX Extraction & Bounded Shutdown",
+    summary:
+      "Diagnosed four controlled Modal L40S smoke runs (phase043-modal-smoke-01 through -04): fixed AppLauncher-before-imports ordering, moved resolve_body_index() after sim.reset() (_root_physx_view), and isolated a 0.298 ms physx_config_extract failure masked by a 180s simulation_app.close() teardown hang. Hardened _run_op() stderr traceback flushing, nested Isaac Lab v2.3.2 USD/PhysX ground-truth extraction, 15s bounded collection shutdown, and supervisor timeout error preservation.",
+    metrics: ["266/266 Research-003 tests", "0.298ms failure isolated", "15s bounded shutdown", "Ready for smoke-05"],
+  },
+  {
+    id: "phase03g-modal-l40s-physics-qualification",
+    date: "2026-12-17",
+    tag: "PHASE 0.3G · MODAL L40S PHYSICS PASS",
+    status: "QUALIFIED",
+    title: "Isaac Sim 5.1.0 + Isaac Lab v2.3.2 Passes 8/8 Physics-Only Qualification on Modal L40S",
+    summary:
+      "Executed controlled physics-only qualification (phase03g-modal-phys-03) on Modal NVIDIA L40S using pinned image im-wL9XuJayzChwRHFFcTmd43 and isaaclab.python.headless.kit (cameras disabled, sim.step(render=False)). Eliminated the RTX Hydra createHydraEngine SIGSEGV and passed all 8 physics checks: GPU identity, CUDA, Vulkan enumeration, Isaac Sim 5.1.0 startup, Isaac Lab 2.3.2 compatibility, Franka scene init, physics stepping, and gravity/contact measurement, with SHA-256 manifest verification.",
+    metrics: ["8/8 physics checks PASS", "No RTX Hydra SIGSEGV", "SHA-256 manifest verified", "bounded_simulation_app_shutdown"],
+  },
+  {
     id: "phase045-0411-r580-gate-and-budget",
     date: "2026-12-16",
     tag: "PHASE 0.4.5–0.4.11 · PR #146–#152",
