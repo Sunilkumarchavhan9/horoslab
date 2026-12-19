@@ -336,6 +336,16 @@ effective_scale[i] = reference_std(G) * clip(train_std[i] / reference_std(G), 0.
 
 export const LAB_LOG_ENTRIES: LabLogEntry[] = [
   {
+    id: "exp001-smoke14-pegtip-jacobian-remediation",
+    date: "2026-12-19",
+    tag: "EXP-001 · SMOKE-14 PEGTIP JACOBIAN",
+    status: "VERIFIED_OFFLINE",
+    title: "Implemented Analytical Peg-Tip Jacobian & Verified Against Central-Difference Oracle & Smoke-13 Replay",
+    summary:
+      "Replayed Smoke-13 HDF5 and proved link8 Jacobian underpredicted peg-tip velocity by up to 0.0253 m/s (vs 0.0004–0.0090 m/s for J_tip) due to the 0.1634 m panda_hand-to-peg_tip offset. Implemented compute_franka_7dof_peg_tip_fk_and_jacobian() (J_tip = J_link8_v - skew(r_world) @ J_link8_w), verified against central-difference oracle across all 7 joints and wrist rotations, and audited exact 4.00 mm SAFE_HOVER boundaries. Full suite 328 passed, 3 skipped.",
+    metrics: ["328/328 Research-003 tests", "J_tip vs central-diff PASS", "28x vel error reduction", "Ready for Smoke-14"],
+  },
+  {
     id: "exp001-smoke13-live-coarse-hover-reached",
     date: "2026-12-19",
     tag: "EXP-001 · SMOKE-13 LIVE DIAGNOSTIC",
