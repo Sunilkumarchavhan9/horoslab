@@ -9,6 +9,8 @@ import { HorosIcon } from "@/components/horos/primitives/horos-logo";
 interface HorosLaunchSequenceProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Set true when triggered from inside a nested header/stacking context (like LandingNavbar). Leave false on app/page.tsx for zero-flash SSR paint. */
+  usePortal?: boolean;
 }
 
 const TOTAL_DURATION_S = 3.0;
@@ -197,7 +199,6 @@ function drawNozzleAfterburner(
 
   ctx.fillStyle = outerGrad;
   ctx.beginPath();
-  // Rounded base starting 8px INSIDE the nozzle lip so there is zero flat cut edge!
   ctx.moveTo(0, 10);
   ctx.bezierCurveTo(-W * 0.62, 10, -W * 0.72, -L * 0.18, 0, -L);
   ctx.bezierCurveTo(W * 0.72, -L * 0.18, W * 0.62, 10, 0, 10);
@@ -205,10 +206,10 @@ function drawNozzleAfterburner(
   ctx.fill();
   ctx.restore();
 
-  // Layer 2: Racing high-speed longitudinal plasma striations (live motion inside the flame!)
+  // Layer 2: Racing high-speed longitudinal plasma striations
   const strandCount = 7;
   for (let i = 0; i < strandCount; i++) {
-    const frac = (i / (strandCount - 1)) * 2 - 1; // -1..1
+    const frac = (i / (strandCount - 1)) * 2 - 1;
     const phase = (t * (9 + i * 1.3) + seed + i * 0.7) % 1;
     const strandLen = L * (0.45 + Math.sin(t * 45 + i * 2.3 + seed) * 0.14);
     const sx = frac * W * 0.34;
@@ -249,7 +250,7 @@ function drawNozzleAfterburner(
   ctx.fill();
   ctx.restore();
 
-  // Layer 4: Smooth glowing Mach shock diamonds (subtle standing compression nodes)
+  // Layer 4: Smooth glowing Mach shock diamonds
   const diamondCount = Math.min(5, Math.max(3, Math.floor(3 + thrust * 1.6)));
   const step = (L * 0.62) / (diamondCount + 0.6);
   for (let i = 0; i < diamondCount; i++) {
@@ -288,6 +289,7 @@ function drawNozzleAfterburner(
 export function HorosLaunchSequence({
   isOpen,
   onClose,
+  usePortal = false,
 }: HorosLaunchSequenceProps) {
   const [mounted, setMounted] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -335,7 +337,7 @@ export function HorosLaunchSequence({
 
   // Master 3.0-second real-time GSAP timeline + attached nozzle afterburner + Web Audio
   useEffect(() => {
-    if (!isOpen || !mounted) return;
+    if (!isOpen) return;
     const root = rootRef.current;
     const f1 = f1WrapRef.current;
     const jet = jetWrapRef.current;
@@ -362,8 +364,7 @@ export function HorosLaunchSequence({
     };
     window.addEventListener("resize", handleResize);
 
-    // Fixed high-res coordinate space for the attached jet flame canvas
-    // Covers 100% width of jet wrapper, extending from -42% above the jet down to +22% inside the tail
+    // High-res local coordinate space for attached jet flame canvas
     flameCanvas.width = 480;
     flameCanvas.height = 420;
 
@@ -385,12 +386,11 @@ export function HorosLaunchSequence({
       }
     };
 
-    // Subtle crisp opposing laminar airflow lines
     const airStreaks = Array.from({ length: 44 }, (_, i) => {
       const side = i < 22 ? "left" : "right";
       return {
         side,
-        x: side === "left" ? 0.05 + Math.random() * 0.34 : 0.61 + Math.random() * 0.34,
+        x: side === "left" ? 0.04 + Math.random() * 0.34 : 0.62 + Math.random() * 0.34,
         y: Math.random(),
         len: 0.05 + Math.random() * 0.12,
         speed: 0.012 + Math.random() * 0.018,
@@ -405,7 +405,7 @@ export function HorosLaunchSequence({
     const renderLoop = (now: number) => {
       const t = (now - t0) / 1000;
 
-      // 1) Draw opposing background laminar airflow lines
+      // 1) Opposing background laminar airflow lines
       if (bgCtx) {
         bgCtx.clearRect(0, 0, width, height);
         const airSpeedMult = 1 + physics.thrust * 3.8;
@@ -414,10 +414,10 @@ export function HorosLaunchSequence({
           s.y += s.speed * airSpeedMult * dir;
           if (dir === 1 && s.y > 1.15) {
             s.y = -0.15;
-            s.x = 0.05 + Math.random() * 0.34;
+            s.x = 0.04 + Math.random() * 0.34;
           } else if (dir === -1 && s.y < -0.15) {
             s.y = 1.15;
-            s.x = 0.61 + Math.random() * 0.34;
+            s.x = 0.62 + Math.random() * 0.34;
           }
 
           const px = s.x * width;
@@ -439,12 +439,9 @@ export function HorosLaunchSequence({
         }
       }
 
-      // 2) Draw twin photorealistic Mach-diamond afterburners LOCKED inside jetWrapRef!
-      // Canvas covers top: -40% to bottom: +22% (total height = 62% of jet image height).
-      // So the exact nozzle lip (12.5% down from jet top) is ALWAYS at:
-      //   y_in_canvas = (0.40 + 0.125) / 0.62 = 0.847 * canvasHeight
-      //   leftNozzleX  = 0.436 * canvasWidth
-      //   rightNozzleX = 0.564 * canvasWidth
+      // 2) Twin Mach-diamond afterburners mathematically locked inside jetWrapRef
+      // Because jetWrapRef has exact aspectRatio: "953 / 1345" (ZERO letterboxing on ANY screen!),
+      // top: -40%, height: 62%, width: 100% aligns nozzle lip (12.5%) at EXACTLY y = 0.848 * ch!
       if (flameCtx) {
         const cw = flameCanvas.width;
         const ch = flameCanvas.height;
@@ -482,26 +479,25 @@ export function HorosLaunchSequence({
     };
     rafId = requestAnimationFrame(renderLoop);
 
-    // Initial live flying positions
     gsap.set(root, { opacity: 1 });
-    gsap.set(logo, { opacity: 0, scale: 0.92 });
+    gsap.set(logo, { opacity: 1, scale: 0.94 });
     gsap.set(f1, {
       y: "58vh",
-      x: -16,
+      x: -10,
       scale: 0.92,
       rotationX: 12,
       rotationY: 6,
-      rotationZ: -1.8,
+      rotationZ: -1.6,
       opacity: 0,
       transformPerspective: 1200,
     });
     gsap.set(jet, {
       y: "-58vh",
-      x: 16,
+      x: 10,
       scale: 0.92,
       rotationX: -12,
       rotationY: -6,
-      rotationZ: 1.8,
+      rotationZ: 1.6,
       opacity: 0,
       transformPerspective: 1200,
     });
@@ -517,8 +513,8 @@ export function HorosLaunchSequence({
       },
     });
 
-    // 0.00s -> 0.72s: Continuous high-speed entry through formation
-    tl.to(logo, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0)
+    // 0.00s -> 0.72s: Continuous entry directly into formation
+    tl.to(logo, { scale: 1, duration: 0.45, ease: "power3.out" }, 0)
       .to(
         f1,
         {
@@ -554,7 +550,7 @@ export function HorosLaunchSequence({
         f1,
         {
           y: "-3.5vh",
-          x: 8,
+          x: 6,
           rotationY: 4,
           rotationZ: -1.1,
           rotationX: -3,
@@ -567,7 +563,7 @@ export function HorosLaunchSequence({
         jet,
         {
           y: "3.5vh",
-          x: -8,
+          x: -6,
           rotationY: -4,
           rotationZ: 1.1,
           rotationX: 3,
@@ -582,7 +578,7 @@ export function HorosLaunchSequence({
         f1,
         {
           y: "-135vh",
-          x: -22,
+          x: -16,
           scale: 1.09,
           rotationX: -14,
           rotationY: -5,
@@ -596,7 +592,7 @@ export function HorosLaunchSequence({
         jet,
         {
           y: "135vh",
-          x: 22,
+          x: 16,
           scale: 1.09,
           rotationX: 14,
           rotationY: 5,
@@ -617,7 +613,6 @@ export function HorosLaunchSequence({
         },
         1.28
       )
-      // Center HOROS logo subtle aerodynamic pressure pulse as both pass
       .to(logo, { scale: 0.96, duration: 0.24, ease: "power2.out" }, 1.56)
       .to(logo, { scale: 1.0, duration: 0.36, ease: "power2.out" }, 1.80)
       // 2.52s -> 3.00s: Clean fade into live homepage
@@ -642,16 +637,16 @@ export function HorosLaunchSequence({
     };
   }, [isOpen, mounted]);
 
-  if (!mounted || !isOpen) return null;
+  if (!isOpen) return null;
 
-  return createPortal(
+  const content = (
     <div
       ref={rootRef}
       aria-label="HOROS launch intro"
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 9999,
+        zIndex: 99999,
         overflow: "hidden",
         backgroundColor: "#ffffff",
         color: "#111111",
@@ -712,8 +707,8 @@ export function HorosLaunchSequence({
       <div
         style={{
           position: "absolute",
-          top: 20,
-          right: 24,
+          top: "clamp(12px, 2.4vh, 20px)",
+          right: "clamp(12px, 2.8vw, 24px)",
           zIndex: 50,
           display: "flex",
           alignItems: "center",
@@ -769,7 +764,7 @@ export function HorosLaunchSequence({
         </button>
       </div>
 
-      {/* Pure Studio 3-Column Stage: Left F1 (↑) | Center HOROS | Right Jet (↓) */}
+      {/* Fully Responsive 3-Column Stage: Works seamlessly on Phone, Tablet, Laptop & 4K */}
       <div
         style={{
           position: "relative",
@@ -781,22 +776,26 @@ export function HorosLaunchSequence({
           height: "100%",
           maxWidth: 1440,
           margin: "0 auto",
-          padding: "0 clamp(16px, 4vw, 64px)",
-          gap: "clamp(16px, 4vw, 72px)",
+          padding: "0 clamp(10px, 3.2vw, 64px)",
+          gap: "clamp(8px, 3vw, 68px)",
           perspective: "1400px",
         }}
       >
-        {/* LEFT: F1 Car flying UP */}
+        {/* LEFT: F1 Car (exact 887/1774 aspect box, zero distortion on any screen) */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            minWidth: 0,
           }}
         >
           <div
             ref={f1WrapRef}
             style={{
+              position: "relative",
+              width: "min(27vw, 31vh, 330px)",
+              aspectRatio: "887 / 1774",
               willChange: "transform, opacity",
               transformStyle: "preserve-3d",
               filter: "url(#horos-f1-motion-blur)",
@@ -807,8 +806,8 @@ export function HorosLaunchSequence({
               alt="HOROS F1 Car"
               draggable={false}
               style={{
-                height: "clamp(320px, 64vh, 720px)",
-                width: "auto",
+                width: "100%",
+                height: "100%",
                 objectFit: "contain",
                 mixBlendMode: "multiply",
                 filter: "brightness(1.03) contrast(1.04)",
@@ -831,42 +830,49 @@ export function HorosLaunchSequence({
           }}
         >
           <HorosIcon
-            className="h-14 w-14 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
-            style={{ color: "#111111" }}
+            style={{
+              color: "#111111",
+              width: "clamp(32px, 8.5vw, 96px)",
+              height: "clamp(32px, 8.5vw, 96px)",
+            }}
           />
           <span
             style={{
-              marginTop: 10,
-              fontSize: "clamp(1.25rem, 2.4vw, 2.25rem)",
+              marginTop: "clamp(6px, 1.2vh, 12px)",
+              fontSize: "clamp(0.82rem, 2.4vw, 2.25rem)",
               fontWeight: 600,
-              letterSpacing: "0.24em",
+              letterSpacing: "0.22em",
               color: "#111111",
               textTransform: "uppercase",
               lineHeight: 1,
+              whiteSpace: "nowrap",
             }}
           >
             HOROS
           </span>
         </div>
 
-        {/* RIGHT: Clean Fighter Jet with mathematically pinned twin afterburner canvas */}
+        {/* RIGHT: Fighter Jet (EXACT 953/1345 aspect box -> ZERO letterboxing, flames NEVER detach!) */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            minWidth: 0,
           }}
         >
           <div
             ref={jetWrapRef}
             style={{
               position: "relative",
+              width: "min(30vw, 42vh, 430px)",
+              aspectRatio: "953 / 1345",
               willChange: "transform, opacity",
               transformStyle: "preserve-3d",
               filter: "url(#horos-jet-motion-blur)",
             }}
           >
-            {/* Attached twin afterburner canvas: ALWAYS glued to exact nozzle exits at every 3D tilt/size */}
+            {/* Attached twin afterburner canvas: locked pixel-perfectly to exact nozzle lips on ALL screens */}
             <canvas
               ref={jetFlameCanvasRef}
               style={{
@@ -887,8 +893,8 @@ export function HorosLaunchSequence({
               style={{
                 position: "relative",
                 zIndex: 1,
-                height: "clamp(300px, 56vh, 620px)",
-                width: "auto",
+                width: "100%",
+                height: "100%",
                 objectFit: "contain",
                 transform: "rotate(180deg)",
                 mixBlendMode: "multiply",
@@ -898,7 +904,13 @@ export function HorosLaunchSequence({
           </div>
         </div>
       </div>
-    </div>,
-    document.body
+    </div>
   );
+
+  if (usePortal) {
+    if (!mounted) return null;
+    return createPortal(content, document.body);
+  }
+
+  return content;
 }

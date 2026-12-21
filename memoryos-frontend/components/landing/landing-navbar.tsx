@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   ArrowRight,
@@ -147,14 +146,7 @@ export function LandingNavbar({
   const [internalAuthOpen, setInternalAuthOpen] = useState(false);
   const [internalAuthMode, setInternalAuthMode] = useState<"sign-in" | "sign-up">("sign-up");
   const [signUpModalOpen, setSignUpModalOpen] = useState(false);
-  const pathname = usePathname();
   const [launchSequenceOpen, setLaunchSequenceOpen] = useState(false);
-
-  useEffect(() => {
-    if (pathname === "/") {
-      setLaunchSequenceOpen(true);
-    }
-  }, [pathname]);
 
   const handleSignUpClick = () => {
     if (onOpenSignUp) {
@@ -1494,6 +1486,7 @@ export function LandingNavbar({
       <HorosLaunchSequence
         isOpen={launchSequenceOpen}
         onClose={() => setLaunchSequenceOpen(false)}
+        usePortal={true}
       />
     </>
   );
