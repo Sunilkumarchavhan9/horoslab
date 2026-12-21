@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   ArrowRight,
@@ -26,6 +27,7 @@ import {
 import HorosLogo from "@/components/horos/primitives/horos-logo";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
+import { HorosLaunchSequence } from "@/components/horos/horos-launch-sequence";
 
 interface LandingNavbarProps {
   onOpenDashboard?: () => void;
@@ -145,6 +147,14 @@ export function LandingNavbar({
   const [internalAuthOpen, setInternalAuthOpen] = useState(false);
   const [internalAuthMode, setInternalAuthMode] = useState<"sign-in" | "sign-up">("sign-up");
   const [signUpModalOpen, setSignUpModalOpen] = useState(false);
+  const pathname = usePathname();
+  const [launchSequenceOpen, setLaunchSequenceOpen] = useState(false);
+
+  useEffect(() => {
+    if (pathname === "/") {
+      setLaunchSequenceOpen(true);
+    }
+  }, [pathname]);
 
   const handleSignUpClick = () => {
     if (onOpenSignUp) {
@@ -316,9 +326,17 @@ export function LandingNavbar({
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
           <div className="flex items-center gap-5 xl:gap-7 min-w-0">
-            <Link href="/" className="flex items-center group shrink-0 whitespace-nowrap">
+            <button
+              type="button"
+              onClick={() => {
+                handleItemClick();
+                setLaunchSequenceOpen(true);
+              }}
+              aria-label="Play HOROS launch animation"
+              className="flex items-center group shrink-0 whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity"
+            >
               <HorosLogo variant="wordmark" size="lg" className="text-[#F0EFE2]" />
-            </Link>
+            </button>
 
             {/* Primary Boxed Tabs (Desktop) */}
             <nav className="hidden lg:flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
@@ -939,12 +957,20 @@ export function LandingNavbar({
                 Safety
               </span>
 
-              <span className="whitespace-nowrap flex items-center gap-1.5 cursor-default">
+              <button
+                type="button"
+                onClick={() => {
+                  handleItemClick();
+                  setLaunchSequenceOpen(true);
+                }}
+                aria-label="Launch HOROS animation"
+                className="whitespace-nowrap flex items-center gap-1.5 cursor-pointer hover:text-[#F0EFE2] transition-colors"
+              >
                 <span>HOROS</span>
                 <span className="bg-[#2a2a2a] text-[#F0EFE2] text-[9px] font-medium px-1.5 py-0.5 leading-none tracking-wider">
                   LAB
                 </span>
-              </span>
+              </button>
 
               {/* Resources dropdown (Hover + Click) */}
               <div
@@ -1465,6 +1491,10 @@ export function LandingNavbar({
           />
         )}
       </header>
+      <HorosLaunchSequence
+        isOpen={launchSequenceOpen}
+        onClose={() => setLaunchSequenceOpen(false)}
+      />
     </>
   );
 }
