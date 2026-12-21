@@ -16,6 +16,7 @@ import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { TokenPromptInput } from "@/components/horos/primitives/token-prompt-input";
 import { PixelFilter } from "@/components/horos/primitives/pixel-filter";
+import { HorosLaunchSequence } from "@/components/horos/horos-launch-sequence";
 import { X } from "lucide-react";
 import gsap from "gsap";
 
@@ -28,6 +29,7 @@ export default function Home() {
   const [signUpModalOpen, setSignUpModalOpen] = useState(false);
   const [initialConfirmed, setInitialConfirmed] = useState(false);
   const [initialEmail, setInitialEmail] = useState("");
+  const [introOpen, setIntroOpen] = useState(true);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -216,6 +218,10 @@ export default function Home() {
 
   return (
     <div className="horos-landing-root relative min-h-screen bg-[#151515] text-[#F0EFE2] font-mono selection:bg-[#75bf00] selection:text-black">
+      <HorosLaunchSequence
+        isOpen={introOpen}
+        onClose={() => setIntroOpen(false)}
+      />
       <PixelFilter />
 
       {/* Top Header Navbar */}
