@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Monitor, Moon, Sun } from "lucide-react";
+import { HEATMAP_COLORS } from "@/components/editorial/heatmap-primitives";
 import { useThemePreferenceContext } from "@/components/memoryos/theme-preference-provider";
 import {
   applyThemeToDocument,
@@ -115,72 +116,90 @@ export function LandingFooter() {
             <div className="grid grid-cols-1 sm:grid-cols-2 border-y border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
               <a
                 href="#partner-with-horos"
-                className="group py-6 sm:pr-8 flex items-center justify-between gap-4 transition-colors"
+                className="group/cta relative py-6 sm:pr-8 flex items-center justify-between gap-4 transition-colors overflow-hidden"
               >
                 <span className="font-sans text-[18px] sm:text-[20px] font-normal text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300">
                   Talk to our team
                 </span>
                 <ArrowRight
                   size={16}
-                  className="text-[#FFFFFF] group-hover:translate-x-1 transition-transform"
+                  className="text-[#FFFFFF] group-hover/cta:translate-x-1 transition-transform duration-300"
+                />
+                <span
+                  className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-0 group-hover/cta:w-full horos-heatmap-line transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
                 />
               </a>
 
               <Link
                 href="/sign-up"
-                className="group py-6 sm:pl-8 flex items-center justify-between gap-4 transition-colors"
+                className="group/cta relative py-6 sm:pl-8 flex items-center justify-between gap-4 transition-colors overflow-hidden"
               >
                 <span className="font-sans text-[18px] sm:text-[20px] font-normal text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300">
                   Early Access
                 </span>
                 <ArrowRight
                   size={16}
-                  className="text-[#FFFFFF] group-hover:translate-x-1 transition-transform"
+                  className="text-[#FFFFFF] group-hover/cta:translate-x-1 transition-transform duration-300"
+                />
+                <span
+                  className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-0 group-hover/cta:w-full horos-heatmap-line transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
                 />
               </Link>
             </div>
 
             {/* 5-Column Directory */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10">
-              {FOOTER_COLUMNS.map((col) => (
-                <div
-                  key={col.num}
-                  className="flex flex-col justify-between gap-10"
-                >
-                  <div className="flex flex-col gap-4">
-                    <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
-                      {col.heading}
-                    </span>
-                    <ul className="flex flex-col gap-2">
-                      {col.links.map((item) => (
-                        <li key={item.label}>
-                          {item.external ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#d6d6ce] hover:text-[#FFFFFF] transition-colors"
-                            >
-                              {item.label}
-                            </a>
-                          ) : (
-                            <Link
-                              href={item.href}
-                              className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#d6d6ce] hover:text-[#FFFFFF] transition-colors"
-                            >
-                              {item.label}
-                            </Link>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              {FOOTER_COLUMNS.map((col, idx) => {
+                const accent = HEATMAP_COLORS[idx % HEATMAP_COLORS.length];
+                return (
+                  <div
+                    key={col.num}
+                    className="group/col flex flex-col justify-between gap-10"
+                  >
+                    <div className="flex flex-col gap-4">
+                      <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
+                        {col.heading}
+                      </span>
+                      <ul className="flex flex-col gap-2">
+                        {col.links.map((item) => (
+                          <li key={item.label}>
+                            {item.external ? (
+                              <a
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#d6d6ce] hover:text-[#FFFFFF] transition-colors"
+                              >
+                                {item.label}
+                              </a>
+                            ) : (
+                              <Link
+                                href={item.href}
+                                className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#d6d6ce] hover:text-[#FFFFFF] transition-colors"
+                              >
+                                {item.label}
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <span className="font-mono text-[10px] text-[#555550]">
-                    {col.num}
-                  </span>
-                </div>
-              ))}
+                    <div className="inline-flex items-center gap-2 font-mono text-[10px]">
+                      <span
+                        className="w-1.5 h-1.5 opacity-0 scale-75 group-hover/col:opacity-100 group-hover/col:scale-100 transition-all duration-200"
+                        style={{ backgroundColor: accent }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-[#555550] group-hover/col:text-[#FFFFFF] transition-colors duration-200">
+                        {col.num}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Oversized Centered Full-Width HOROS LAB Wordmark */}

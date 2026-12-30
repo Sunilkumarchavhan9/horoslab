@@ -29,16 +29,25 @@ export default function Home() {
   const [signUpModalOpen, setSignUpModalOpen] = useState(false);
   const [initialConfirmed, setInitialConfirmed] = useState(false);
   const [initialEmail, setInitialEmail] = useState("");
-  const [introOpen, setIntroOpen] = useState(true);
+  const [introOpen, setIntroOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("signed_up") === "true") {
-        setInitialConfirmed(true);
-        setInitialEmail(params.get("email") || "");
-        setSignUpModalOpen(true);
-      }
+    if (typeof window === "undefined") return;
+    const navEntries = performance.getEntriesByType?.("navigation") as PerformanceNavigationTiming[] | undefined;
+    const navType = navEntries?.[0]?.type;
+    const alreadySeen = sessionStorage.getItem("horos_intro_seen") === "1";
+
+    // Only play the intro on a fresh first visit via URL — never on reload or clicking back home
+    if (navType !== "reload" && !alreadySeen) {
+      setIntroOpen(true);
+      sessionStorage.setItem("horos_intro_seen", "1");
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("signed_up") === "true") {
+      setInitialConfirmed(true);
+      setInitialEmail(params.get("email") || "");
+      setSignUpModalOpen(true);
     }
   }, []);
   const [showFloatingComposer, setShowFloatingComposer] = useState(false);
