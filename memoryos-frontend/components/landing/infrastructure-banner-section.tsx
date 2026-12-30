@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { SplitPixelButton } from "@/components/editorial/heatmap-primitives";
 
 interface InfrastructureBannerSectionProps {
   onOpenSignIn?: () => void;
@@ -49,30 +49,25 @@ export function InfrastructureBannerSection({
               reproducible frontier AI research.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
+            <div className="flex flex-wrap items-center gap-3">
+              <SplitPixelButton
                 href="/horos"
-                className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-white text-[#151515] font-mono font-semibold px-4 h-9 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
-              >
-                <span>Explore Research Systems</span>
-                <ArrowRight size={12} strokeWidth={2.2} />
-              </Link>
+                label="Explore Research Systems"
+                variant="chevron"
+              />
 
               {handleEarlyAccess ? (
-                <button
-                  type="button"
+                <SplitPixelButton
                   onClick={handleEarlyAccess}
-                  className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
-                >
-                  <span>Early Access</span>
-                </button>
+                  label="Early Access"
+                  variant="edge-bar"
+                />
               ) : (
-                <Link
+                <SplitPixelButton
                   href="/research#evaluation"
-                  className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
-                >
-                  <span>Research Architecture</span>
-                </Link>
+                  label="Research Architecture"
+                  variant="edge-bar"
+                />
               )}
             </div>
           </div>

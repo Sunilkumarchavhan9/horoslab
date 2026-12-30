@@ -17,7 +17,7 @@ const MOCK_LOGS = [
 export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: string) => void }) {
   const [selectedLogId, setSelectedLogId] = useState<string | null>(null)
   const [isStreaming, setIsStreaming] = useState(true)
-  
+
   const selectedLog = MOCK_LOGS.find(l => l.id === selectedLogId)
 
   return (
@@ -30,7 +30,7 @@ export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: strin
             <h1 className="text-2xl font-semibold tracking-tight text-black">Logs</h1>
             <p className="text-sm text-black/50 mt-1">All runtime events and system execution traces.</p>
           </div>
-          <Button 
+          <Button
             variant="outline"
             className="rounded-full px-5 text-sm h-9 border-black/10 text-black/70 hover:bg-black/5"
             onClick={() => setIsStreaming(!isStreaming)}
@@ -43,7 +43,7 @@ export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: strin
         <div className="px-6 py-4 border-b border-black/5 flex flex-col sm:flex-row sm:items-center gap-3 bg-white">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-black/40" />
-            <input 
+            <input
               type="text"
               placeholder="Search logs..."
               className="w-full pl-9 pr-4 py-2 bg-black/5 border-transparent focus:bg-white rounded-full text-sm outline-none focus:ring-2 focus:ring-[#0f52ff]/20 focus:border-[#0f52ff] transition-all"
@@ -64,8 +64,8 @@ export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: strin
         <div className="flex-1 overflow-y-auto bg-black p-4 font-mono text-[13px] custom-scrollbar">
           <div className="max-w-5xl mx-auto space-y-1">
             {MOCK_LOGS.map((log) => (
-              <div 
-                key={log.id} 
+              <div
+                key={log.id}
                 onClick={() => setSelectedLogId(log.id)}
                 className={`flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-1.5 rounded cursor-pointer transition-colors ${selectedLogId === log.id ? 'bg-[#0f52ff]/20' : 'hover:bg-white/5'}`}
               >
@@ -99,7 +99,7 @@ export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: strin
                 <MoreHorizontal className="size-4" />
               </button>
             </div>
-            
+
             <div className="flex items-start gap-3 mb-4">
               <div className={`p-2 rounded-md mt-1 ${selectedLog.level === 'ERROR' ? 'bg-red-100 text-red-600' : selectedLog.level === 'WARNING' ? 'bg-yellow-100 text-yellow-600' : 'bg-green-100 text-green-600'}`}>
                 {selectedLog.level === 'ERROR' ? <ShieldAlert className="size-5" /> : selectedLog.level === 'WARNING' ? <AlertTriangle className="size-5" /> : <Info className="size-5" />}
@@ -110,23 +110,23 @@ export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: strin
               </div>
             </div>
           </div>
-          
+
           <div className="p-5 flex-1 space-y-6">
             <div>
               <div className="text-[11px] font-semibold text-black/40 uppercase tracking-wider mb-2">Raw JSON</div>
               <div className="bg-[#1e1e1e] rounded-md p-4 text-[12px] font-mono text-[#d4d4d4] overflow-x-auto">
                 <pre>
-{JSON.stringify({
-  timestamp: selectedLog.time,
-  level: selectedLog.level,
-  message: selectedLog.message,
-  context: {
-    mission_id: selectedLog.mission,
-    agent_id: selectedLog.agent,
-    runtime_env: selectedLog.runtime,
-    trace_id: selectedLog.traceId
-  }
-}, null, 2)}
+                  {JSON.stringify({
+                    timestamp: selectedLog.time,
+                    level: selectedLog.level,
+                    message: selectedLog.message,
+                    context: {
+                      mission_id: selectedLog.mission,
+                      agent_id: selectedLog.agent,
+                      runtime_env: selectedLog.runtime,
+                      trace_id: selectedLog.traceId
+                    }
+                  }, null, 2)}
                 </pre>
               </div>
             </div>
@@ -149,7 +149,7 @@ export function EvidenceLogs({ onOpenWorkspace }: { onOpenWorkspace?: (id: strin
               </div>
             </div>
           </div>
-          
+
           <div className="p-5 border-t border-black/5 bg-white mt-auto">
             <Button className="w-full bg-black text-[#F0EFE2] hover:bg-black/80" onClick={() => onOpenWorkspace?.(selectedLog.id)}>
               View Linked Evidence
@@ -167,7 +167,7 @@ function FilterBadge({ label, color }: { label: string, color?: "red" | "yellow"
     yellow: "bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100",
     blue: "bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100",
   }
-  
+
   return (
     <button className={`px-3 py-1 rounded-full border text-[12px] font-medium transition-colors shrink-0 ${color ? colorClasses[color] : 'bg-white border-black/10 text-black/70 hover:bg-black/5'}`}>
       {label}

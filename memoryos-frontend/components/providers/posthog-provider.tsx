@@ -37,6 +37,7 @@ function PostHogPageViewTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_POSTHOG_KEY || !posthog.__loaded) return;
     if (pathname && typeof window !== "undefined") {
       let url = window.origin + pathname;
       if (searchParams && searchParams.toString()) {

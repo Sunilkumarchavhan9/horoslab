@@ -12,6 +12,15 @@ import {
 } from "lucide-react";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import {
+  CornerNodeBox,
+  FormulaBox,
+  HEATMAP_COLORS,
+  HeatmapPixelStrip,
+  InteractiveSafetyGateCalc,
+  PixelMatrixBackdrop,
+  SplitPixelButton,
+} from "@/components/editorial/heatmap-primitives";
 
 const TOC_ITEMS = [
   { id: "abstract", label: "Abstract", indent: false },
@@ -22,6 +31,7 @@ const TOC_ITEMS = [
   { id: "ablations", label: "7-Component Ablations", indent: false },
   { id: "stress-tests", label: "OOD Stress & Latency", indent: false },
   { id: "benchtop", label: "Sim-to-Real Protocol", indent: false },
+  { id: "qualification-appendix", label: "Qualification Equations", indent: false },
   { id: "citation", label: "Citation & Authors", indent: false },
 ];
 
@@ -185,164 +195,214 @@ function RegimeDTrajectorySvgChart() {
   const active = hoverStep !== null ? steps[hoverStep] : steps[30];
 
   return (
-    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-5">
-      <div className="flex flex-col gap-1">
-        <div className="font-sans text-[15px] text-[#FFFFFF]">
-          PROBE-1 in Regime D (Coupled Nonstationarity)
+    <CornerNodeBox
+      label="PROBE-1 in Regime D · Coupled Nonstationarity"
+      badge="3,400 Trials"
+      accentColor={HEATMAP_COLORS[1]}
+      withMatrix
+      className="my-2"
+    >
+      <HeatmapPixelStrip segments={42} height={4} />
+      <div className="p-5 sm:p-6 flex flex-col gap-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="font-serif text-[20px] sm:text-[22px] text-[#111111] dark:text-[#FFFFFF]">
+            Predictive Barrier Performance Under Slip
+          </div>
+          <div className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#71717a] dark:text-[#888]">
+            Isaac Lab + PhysX 5 · 100 Hz QP Safety Filter
+          </div>
         </div>
-        <div className="font-mono text-[10px] text-[#6f6f68]">
-          3,400 Isaac Lab + PhysX 5 trials · N = 100 per cell · 100 Hz QP safety filter
-        </div>
-      </div>
 
-      {/* Dual Big KPIs */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
-        <div>
-          <div className="font-mono text-2xl sm:text-3xl horos-heatmap-text">
-            0.0%
-          </div>
-          <div className="font-mono text-[9.5px] text-[#888] mt-1">
-            Drop &amp; Crush Rate (vs 100% baselines)
-          </div>
+        {/* Framed 4-KPI Strip using exact HOROS animated heatmap rainbow */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {[
+            { value: "0.0%", label: "Drop & crush rate", sub: "vs 100% baselines", heatmap: true },
+            { value: "0.193 ms", label: "Median OSQP solve", sub: "under 10.0 ms limit", heatmap: true },
+            { value: "96.10%", label: "ACI coverage", sub: "Regime D empirical", heatmap: false },
+            { value: "30 ms", label: "Pre-collapse lead", sub: "alert at step 27", heatmap: false },
+          ].map((kpi) => (
+            <div
+              key={kpi.label}
+              className="relative border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#090909] p-3.5 overflow-hidden"
+            >
+              <span
+                className="absolute top-0 left-0 right-0 h-[2px] horos-heatmap-line"
+                aria-hidden="true"
+              />
+              <div
+                className={`font-mono text-[20px] sm:text-[22px] tracking-tight ${
+                  kpi.heatmap
+                    ? "horos-heatmap-text"
+                    : "text-[#111111] dark:text-[#FFFFFF]"
+                }`}
+              >
+                {kpi.value}
+              </div>
+              <div className="text-[11px] font-medium text-[#111111] dark:text-[#e5e5dc] mt-1">
+                {kpi.label}
+              </div>
+              <div className="font-mono text-[9.5px] text-[#71717a] dark:text-[#777] mt-0.5">
+                {kpi.sub}
+              </div>
+            </div>
+          ))}
         </div>
-        <div>
-          <div className="font-mono text-2xl sm:text-3xl horos-heatmap-text">
-            0.193 ms
-          </div>
-          <div className="font-mono text-[9.5px] text-[#888] mt-1">
-            Median OSQP Solve (&lt; 10.0 ms limit)
-          </div>
-        </div>
-        <div>
-          <div className="font-mono text-2xl sm:text-3xl text-[#FFFFFF]">
-            96.10%
-          </div>
-          <div className="font-mono text-[9.5px] text-[#888] mt-1">
-            ACI Empirical Coverage (Regime D)
-          </div>
-        </div>
-        <div>
-          <div className="font-mono text-2xl sm:text-3xl text-[#FFFFFF]">
-            30 ms
-          </div>
-          <div className="font-mono text-[9.5px] text-[#888] mt-1">
-            Pre-Collapse Lead Time (Step 27)
-          </div>
-        </div>
-      </div>
 
-      {/* Labeled SVG Trajectory Chart */}
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] text-[#888]">
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-[#FFFFFF]">
-              <span className="w-3 h-0.5 horos-heatmap-line inline-block" /> HOROS PROBE-1 (F_N)
+        {/* Labeled SVG Trajectory Chart */}
+        <div className="border border-black/10 dark:border-white/10 bg-white dark:bg-[#090909] p-4 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#52525b] dark:text-[#888]">
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 text-[#111111] dark:text-[#FFFFFF]">
+                <span className="w-4 h-[3px] horos-heatmap-line inline-block" /> HOROS PROBE-1 (normal force)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-4 h-[2px] border-t-2 border-dashed border-[#71717a] dark:border-white/40 inline-block" /> Baselines (drop at step 30)
+              </span>
+            </div>
+            <span className="px-2 py-0.5 border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#121212] text-[#111111] dark:text-[#FFFFFF]">
+              Step {active.s}: {active.horosFn.toFixed(2)} N vs {active.baseFn.toFixed(2)} N
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-white/40 inline-block" /> Baselines B1–B4 (Drop at Step 30)
-            </span>
           </div>
-          <span className="text-[#FFFFFF]">
-            Step {active.s}: HOROS {active.horosFn.toFixed(2)} N · Base{" "}
-            {active.baseFn.toFixed(2)} N
-          </span>
-        </div>
 
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="w-full h-auto overflow-visible select-none"
-          onMouseLeave={() => setHoverStep(null)}
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const relX = ((e.clientX - rect.left) / rect.width) * W;
-            const s = Math.round(((relX - padL) / pw) * 50);
-            if (s >= 0 && s <= 50) setHoverStep(s);
-          }}
-        >
-          <defs>
-            <linearGradient id="probeHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="30%" stopColor="#2dd4bf" />
-              <stop offset="55%" stopColor="#a3e635" />
-              <stop offset="78%" stopColor="#facc15" />
-              <stop offset="100%" stopColor="#f43f5e" />
-            </linearGradient>
-          </defs>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="w-full h-auto overflow-visible select-none"
+            onMouseLeave={() => setHoverStep(null)}
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const relX = ((e.clientX - rect.left) / rect.width) * W;
+              const s = Math.round(((relX - padL) / pw) * 50);
+              if (s >= 0 && s <= 50) setHoverStep(s);
+            }}
+          >
+            <defs>
+              <linearGradient id="probeHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#2563eb" />
+                <stop offset="16%" stopColor="#06b6d4" />
+                <stop offset="33%" stopColor="#75bf00" />
+                <stop offset="50%" stopColor="#eab308" />
+                <stop offset="66%" stopColor="#f97316" />
+                <stop offset="83%" stopColor="#ec4899" />
+                <stop offset="100%" stopColor="#8b5cf6" />
+              </linearGradient>
+              <linearGradient id="probeHeatFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#2563eb" stopOpacity="0.14" />
+                <stop offset="25%" stopColor="#06b6d4" stopOpacity="0.14" />
+                <stop offset="50%" stopColor="#eab308" stopOpacity="0.14" />
+                <stop offset="75%" stopColor="#f97316" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.14" />
+              </linearGradient>
+            </defs>
 
-          {/* Horizontal Y Grid & Ticks */}
-          {[0, 4.5, 9, 13.5, 18].map((val) => {
-            const y = toY(val);
-            return (
-              <g key={val}>
-                <line
-                  x1={padL}
-                  y1={y}
-                  x2={W - padR}
-                  y2={y}
-                  stroke="rgba(255,255,255,0.08)"
-                />
-                <text
-                  x={padL - 8}
-                  y={y + 3}
-                  textAnchor="end"
-                  fill="#6f6f68"
-                  fontSize="9"
-                  fontFamily="monospace"
-                >
-                  {val}N
-                </text>
-              </g>
-            );
-          })}
+            {/* Horizontal Y Grid & Ticks */}
+            {[0, 4.5, 9, 13.5, 18].map((val) => {
+              const y = toY(val);
+              return (
+                <g key={val}>
+                  <line
+                    x1={padL}
+                    y1={y}
+                    x2={W - padR}
+                    y2={y}
+                    stroke="rgba(128,128,128,0.18)"
+                  />
+                  <text
+                    x={padL - 8}
+                    y={y + 3}
+                    textAnchor="end"
+                    fill="#71717a"
+                    fontSize="9"
+                    fontFamily="monospace"
+                  >
+                    {val}N
+                  </text>
+                </g>
+              );
+            })}
 
-          {/* Vertical X Ticks */}
-          {[0, 10, 20, 27, 30, 40, 50].map((s) => {
-            const x = toX(s);
-            return (
-              <g key={s}>
-                <line
-                  x1={x}
-                  y1={padT}
-                  x2={x}
-                  y2={padT + ph}
-                  stroke={
-                    s === 27
-                      ? "rgba(250,204,21,0.35)"
-                      : s === 30
-                        ? "rgba(244,63,94,0.45)"
-                        : "rgba(255,255,255,0.04)"
-                  }
-                  strokeDasharray={s === 27 || s === 30 ? "3 3" : undefined}
-                />
-                <text
-                  x={x}
-                  y={H - 8}
-                  textAnchor="middle"
-                  fill={s === 27 ? "#facc15" : s === 30 ? "#f43f5e" : "#6f6f68"}
-                  fontSize="9"
-                  fontFamily="monospace"
-                >
-                  {s === 27 ? "27 (Alert)" : s === 30 ? "30 (Slip)" : s}
-                </text>
-              </g>
-            );
-          })}
+            {/* Vertical X Ticks — non-overlapping Step 27 Alert & Step 30 Slip labels */}
+            {[0, 10, 20, 27, 30, 40, 50].map((s) => {
+              const x = toX(s);
+              const isAlert = s === 27;
+              const isSlip = s === 30;
+              return (
+                <g key={s}>
+                  <line
+                    x1={x}
+                    y1={padT}
+                    x2={x}
+                    y2={padT + ph}
+                    stroke={
+                      isAlert
+                        ? "rgba(234,179,8,0.75)"
+                        : isSlip
+                          ? "rgba(236,72,153,0.75)"
+                          : "rgba(128,128,128,0.12)"
+                    }
+                    strokeWidth={isAlert || isSlip ? "1.3" : "1"}
+                    strokeDasharray={isAlert || isSlip ? "3 3" : undefined}
+                  />
+                  {isAlert ? (
+                    <text
+                      x={x - 5}
+                      y={padT - 6}
+                      textAnchor="end"
+                      fill="#ca8a04"
+                      fontSize="8.5"
+                      fontWeight="600"
+                      fontFamily="monospace"
+                    >
+                      27 · Alert
+                    </text>
+                  ) : isSlip ? (
+                    <text
+                      x={x + 5}
+                      y={padT - 6}
+                      textAnchor="start"
+                      fill="#ec4899"
+                      fontSize="8.5"
+                      fontWeight="600"
+                      fontFamily="monospace"
+                    >
+                      30 · Slip
+                    </text>
+                  ) : (
+                    <text
+                      x={x}
+                      y={H - 8}
+                      textAnchor="middle"
+                      fill="#71717a"
+                      fontSize="9"
+                      fontFamily="monospace"
+                    >
+                      {s}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
 
-          {/* Baseline Drop Curve */}
-          <polyline
-            fill="none"
-            stroke="rgba(255,255,255,0.38)"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            points={basePts}
-          />
+            {/* Subtle area under HOROS curve */}
+            <polygon
+              fill="url(#probeHeatFill)"
+              points={`${padL},${padT + ph} ${horosPts} ${W - padR},${padT + ph}`}
+            />
 
-          {/* HOROS PROBE-1 Rainbow Heatmap Curve */}
-          <polyline
-            fill="none"
-            stroke="url(#probeHeatGrad)"
-            strokeWidth="2.4"
-            points={horosPts}
+            {/* Baseline Drop Curve */}
+            <polyline
+              fill="none"
+              stroke="rgba(128,128,128,0.6)"
+              strokeWidth="1.6"
+              strokeDasharray="4 4"
+              points={basePts}
+            />
+
+            {/* HOROS PROBE-1 Rainbow Heatmap Curve */}
+            <polyline
+              fill="none"
+              stroke="url(#probeHeatGrad)"
+              strokeWidth="2.8"
+              points={horosPts}
           />
 
           {/* Interactive Hover Marker */}
@@ -353,19 +413,23 @@ function RegimeDTrajectorySvgChart() {
                 y1={padT}
                 x2={toX(active.s)}
                 y2={padT + ph}
-                stroke="rgba(255,255,255,0.3)"
+                stroke="rgba(6,182,212,0.55)"
+                strokeDasharray="2 2"
               />
               <circle
                 cx={toX(active.s)}
                 cy={toY(active.horosFn)}
-                r="4"
-                fill="#FFFFFF"
+                r="4.5"
+                fill="#06b6d4"
+                stroke="#ffffff"
+                strokeWidth="1.5"
               />
             </g>
           )}
         </svg>
+        </div>
       </div>
-    </div>
+    </CornerNodeBox>
   );
 }
 
@@ -390,42 +454,30 @@ function EstimationAndAciSvgChart() {
   const toY = (v: number) => padT + ph - ((v - 92) / 6.5) * ph;
 
   return (
-    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="font-sans text-[15px] text-[#FFFFFF]">
-            Conformal Uncertainty Coverage Tracking (N = 100)
+          <div className="font-serif text-[19px] text-[#111111] dark:text-[#FFFFFF]">
+            Conformal Uncertainty Coverage
           </div>
-          <div className="font-mono text-[10px] text-[#6f6f68]">
-            Adaptive Conformal Inference (ACI) vs Static Split Conformal across Regimes A–D
+          <div className="font-mono text-[10px] text-[#71717a] dark:text-[#888]">
+            Segmented heatmap columns comparing adaptive vs static split conformal coverage across Regimes A–D
           </div>
         </div>
-        <div className="flex items-center gap-4 font-mono text-[9.5px] text-[#888]">
+        <div className="flex items-center gap-4 font-mono text-[9.5px] text-[#52525b] dark:text-[#888]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#2dd4bf]" /> Adaptive (ACI)
+            <span className="w-2.5 h-2.5 horos-heatmap-line" /> Adaptive (ACI)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#3b82f6]" /> Static Split
+            <span className="w-2.5 h-2.5 bg-[#8b5cf6]" /> Static Split
           </span>
-          <span className="inline-flex items-center gap-1.5 text-rose-400">
-            <span className="w-3 h-0.5 border-t border-dashed border-rose-400" /> 95% Target
+          <span className="inline-flex items-center gap-1.5 text-[#ec4899]">
+            <span className="w-3 h-0.5 border-t border-dashed border-[#ec4899]" /> 95% Target
           </span>
         </div>
       </div>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
-        <defs>
-          <linearGradient id="aciHeatBar" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#3b82f6" />
-            <stop offset="50%" stopColor="#2dd4bf" />
-            <stop offset="100%" stopColor="#a3e635" />
-          </linearGradient>
-          <linearGradient id="splitHeatBar" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#f43f5e" />
-          </linearGradient>
-        </defs>
-
         {[92, 94, 95, 96, 98].map((v) => {
           const y = toY(v);
           return (
@@ -435,14 +487,15 @@ function EstimationAndAciSvgChart() {
                 y1={y}
                 x2={W - padR}
                 y2={y}
-                stroke={v === 95 ? "rgba(244,63,94,0.7)" : "rgba(255,255,255,0.08)"}
+                stroke={v === 95 ? "rgba(236,72,153,0.75)" : "rgba(128,128,128,0.18)"}
+                strokeWidth={v === 95 ? "1.3" : "1"}
                 strokeDasharray={v === 95 ? "4 4" : undefined}
               />
               <text
                 x={padL - 8}
                 y={y + 3}
                 textAnchor="end"
-                fill={v === 95 ? "#f43f5e" : "#6f6f68"}
+                fill={v === 95 ? "#ec4899" : "#71717a"}
                 fontSize="9"
                 fontFamily="monospace"
               >
@@ -457,7 +510,10 @@ function EstimationAndAciSvgChart() {
           const cx = padL + groupW * i + groupW / 2;
           const yAci = toY(r.aci);
           const ySplit = toY(r.split);
+          const baseY = padT + ph;
           const isHover = hoveredRegime === i;
+          const aciBlocks = Math.max(1, Math.round((baseY - yAci) / 7));
+          const splitBlocks = Math.max(1, Math.round((baseY - ySplit) / 7));
           return (
             <g
               key={r.name}
@@ -465,38 +521,51 @@ function EstimationAndAciSvgChart() {
               onMouseLeave={() => setHoveredRegime(null)}
               className="cursor-pointer"
             >
-              <rect
-                x={cx - 24}
-                y={yAci}
-                width={20}
-                height={padT + ph - yAci}
-                fill="url(#aciHeatBar)"
-                opacity={isHover ? 1 : 0.85}
-              />
-              <rect
-                x={cx + 2}
-                y={ySplit}
-                width={20}
-                height={padT + ph - ySplit}
-                fill="url(#splitHeatBar)"
-                opacity={isHover ? 1 : 0.8}
-              />
+              {/* Segmented bitmap column — Adaptive ACI in exact HOROS heatmap rainbow */}
+              {Array.from({ length: aciBlocks }).map((_, b) => {
+                const colorIdx = Math.min(6, Math.floor((b / Math.max(1, aciBlocks)) * 5));
+                return (
+                  <rect
+                    key={`aci-${b}`}
+                    x={cx - 25}
+                    y={baseY - (b + 1) * 7 + 1.5}
+                    width={20}
+                    height={5}
+                    fill={HEATMAP_COLORS[colorIdx]}
+                    opacity={isHover ? 1 : 0.88}
+                  />
+                );
+              })}
+              {/* Segmented bitmap column — Static Split in violet-pink */}
+              {Array.from({ length: splitBlocks }).map((_, b) => (
+                <rect
+                  key={`sp-${b}`}
+                  x={cx + 3}
+                  y={baseY - (b + 1) * 7 + 1.5}
+                  width={20}
+                  height={5}
+                  fill={b % 2 === 0 ? "#8b5cf6" : "#ec4899"}
+                  opacity={isHover ? 0.95 : 0.72}
+                />
+              ))}
               <text
-                x={cx - 14}
-                y={yAci - 5}
+                x={cx - 15}
+                y={yAci - 6}
                 textAnchor="middle"
-                fill="#FFFFFF"
+                fill="#0891b2"
                 fontSize="8.5"
+                fontWeight="600"
                 fontFamily="monospace"
               >
                 {r.aci.toFixed(1)}%
               </text>
               <text
-                x={cx + 12}
-                y={ySplit - 5}
+                x={cx + 13}
+                y={ySplit - 6}
                 textAnchor="middle"
-                fill="#b5b5ac"
+                fill="#8b5cf6"
                 fontSize="8.5"
+                fontWeight="600"
                 fontFamily="monospace"
               >
                 {r.split.toFixed(1)}%
@@ -505,8 +574,9 @@ function EstimationAndAciSvgChart() {
                 x={cx}
                 y={H - 8}
                 textAnchor="middle"
-                fill={isHover ? "#FFFFFF" : "#888"}
+                fill={isHover ? "#06b6d4" : "#71717a"}
                 fontSize="9.5"
+                fontWeight={isHover ? "600" : "400"}
                 fontFamily="monospace"
               >
                 {r.name}
@@ -565,17 +635,17 @@ function BenchmarkAndAblationSvgChart() {
         }));
 
   return (
-    <div className="border border-white/10 bg-[#0b0b0b] p-5 flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="font-sans text-[15px] text-[#FFFFFF]">
+          <div className="font-serif text-[19px] text-[#111111] dark:text-[#FFFFFF]">
             {mode === "regimes"
-              ? "Regime D Failure Rate & Survival Comparison (N = 100)"
-              : "7-Component Ablation Failure Rate in Regime D (N = 100)"}
+              ? "Failure Rate & Survival Matrix"
+              : "Component Ablation Impact"}
           </div>
-          <div className="font-mono text-[10px] text-[#6f6f68]">
+          <div className="font-mono text-[10px] text-[#71717a] dark:text-[#888]">
             {mode === "regimes"
-              ? "McNemar chi2 = 98.01, Wilcoxon p = 1.52e-23, Cliff's delta = +1.00"
+              ? "Segmented bitmap failure meter across coupled Regime D trials (N = 100)"
               : "Decoupling slip prevention from structural anti-crush safety"}
           </div>
         </div>
@@ -584,37 +654,33 @@ function BenchmarkAndAblationSvgChart() {
           <button
             type="button"
             onClick={() => setMode("regimes")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+            className={`px-3 py-1 border transition-colors cursor-pointer ${
               mode === "regimes"
-                ? "bg-[#FFFFFF] text-[#151515]"
-                : "bg-[#151515] text-[#888] hover:text-[#FFFFFF]"
+                ? "border-[#111111] dark:border-white bg-[#111111] dark:bg-white"
+                : "border-black/15 dark:border-white/15 bg-white dark:bg-[#151515] text-[#52525b] dark:text-[#888] hover:text-[#111111] dark:hover:text-[#FFFFFF]"
             }`}
           >
-            Regime D
+            <span className={mode === "regimes" ? "horos-on-dark-text dark:text-[#151515]" : ""}>
+              Regime D
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setMode("ablations")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+            className={`px-3 py-1 border transition-colors cursor-pointer ${
               mode === "ablations"
-                ? "bg-[#FFFFFF] text-[#151515]"
-                : "bg-[#151515] text-[#888] hover:text-[#FFFFFF]"
+                ? "border-[#111111] dark:border-white bg-[#111111] dark:bg-white"
+                : "border-black/15 dark:border-white/15 bg-white dark:bg-[#151515] text-[#52525b] dark:text-[#888] hover:text-[#111111] dark:hover:text-[#FFFFFF]"
             }`}
           >
-            7-Ablations
+            <span className={mode === "ablations" ? "horos-on-dark-text dark:text-[#151515]" : ""}>
+              7-Ablations
+            </span>
           </button>
         </div>
       </div>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
-        <defs>
-          <linearGradient id="failHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#facc15" />
-            <stop offset="50%" stopColor="#fb923c" />
-            <stop offset="100%" stopColor="#f43f5e" />
-          </linearGradient>
-        </defs>
-
         {[0, 25, 50, 75, 100].map((v) => {
           const x = padL + (v / 100) * pw;
           return (
@@ -624,13 +690,14 @@ function BenchmarkAndAblationSvgChart() {
                 y1={padT}
                 x2={x}
                 y2={padT + ph}
-                stroke="rgba(255,255,255,0.08)"
+                stroke="rgba(128,128,128,0.18)"
+                strokeDasharray={v === 0 ? undefined : "2 3"}
               />
               <text
                 x={x}
                 y={H - 6}
                 textAnchor="middle"
-                fill="#6f6f68"
+                fill="#71717a"
                 fontSize="8.5"
                 fontFamily="monospace"
               >
@@ -642,41 +709,55 @@ function BenchmarkAndAblationSvgChart() {
 
         {activeRows.map((row, i) => {
           const rowH = ph / activeRows.length;
-          const y = padT + i * rowH + rowH * 0.2;
-          const bh = Math.max(8, rowH * 0.6);
+          const y = padT + i * rowH + rowH * 0.22;
+          const bh = Math.max(9, rowH * 0.56);
+          const totalBlocks = 30;
+          const activeBlocks = Math.round((row.pct / 100) * totalBlocks);
+          const stepW = pw / totalBlocks;
           return (
             <g key={row.label}>
               <text
                 x={padL - 8}
                 y={y + bh / 2 + 3}
                 textAnchor="end"
-                fill={row.pct === 0 ? "#2dd4bf" : "#d6d6ce"}
+                fill={row.pct === 0 ? "#0891b2" : "#71717a"}
                 fontSize="9.5"
+                fontWeight={row.pct === 0 ? "600" : "400"}
                 fontFamily="monospace"
               >
                 {row.label}
               </text>
-              <rect
-                x={padL}
-                y={y}
-                width={pw}
-                height={bh}
-                fill="rgba(255,255,255,0.04)"
-              />
-              {row.pct > 0 && (
-                <rect
-                  x={padL}
-                  y={y}
-                  width={(row.pct / 100) * pw}
-                  height={bh}
-                  fill="url(#failHeatGrad)"
-                />
+              {/* Segmented bitmap horizontal track */}
+              {Array.from({ length: totalBlocks }).map((_, b) => {
+                const isFilled = b < activeBlocks;
+                const fillCol =
+                  row.pct === 0
+                    ? "rgba(6,182,212,0.12)"
+                    : isFilled
+                      ? HEATMAP_COLORS[Math.min(6, Math.floor((b / totalBlocks) * 4) + 3)]
+                      : "rgba(128,128,128,0.10)";
+                return (
+                  <rect
+                    key={b}
+                    x={padL + b * stepW + 0.5}
+                    y={y}
+                    width={Math.max(4, stepW - 2.2)}
+                    height={bh}
+                    fill={fillCol}
+                    opacity={isFilled ? 0.92 : 1}
+                  />
+                );
+              })}
+              {/* Crisp zero-failure indicator marker */}
+              {row.pct === 0 && (
+                <rect x={padL} y={y} width={5} height={bh} fill="#75bf00" />
               )}
               <text
-                x={padL + (row.pct / 100) * pw + 6}
+                x={row.pct === 0 ? padL + 12 : padL + (row.pct / 100) * pw + 6}
                 y={y + bh / 2 + 3}
-                fill={row.pct === 0 ? "#2dd4bf" : "#FFFFFF"}
+                fill={row.pct === 0 ? "#65a30d" : "#ec4899"}
                 fontSize="8.5"
+                fontWeight="600"
                 fontFamily="monospace"
               >
                 {row.rightLabel}
@@ -1114,178 +1195,352 @@ export default function Probe1ResearchPage() {
                 id="architecture"
                 className="scroll-mt-28 flex flex-col gap-4"
               >
-                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
-                  <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    System Architecture &amp; Linearized Hunt-Crossley p-CBF
-                  </span>
+                <h2 className="font-serif text-[26px] sm:text-[30px] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+                  System Architecture &amp; Predictive Barrier
                 </h2>
-                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
-                  Joint accelerations{" "}
-                  <code className="font-mono text-[#FFFFFF]">u_k = ddot_q</code>{" "}
-                  map directly to forward contact forces via{" "}
-                  <code className="font-mono text-[#FFFFFF]">
-                    f_c(k+1) = Lambda_i(q_k) u_k + f_bias
-                  </code>
-                  . Anti-slip is enforced on an 8-sided inner cone{" "}
-                  <code className="font-mono text-[#FFFFFF]">P_8</code> (7.61%
-                  bound), while the grasp matrix{" "}
-                  <code className="font-mono text-[#FFFFFF]">G</code> isolates
-                  squeeze modulation to{" "}
-                  <code className="font-mono text-[#FFFFFF]">N(G)</code>.
+                <p className="font-sans text-[14.5px] leading-[1.78] text-[#3f3f46] dark:text-[#d6d6ce]">
+                  Commanded joint accelerations map directly into forward contact forces through the linearized Hunt-Crossley sensitivity model. Slip prevention is enforced inside an eight-sided inner friction cone while the grasp matrix isolates squeeze modulation safely into the nullspace so object motion stays smooth and undisturbed.
                 </p>
 
-                <div
-                  id="safety-filter"
-                  className="scroll-mt-28 border border-white/10 bg-[#0b0b0b] p-4 flex flex-col gap-3"
-                >
-                  <div className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#6f6f68]">
-                    100 HZ PREDICTIVE SAFETY PIPELINE &amp; 4-STATE WATCHDOG
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[10px]">
-                    <div className="border border-white/10 bg-[#121212] p-2.5">
-                      <div className="text-[#FFFFFF]">NOMINAL_SAFE</div>
-                      <div className="text-[#888] text-[9px] mt-1">
-                        Solve &lt;= 10 ms, slack &lt;= 1e-2 N
-                      </div>
+                <FormulaBox
+                  title="Linearized Contact Force Sensitivity"
+                  tag="100 Hz QP"
+                  accentColor={HEATMAP_COLORS[0]}
+                  equation="f(k+1) = Λᵢ(qₖ) · uₖ + f_bias"
+                  description="Predicts the next step contact force directly from the current arm configuration and joint acceleration command before the hardware executes the move."
+                  variables={[
+                    { symbol: "uₖ", meaning: "Commanded joint acceleration vector" },
+                    { symbol: "Λᵢ(qₖ)", meaning: "Configuration dependent force sensitivity matrix" },
+                    { symbol: "f_bias", meaning: "Current baseline contact force offset" },
+                    { symbol: "N(G)", meaning: "Nullspace of the grasp matrix for safe squeeze" },
+                  ]}
+                />
+
+                <div id="safety-filter" className="scroll-mt-28">
+                  <CornerNodeBox
+                    label="100 Hz Predictive Safety Pipeline · Four-State Watchdog"
+                    badge="Real Time"
+                    accentColor={HEATMAP_COLORS[1]}
+                    withMatrix
+                  >
+                    <HeatmapPixelStrip segments={36} height={4} />
+                    <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {[
+                        {
+                          title: "Nominal Safe",
+                          detail: "Solve within 10 ms and slack within 0.01 N.",
+                          step: "/01",
+                          color: HEATMAP_COLORS[2],
+                        },
+                        {
+                          title: "Emergency Relaxed",
+                          detail: "Slack exceeds 0.01 N with a five step cap.",
+                          step: "/02",
+                          color: HEATMAP_COLORS[3],
+                        },
+                        {
+                          title: "Timeout Fallback",
+                          detail: "Solver exceeds 10 ms and switches safely.",
+                          step: "/03",
+                          color: HEATMAP_COLORS[4],
+                        },
+                        {
+                          title: "Critical Fail",
+                          detail: "Applies damped stop within fifty microseconds.",
+                          step: "/04",
+                          color: HEATMAP_COLORS[5],
+                        },
+                      ].map((state) => (
+                        <div
+                          key={state.title}
+                          className="relative border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#090909] p-3.5"
+                        >
+                          <span
+                            className="absolute top-0 left-0 right-0 h-[2px] horos-heatmap-line"
+                            aria-hidden="true"
+                          />
+                          <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.08em] mb-1.5">
+                            <span style={{ color: state.color }}>{state.step}</span>
+                            <span
+                              className="w-1.5 h-1.5"
+                              style={{ backgroundColor: state.color }}
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <div className="font-serif text-[16px] text-[#111111] dark:text-[#FFFFFF]">
+                            {state.title}
+                          </div>
+                          <div className="mt-1.5 text-[12px] leading-[1.55] text-[#52525b] dark:text-[#a8a89f]">
+                            {state.detail}
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                    <div className="border border-white/10 bg-[#121212] p-2.5">
-                      <div className="text-[#FFFFFF]">EMERGENCY_RELAXED</div>
-                      <div className="text-[#888] text-[9px] mt-1">
-                        Slack &gt; 1e-2 N; 5-step cap
-                      </div>
-                    </div>
-                    <div className="border border-white/10 bg-[#121212] p-2.5">
-                      <div className="text-[#FFFFFF]">TIMEOUT</div>
-                      <div className="text-[#888] text-[9px] mt-1">
-                        QP &gt; 10 ms → fallback
-                      </div>
-                    </div>
-                    <div className="border border-white/10 bg-[#121212] p-2.5">
-                      <div className="text-[#FFFFFF]">CRITICAL_FAIL</div>
-                      <div className="text-[#888] text-[9px] mt-1">
-                        u_safe = -5.0 dq (50 us)
-                      </div>
-                    </div>
-                  </div>
+                  </CornerNodeBox>
                 </div>
               </section>
 
               {/* Estimation & ACI */}
               <section
                 id="estimation"
-                className="scroll-mt-28 flex flex-col gap-4"
+                className="scroll-mt-28 flex flex-col gap-5 pt-4"
               >
-                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
-                  <span className="horos-heatmap-hover-text transition-colors duration-300">
+                <HeatmapPixelStrip segments={40} height={6} />
+                <div>
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#0891b2] dark:text-[#06b6d4] mb-1.5">
+                    Perception &amp; Uncertainty
+                  </div>
+                  <h2 className="font-serif text-[26px] sm:text-[30px] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
                     Contact-State Estimation &amp; Adaptive Conformal Inference
-                  </span>
-                </h2>
-                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
-                  Multi-contact estimation achieves sub-gram mass RMSE (6.3 g),
-                  1.53 mm CoM RMSE, and force errors under 0.05 N, while ACI
-                  maintains 95.58%–96.10% coverage across Regimes A–D.
-                </p>
-
-                <EstimationAndAciSvgChart />
-
-                <div className="border border-white/10 bg-[#0b0b0b] overflow-x-auto">
-                  <table className="w-full text-left border-collapse font-mono text-[10px]">
-                    <thead>
-                      <tr className="border-b border-white/10 text-[#6f6f68] uppercase text-[9px]">
-                        <th className="py-2 px-4">Parameter</th>
-                        <th className="py-2 px-3">Mean Err</th>
-                        <th className="py-2 px-3">Median Err</th>
-                        <th className="py-2 px-3">95% Bootstrap CI</th>
-                        <th className="py-2 px-4">RMSE</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/10">
-                      {ESTIMATION_TABLE.map((row) => (
-                        <tr key={row.param}>
-                          <td className="py-2 px-4 text-[#FFFFFF]">
-                            {row.param}
-                          </td>
-                          <td className="py-2 px-3 text-[#d6d6ce]">
-                            {row.mean}
-                          </td>
-                          <td className="py-2 px-3 text-[#d6d6ce]">
-                            {row.median}
-                          </td>
-                          <td className="py-2 px-3 text-[#888]">{row.ci}</td>
-                          <td className="py-2 px-4 text-[#FFFFFF]">
-                            {row.rmse}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  </h2>
+                  <p className="mt-2.5 font-sans text-[14.5px] leading-[1.78] text-[#3f3f46] dark:text-[#d6d6ce]">
+                    Our multi-contact estimator recovers object mass to within six point three grams and center of mass to within one point five three millimeters while holding force error below zero point zero five Newtons. Across all four dynamic test regimes adaptive conformal inference maintains empirical coverage between ninety five point five eight and ninety six point one zero percent.
+                  </p>
                 </div>
+
+                <CornerNodeBox
+                  label="Conformal Uncertainty Coverage · Regimes A–D"
+                  badge="N = 100"
+                  accentColor={HEATMAP_COLORS[0]}
+                  withMatrix
+                >
+                  <div className="p-4 sm:p-5">
+                    <EstimationAndAciSvgChart />
+                  </div>
+                </CornerNodeBox>
+
+                <CornerNodeBox
+                  label="Estimation Error Summary"
+                  badge="95% CI"
+                  accentColor={HEATMAP_COLORS[6]}
+                >
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse font-mono text-[11px]">
+                      <thead>
+                        <tr className="border-b border-black/10 dark:border-white/10 text-[#71717a] dark:text-[#888] uppercase text-[9.5px] tracking-[0.06em]">
+                          <th className="py-2.5 px-4">Parameter</th>
+                          <th className="py-2.5 px-3">Mean Error</th>
+                          <th className="py-2.5 px-3">Median Error</th>
+                          <th className="py-2.5 px-3">Bootstrap Interval</th>
+                          <th className="py-2.5 px-4">RMSE</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-black/10 dark:divide-white/10">
+                        {ESTIMATION_TABLE.map((row) => (
+                          <tr key={row.param} className="hover:bg-[#fafafa] dark:hover:bg-[#161616] transition-colors">
+                            <td className="py-2.5 px-4 text-[#111111] dark:text-[#FFFFFF] font-medium">
+                              {row.param.replaceAll("_", " ")}
+                            </td>
+                            <td className="py-2.5 px-3 text-[#3f3f46] dark:text-[#d6d6ce]">
+                              {row.mean}
+                            </td>
+                            <td className="py-2.5 px-3 text-[#3f3f46] dark:text-[#d6d6ce]">
+                              {row.median}
+                            </td>
+                            <td className="py-2.5 px-3 text-[#71717a] dark:text-[#888]">{row.ci}</td>
+                            <td className="py-2.5 px-4 font-semibold horos-heatmap-text">
+                              {row.rmse}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </CornerNodeBox>
               </section>
 
               {/* Controller Comparison & 7-Component Ablations */}
               <section
                 id="benchmarks"
-                className="scroll-mt-28 flex flex-col gap-4"
+                className="scroll-mt-28 flex flex-col gap-5 pt-4"
               >
-                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
-                  <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    Controller Comparison &amp; 7-Component Ablations
-                  </span>
-                </h2>
-                <p
-                  id="ablations"
-                  className="scroll-mt-28 font-sans text-[13px] leading-[1.68] text-[#888]"
-                >
-                  In Regime D (fluid influx + CoM slosh + 60% friction
-                  collapse), HOROS achieves{" "}
-                  <strong className="text-[#FFFFFF] font-medium">
-                    0.0% drop rate and 0.0% crush rate
-                  </strong>{" "}
-                  while all baselines fail 100.0% at step 30. Ablating
-                  proprioception or the predictive CBF triggers 100.0% crush
-                  damage.
-                </p>
+                <HeatmapPixelStrip segments={40} height={6} />
+                <div>
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#ca8a04] dark:text-[#eab308] mb-1.5">
+                    Comparative Evaluation
+                  </div>
+                  <h2 className="font-serif text-[26px] sm:text-[30px] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+                    Controller Comparison &amp; Seven-Component Ablations
+                  </h2>
+                  <p
+                    id="ablations"
+                    className="scroll-mt-28 mt-2.5 font-sans text-[14.5px] leading-[1.78] text-[#3f3f46] dark:text-[#d6d6ce]"
+                  >
+                    Under coupled fluid influx, center of mass slosh, and sixty percent friction collapse, HOROS records zero drops and zero crush damage while every baseline controller fails completely at step thirty. Removing proprioception or the predictive barrier triggers complete crush failure on every single trial.
+                  </p>
+                </div>
 
-                <BenchmarkAndAblationSvgChart />
+                <CornerNodeBox
+                  label="Regime D Survival & Component Ablation Matrix"
+                  badge="0% Failure"
+                  accentColor={HEATMAP_COLORS[2]}
+                  withMatrix
+                >
+                  <div className="p-4 sm:p-5">
+                    <BenchmarkAndAblationSvgChart />
+                  </div>
+                </CornerNodeBox>
               </section>
 
               {/* OOD Stress & Latency */}
               <section
                 id="stress-tests"
-                className="scroll-mt-28 flex flex-col gap-4"
+                className="scroll-mt-28 flex flex-col gap-5 pt-4"
               >
-                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
-                  <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    OOD Stress Envelope &amp; 100 Hz QP Latency
-                  </span>
-                </h2>
-                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
-                  HOROS survives 98.0% of +/- 6.0 N lateral impacts (Gen-4) and
-                  100.0% of 10 ms sensor jitter (Gen-5), while detecting
-                  analytical infeasibility (Gen-1A, mu = 0.12) in 0.24 ms.
-                </p>
+                <HeatmapPixelStrip segments={40} height={6} />
+                <div>
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#ea580c] dark:text-[#f97316] mb-1.5">
+                    Boundary &amp; Stress Envelope
+                  </div>
+                  <h2 className="font-serif text-[26px] sm:text-[30px] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+                    Out-of-Distribution Stress &amp; Real-Time Latency
+                  </h2>
+                  <p className="mt-2.5 font-sans text-[14.5px] leading-[1.78] text-[#3f3f46] dark:text-[#d6d6ce]">
+                    Across extreme disturbance tests the controller survives ninety eight percent of six Newton lateral impacts and every single ten millisecond sensor jitter event while flagging analytically infeasible friction collapses in zero point two four milliseconds.
+                  </p>
+                </div>
 
-                <PhaseAndLatencySvgChart />
+                <FormulaBox
+                  title="Analytical Grip Feasibility Limit"
+                  tag="400 g Load"
+                  accentColor={HEATMAP_COLORS[4]}
+                  equation="F_N  ≥  (m · g) / μ     and     F_N  ≤  18.0 N"
+                  description="When surface friction drops below the minimum feasible threshold of 0.218, the normal force needed to prevent slip exceeds the fragile crush limit and no controller can guarantee safety."
+                  variables={[
+                    { symbol: "m", meaning: "Object mass at 0.400 kilograms" },
+                    { symbol: "g", meaning: "Gravitational acceleration constant" },
+                    { symbol: "μ", meaning: "Estimated contact friction coefficient" },
+                    { symbol: "18 N", meaning: "Maximum safe crush load limit" },
+                  ]}
+                />
+
+                <CornerNodeBox
+                  label="Infeasibility Phase Diagram & Solver Latency"
+                  badge="0.24 ms Detect"
+                  accentColor={HEATMAP_COLORS[4]}
+                  withMatrix
+                >
+                  <div className="p-4 sm:p-5">
+                    <PhaseAndLatencySvgChart />
+                  </div>
+                </CornerNodeBox>
               </section>
 
               {/* Sim-to-Real Protocol */}
               <section
                 id="benchtop"
-                className="scroll-mt-28 flex flex-col gap-3"
+                className="scroll-mt-28 flex flex-col gap-5 pt-4"
               >
-                <h2 className="group font-sans text-[18px] font-normal text-[#FFFFFF]">
-                  <span className="horos-heatmap-hover-text transition-colors duration-300">
-                    Limitations &amp; Independent Physical Bench Protocol
-                  </span>
-                </h2>
-                <p className="font-sans text-[13px] leading-[1.68] text-[#888]">
-                  Numerical trials run in Isaac Lab v2.3 / PhysX 5 with TacSL
-                  optical tactile modeling. Physical validation uses an ATI
-                  Mini40 6-axis F/T load cell (1000 Hz NI DAQ), GelSlim 3.0 /
-                  DIGIT tactile sensors (100 Hz), KD Scientific syringe pump,
-                  and Jetson AGX Orin targeting |f_est - f_ATI| &lt;= 0.05 N RMS
-                  and t_alert &gt;= 25 ms.
-                </p>
+                <HeatmapPixelStrip segments={40} height={6} />
+                <CornerNodeBox
+                  label="Independent Physical Bench Protocol"
+                  badge="Hardware Plan"
+                  accentColor={HEATMAP_COLORS[5]}
+                  withMatrix
+                >
+                  <div className="p-5 sm:p-6">
+                    <h2 className="font-serif text-[24px] sm:text-[28px] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+                      Limitations &amp; Physical Validation Setup
+                    </h2>
+                    <p className="mt-3 font-sans text-[14.5px] leading-[1.78] text-[#3f3f46] dark:text-[#d6d6ce]">
+                      All numerical trials reported above execute in Isaac Lab with PhysX five contact dynamics and optical tactile modeling. Independent hardware validation pairs a six axis force torque load cell sampled at one thousand hertz with optical tactile fingertips running at one hundred hertz, a precision syringe pump for controlled fluid influx, and an embedded Jetson computer targeting force agreement within zero point zero five Newtons and early alert lead time of at least twenty five milliseconds.
+                    </p>
+                  </div>
+                </CornerNodeBox>
+              </section>
+
+              {/* Qualification Equations, Architecture Flow & Live Sandbox */}
+              <section
+                id="qualification-appendix"
+                className="scroll-mt-28 flex flex-col gap-6 pt-8"
+              >
+                <HeatmapPixelStrip segments={40} height={8} className="mb-2" />
+
+                <div>
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#0891b2] dark:text-[#06b6d4] mb-2">
+                    Appendix · Live Safety & Qualification
+                  </div>
+                  <h2 className="text-[28px] sm:text-[32px] font-serif font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF] leading-[1.2]">
+                    Integrated Qualification Equations
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#3f3f46] dark:text-[#d6d6ce]">
+                    Before any four hundred step manipulation episode can enter our verified research dataset it must pass a sequence of transparent physical checks. Every equation below is evaluated directly on measured sensor frames rather than inferred from summary statistics and every unapproved numeric threshold remains held for explicit research owner review.
+                  </p>
+                </div>
+
+                {/* Hub-and-spoke qualification architecture diagram (heatmap rainbow accents) */}
+                <div className="relative border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#0d0d0d] p-5 sm:p-7 overflow-hidden">
+                  <PixelMatrixBackdrop tone="auto" className="opacity-65" />
+                  <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <CornerNodeBox label="Controller V2.1" badge="Active" accentColor={HEATMAP_COLORS[0]}>
+                      <div className="p-4 text-[12.5px] leading-[1.6] text-[#3f3f46] dark:text-[#d6d6ce]">
+                        Restores bounded reference tracking and adds gentle repulsion away from mechanical joint limits.
+                      </div>
+                    </CornerNodeBox>
+                    <CornerNodeBox label="Qualification Gate" badge="Fail Closed" accentColor={HEATMAP_COLORS[2]}>
+                      <div className="p-4 text-[12.5px] leading-[1.6] text-[#111111] dark:text-[#FFFFFF]">
+                        Combines provenance, scene integrity, insertion stability, force exposure, and stage aware altitude checks.
+                      </div>
+                    </CornerNodeBox>
+                    <CornerNodeBox label="Evidence Archive" badge="Immutable" accentColor={HEATMAP_COLORS[6]}>
+                      <div className="p-4 text-[12.5px] leading-[1.6] text-[#3f3f46] dark:text-[#d6d6ce]">
+                        Separates diagnostic runs from qualified datasets and records cryptographic hashes for every artifact.
+                      </div>
+                    </CornerNodeBox>
+                  </div>
+                </div>
+
+                <FormulaBox
+                  title="Equation 1 · Insertion Depth & Clearance"
+                  tag="Owner Pending"
+                  accentColor={HEATMAP_COLORS[2]}
+                  equation="d = z_mouth − z_tip   ≥   17.5 mm     and     √(Δx² + Δy²) ≤ 0.45 mm"
+                  description="True insertion requires the peg tip to descend halfway down the thirty five millimeter hole fixture while staying inside the radial clearance across multiple consecutive frames. Shallow rim contact never qualifies as seated insertion."
+                  variables={[
+                    { symbol: "z_mouth", meaning: "Physical height of the hole opening at 35 mm" },
+                    { symbol: "z_tip", meaning: "Measured world height of the peg insertion end" },
+                    { symbol: "Δx, Δy", meaning: "Horizontal offset between peg tip and hole center" },
+                    { symbol: "d", meaning: "Positive insertion depth measured downward" },
+                  ]}
+                />
+
+                <FormulaBox
+                  title="Equation 2 · Force Exposure & Impulse"
+                  tag="Owner Pending"
+                  accentColor={HEATMAP_COLORS[4]}
+                  equation="J = ∑ ‖Fᵢ‖ · Δtᵢ       with       ‖Fᵢ‖_peak ≤ 50 N"
+                  description="Peak impact force, sustained contact duration, and time integrated impulse measure three distinct physical hazards. An isolated simulation spike is never conflated with sustained crushing load or total momentum transfer."
+                  variables={[
+                    { symbol: "Fᵢ", meaning: "Three dimensional contact force vector in Newtons" },
+                    { symbol: "Δtᵢ", meaning: "Verified sampling interval in seconds" },
+                    { symbol: "J", meaning: "Total impulse exposure in Newton seconds" },
+                    { symbol: "25 N", meaning: "Proposed sustained load boundary" },
+                  ]}
+                />
+
+                <FormulaBox
+                  title="Equation 3 · Stage Aware Altitude Error"
+                  tag="Owner Pending"
+                  accentColor={HEATMAP_COLORS[1]}
+                  equation="e_z(s) = | z_tip − z_target(s) |  ≤  ε(s)"
+                  description="Vertical tracking tolerance tightens as the arm transitions from elevated open air approach toward contact and insertion. Separating stage limits prevents an elevated starting pose from triggering a false abort."
+                  variables={[
+                    { symbol: "s", meaning: "Active manipulation stage reported by the controller" },
+                    { symbol: "z_target", meaning: "Desired peg tip height for the active stage" },
+                    { symbol: "ε(s)", meaning: "Stage bound from 50 mm approach down to 15 mm insertion" },
+                    { symbol: "e_z", meaning: "Absolute vertical tracking deviation" },
+                  ]}
+                />
+
+                <InteractiveSafetyGateCalc />
+
+                <div className="pt-2">
+                  <SplitPixelButton
+                    href="/changelog"
+                    label="Read the Full Lab Changelog"
+                    variant="edge-bar"
+                  />
+                </div>
               </section>
 
               {/* Citation, Authors, Share & Acknowledgements */}
@@ -1293,23 +1548,28 @@ export default function Probe1ResearchPage() {
                 id="citation"
                 className="scroll-mt-28 flex flex-col gap-6 pt-4 border-t border-white/10"
               >
-                <div className="relative border border-white/10 bg-[#0b0b0b] p-4">
-                  <button
-                    type="button"
-                    onClick={() => copyText("bibtex", bibtexText)}
-                    aria-label="Copy BibTeX citation"
-                    className="absolute top-3 right-3 text-[#888] hover:text-[#FFFFFF] cursor-pointer"
-                  >
-                    {copiedId === "bibtex" ? (
-                      <Check size={13} />
-                    ) : (
-                      <Copy size={13} />
-                    )}
-                  </button>
-                  <pre className="font-mono text-[10px] leading-[1.6] text-[#d6d6ce] overflow-x-auto">
-                    {bibtexText}
-                  </pre>
-                </div>
+                <CornerNodeBox
+                  label="Citation · BibTeX"
+                  accentColor={HEATMAP_COLORS[0]}
+                >
+                  <div className="p-4 sm:p-5 flex items-start justify-between gap-4">
+                    <pre className="font-mono text-[10.5px] leading-[1.68] text-[#27272a] dark:text-[#d6d6ce] whitespace-pre-wrap break-words flex-1 min-w-0">
+                      {bibtexText}
+                    </pre>
+                    <button
+                      type="button"
+                      onClick={() => copyText("bibtex", bibtexText)}
+                      aria-label="Copy BibTeX citation"
+                      className="shrink-0 w-8 h-8 border border-black/15 dark:border-white/15 bg-[#fafafa] dark:bg-[#0b0b0b] hover:border-black/40 dark:hover:border-white/35 flex items-center justify-center text-[#52525b] hover:text-[#111111] dark:text-[#888] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                    >
+                      {copiedId === "bibtex" ? (
+                        <Check size={13} />
+                      ) : (
+                        <Copy size={13} />
+                      )}
+                    </button>
+                  </div>
+                </CornerNodeBox>
 
                 {/* Authors & Share Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-white/10 pt-5">

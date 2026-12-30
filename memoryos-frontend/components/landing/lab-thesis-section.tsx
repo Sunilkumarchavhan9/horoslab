@@ -4,11 +4,13 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { NvidiaInceptionBadge } from "@/components/landing/nvidia-inception-badge";
+import { PixelMatrixBackdrop } from "@/components/editorial/heatmap-primitives";
 
 export function LabThesisSection() {
   return (
-    <section className="group relative w-full bg-[#151515] text-[#FFFFFF] font-sans border-t border-white/10">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12">
+    <section className="group relative w-full bg-[#151515] text-[#FFFFFF] font-sans border-t border-white/10 overflow-hidden">
+      <PixelMatrixBackdrop tone="auto" className="opacity-55" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12">
         {/* Top Split Statement */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Label */}

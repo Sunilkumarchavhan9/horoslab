@@ -3,228 +3,34 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  CornerNodeBox,
+  HEATMAP_COLORS,
+  PixelMatrixBackdrop,
+  SplitPixelButton,
+} from "@/components/editorial/heatmap-primitives";
+import { RESEARCH_PRINCIPLES } from "@/content/research/models-catalogue";
+import {
+  RESEARCH_NOTES,
+  type BlogCategory,
+} from "@/content/research/research-data";
+import { BlogCover } from "@/components/blog/blog-cover";
 
 type ResearchRailId = "highlights" | "latest";
-type ResearchCategory =
-  | "ALL"
-  | "PROGRAMS"
-  | "INFRASTRUCTURE"
-  | "BENCHMARKS"
-  | "SAFETY";
+type ResearchCategory = "ALL" | BlogCategory;
 
 const RESEARCH_RAIL_ITEMS: { id: ResearchRailId; label: string }[] = [
   { id: "highlights", label: "HIGHLIGHTS" },
-  { id: "latest", label: "LATEST" },
+  { id: "latest", label: "LATEST BLOGS" },
 ];
 
 const CATEGORIES: ResearchCategory[] = [
   "ALL",
-  "PROGRAMS",
-  "INFRASTRUCTURE",
   "BENCHMARKS",
-  "SAFETY",
+  "RESEARCH",
+  "ENGINEERING",
+  "ANNOUNCEMENTS",
 ];
-
-interface ResearchNote {
-  id: string;
-  tag: string;
-  category: Exclude<ResearchCategory, "ALL">;
-  title: string;
-  images: [string, string, string];
-  overlayLabel: string;
-  href: string;
-}
-
-const LATEST_NOTES: ResearchNote[] = [
-  {
-    id: "manifold-eval",
-    tag: "MANIFOLD · BENCHMARK",
-    category: "BENCHMARKS",
-    title: "Held-Out Environment Splits for Persistent 3D Reconstruction",
-    images: [
-      "/images/research/manifold-1.jpg",
-      "/images/research/manifold-2.jpg",
-      "/images/research/manifold-3.jpg",
-    ],
-    overlayLabel: "MANIFOLD-001",
-    href: "/research#manifold",
-  },
-  {
-    id: "impulse-sim2real",
-    tag: "IMPULSE · EMBODIED",
-    category: "PROGRAMS",
-    title: "Hierarchical Skill Policies Across Humanoid Embodiments",
-    images: [
-      "/images/research/impulse-1.jpg",
-      "/images/research/impulse-2.jpg",
-      "/images/research/impulse-3.jpg",
-    ],
-    overlayLabel: "IMPULSE-001",
-    href: "/research#impulse",
-  },
-  {
-    id: "aeroprobe-cfd",
-    tag: "AEROPROBE-1 · CFD",
-    category: "PROGRAMS",
-    title: "Solver Provenance Across SU2, OpenFOAM, and Wind-Tunnel Data",
-    images: [
-      "/images/fighter-jet.png",
-      "/images/research/aeroprobe-2.jpg",
-      "/images/research/aeroprobe-3.jpg",
-    ],
-    overlayLabel: "AEROPROBE-1",
-    href: "/research#aeroprobe-1",
-  },
-  {
-    id: "admission-gate",
-    tag: "GOVERNANCE · SAFETY",
-    category: "SAFETY",
-    title: "Leakage Isolation and Teaching-Data Admission Gates",
-    images: [
-      "/images/research/infra-1.jpg",
-      "/images/research/infra-2.jpg",
-      "/images/research/infra-3.jpg",
-    ],
-    overlayLabel: "ADMISSION GATE",
-    href: "/research#evaluation",
-  },
-  {
-    id: "probe1-uncertainty",
-    tag: "PROBE-1 · SAFETY",
-    category: "SAFETY",
-    title: "Calibrated Uncertainty for Pre-Execution Contact Risk",
-    images: [
-      "/images/research/infra-3.jpg",
-      "/images/research/impulse-2.jpg",
-      "/images/research/infra-1.jpg",
-    ],
-    overlayLabel: "PROBE-1-001",
-    href: "/research#probe-1",
-  },
-  {
-    id: "inference-harness",
-    tag: "HARNESS · INFRA",
-    category: "INFRASTRUCTURE",
-    title: "Controlled Latency and Numerical Parity in the Inference Harness",
-    images: [
-      "/images/research/infra-2.jpg",
-      "/images/research/infra-1.jpg",
-      "/images/research/manifold-3.jpg",
-    ],
-    overlayLabel: "HARNESS",
-    href: "/economics",
-  },
-];
-
-const COLLAGE_TILES = Array.from({ length: 6 }, (_, i) => ({
-  idx: i,
-  col: i % 3,
-  row: Math.floor(i / 3),
-}));
-
-function FlippingCollageThumb({
-  images,
-  overlayLabel,
-  cardIndex,
-}: {
-  images: [string, string, string];
-  overlayLabel: string;
-  cardIndex: number;
-}) {
-  const [step, setStep] = useState(0);
-  const [frontIdx, setFrontIdx] = useState(0);
-  const [backIdx, setBackIdx] = useState(1);
-
-  useEffect(() => {
-    let intervalId: ReturnType<typeof setInterval> | null = null;
-    let swapTimeoutId: ReturnType<typeof setTimeout> | null = null;
-
-    const triggerFlip = () => {
-      setStep((prev) => {
-        const next = prev + 1;
-        swapTimeoutId = setTimeout(() => {
-          const upcoming = (next + 1) % images.length;
-          if (next % 2 === 1) {
-            setFrontIdx(upcoming);
-          } else {
-            setBackIdx(upcoming);
-          }
-        }, 900);
-        return next;
-      });
-    };
-
-    const startTimeout = setTimeout(() => {
-      triggerFlip();
-      intervalId = setInterval(triggerFlip, 3400);
-    }, 1200 + cardIndex * 650);
-
-    return () => {
-      clearTimeout(startTimeout);
-      if (intervalId) clearInterval(intervalId);
-      if (swapTimeoutId) clearTimeout(swapTimeoutId);
-    };
-  }, [images.length, cardIndex]);
-
-  const frontSrc = images[frontIdx];
-  const backSrc = images[backIdx];
-
-  return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0b]">
-      <div className="grid grid-cols-3 grid-rows-2 w-full h-full gap-px bg-[#151515]">
-        {COLLAGE_TILES.map((tile) => {
-          const bgPos = `${tile.col * 50}% ${tile.row * 100}%`;
-          return (
-            <div
-              key={tile.idx}
-              className="relative w-full h-full overflow-hidden"
-              style={{ perspective: "800px" }}
-            >
-              <div
-                className="relative w-full h-full transition-transform duration-500 ease-in-out"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transform: `rotateY(${step * 180}deg)`,
-                  transitionDelay: `${tile.idx * 65}ms`,
-                }}
-              >
-                <div
-                  className="absolute inset-0 bg-cover bg-no-repeat"
-                  style={{
-                    backgroundImage: `url(${frontSrc})`,
-                    backgroundSize: "300% 200%",
-                    backgroundPosition: bgPos,
-                    backfaceVisibility: "hidden",
-                  }}
-                />
-                <div
-                  className="absolute inset-0 bg-cover bg-no-repeat"
-                  style={{
-                    backgroundImage: `url(${backSrc})`,
-                    backgroundSize: "300% 200%",
-                    backgroundPosition: bgPos,
-                    backfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)",
-                  }}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-black/35"
-      />
-      <div className="pointer-events-none absolute inset-0 z-10 p-3 flex items-center justify-center text-center">
-        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#FFFFFF] bg-black/65 px-2.5 py-1">
-          {overlayLabel}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export function ResearchShowcaseSection() {
   const [activeRail, setActiveRail] = useState<ResearchRailId>("highlights");
@@ -268,8 +74,8 @@ export function ResearchShowcaseSection() {
 
   const filteredNotes =
     activeCategory === "ALL"
-      ? LATEST_NOTES
-      : LATEST_NOTES.filter((n) => n.category === activeCategory);
+      ? RESEARCH_NOTES
+      : RESEARCH_NOTES.filter((n) => n.category === activeCategory);
 
   const visibleNotes = filteredNotes.slice(pageOffset, pageOffset + 4);
   const canPrev = pageOffset > 0;
@@ -283,22 +89,19 @@ export function ResearchShowcaseSection() {
       {/* Top Section Intro */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="lg:pl-[152px]">
-          <div className="lg:px-10 max-w-[540px] flex flex-col items-start gap-5">
-            <h2 className="group font-sans text-[22px] sm:text-[26px] leading-[1.3] font-normal text-[#888]">
-              <span className="text-[#FFFFFF] horos-heatmap-hover-text transition-colors duration-300 cursor-default">
-                Research.
-              </span>{" "}
-              Reproducible
-              science for spatial, embodied, and physical world models.
+          <div className="lg:px-10 max-w-[560px] flex flex-col items-start gap-5">
+            <h2 className="font-serif text-[32px] sm:text-[40px] leading-[1.12] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+              Research.
             </h2>
+            <p className="text-[15px] leading-[1.68] text-[#52525b] dark:text-[#888] -mt-2">
+              Reproducible science for spatial, embodied, and physical world models.
+            </p>
 
-            <Link
+            <SplitPixelButton
               href="/research"
-              className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#e5e5e5] text-[#151515] font-mono font-semibold px-4 h-8 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase"
-            >
-              <span>Discover</span>
-              <ArrowRight size={11} strokeWidth={2.2} />
-            </Link>
+              label="Discover"
+              variant="chevron"
+            />
           </div>
         </div>
       </div>
@@ -315,11 +118,10 @@ export function ResearchShowcaseSection() {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToBlock(item.id)}
-                  className={`text-left py-0.5 transition-colors cursor-pointer ${
-                    isActive
-                      ? "text-[#FFFFFF]"
-                      : "text-[#5f5f58] hover:text-[#a8a79c]"
-                  }`}
+                  className={`text-left py-0.5 transition-colors cursor-pointer ${isActive
+                    ? "text-[#FFFFFF]"
+                    : "text-[#5f5f58] hover:text-[#a8a79c]"
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -334,110 +136,321 @@ export function ResearchShowcaseSection() {
                ============================================================ */}
             <div
               id="research-highlights"
-              className="scroll-mt-24 lg:px-10 py-14 lg:py-16 flex flex-col gap-8"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-16 flex flex-col gap-6"
             >
-              <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94]">
-                <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+              <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase text-[#71717a] dark:text-[#9e9e94]">
+                <span className="inline-flex items-center justify-center w-4 h-4 horos-heatmap-line text-[#0a0a0a] font-semibold text-[9px]">
                   1
                 </span>
                 <span>HIGHLIGHTS</span>
               </div>
 
-              {/* Featured Split Card */}
-              <div className="bg-[#0b0b0b]">
-                <div className="grid grid-cols-1 lg:grid-cols-12">
-                  <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
-                    <div className="flex flex-col gap-3">
-                      <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68]">
-                        PHASE 0 · RESEARCH THESIS
-                      </span>
-                      <h3 className="group font-sans text-[20px] sm:text-[22px] leading-[1.3] font-normal text-[#FFFFFF] cursor-default">
-                        <span className="horos-heatmap-hover-text transition-colors duration-300">
-                          Build the Science Before Scaling
-                        </span>
-                      </h3>
-                      <p className="font-sans text-[13px] leading-[1.6] text-[#888]">
-                        Each HOROS program begins with a precise scientific
-                        question, an audited dataset manifest, and held-out
-                        generalization tests before scaling compute or model
-                        size.
-                      </p>
-                      <div className="mt-2 px-3 py-2 bg-[#121212] font-mono text-[10px] text-[#b5b5ac] overflow-x-auto whitespace-nowrap">
-                        $ horos verify --tracks manifold,impulse,probe-1,aeroprobe-1
-                      </div>
+              {/* Dome Hero + 3-Column Schematic Card Deck (inspired by reference compliance dome) */}
+              <div className="border border-black/10 dark:border-white/10 bg-white dark:bg-[#0d0d0d] overflow-hidden">
+                {/* Sweeping Architectural Arch with crisp flat Pixelated HOROS Heatmap Blocks (zero glow) */}
+                <div className="relative pt-14 sm:pt-20 pb-14 sm:pb-18 px-6 sm:px-10 overflow-hidden bg-white dark:bg-[#0a0a0c] border-b border-black/10 dark:border-white/10">
+                  {/* Subtle rotated pixel-cube mesh */}
+                  <PixelMatrixBackdrop tone="auto" className="opacity-70" />
+
+                  {/* Crisp flat discrete pixel arch blocks (no radial blur or glow) */}
+                  <svg
+                    viewBox="0 0 800 420"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-full opacity-90"
+                    preserveAspectRatio="xMidYMax slice"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 42 }).map((_, i) => {
+                      const angle = Math.PI + (i / 41) * Math.PI;
+                      const rx = 265 + ((i * 19) % 34);
+                      const ry = 198 + ((i * 13) % 24);
+                      const px = Number((400 + Math.cos(angle) * rx).toFixed(2));
+                      const py = Number((290 + Math.sin(angle) * ry).toFixed(2));
+                      const color = HEATMAP_COLORS[i % HEATMAP_COLORS.length];
+                      const opacity = Number((0.32 + ((i * 7) % 5) * 0.08).toFixed(2));
+                      return (
+                        <rect
+                          key={i}
+                          x={Number((px - 7).toFixed(2))}
+                          y={Number((py - 7).toFixed(2))}
+                          width="14"
+                          height="14"
+                          fill={color}
+                          fillOpacity={opacity}
+                        />
+                      );
+                    })}
+                    {Array.from({ length: 34 }).map((_, i) => {
+                      const angle = Math.PI + (i / 33) * Math.PI;
+                      const rx = 302 + ((i * 11) % 30);
+                      const ry = 228 + ((i * 17) % 22);
+                      const px = Number((400 + Math.cos(angle) * rx).toFixed(2));
+                      const py = Number((290 + Math.sin(angle) * ry).toFixed(2));
+                      const color = HEATMAP_COLORS[(i + 3) % HEATMAP_COLORS.length];
+                      const opacity = Number((0.26 + ((i * 5) % 4) * 0.08).toFixed(2));
+                      return (
+                        <rect
+                          key={`o-${i}`}
+                          x={Number((px - 5).toFixed(2))}
+                          y={Number((py - 5).toFixed(2))}
+                          width="10"
+                          height="10"
+                          fill={color}
+                          fillOpacity={opacity}
+                        />
+                      );
+                    })}
+                  </svg>
+
+                  {/* Centered serene sanctuary typography */}
+                  <div className="relative z-10 max-w-[580px] mx-auto text-center flex flex-col items-center gap-4 pt-6 sm:pt-10 pb-2">
+                    <span className="font-mono text-[9.5px] tracking-[0.14em] uppercase text-[#71717a] dark:text-[#888]">
+                      Phase 0 · Research Thesis
+                    </span>
+                    <h3 className="font-serif text-[30px] sm:text-[40px] leading-[1.12] font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+                      Build the Science Before Scaling
+                    </h3>
+                    <p className="font-sans text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#3f3f46] dark:text-[#d6d6ce] max-w-[520px]">
+                      Every HOROS research program starts with a measurable scientific question. We establish reproducible datasets, controlled experiments, independent evaluation, and held-out generalisation tests before scaling compute or model complexity.
+                    </p>
+                    <div className="mt-1 px-3.5 py-2 border border-black/15 dark:border-white/15 bg-[#fafafa] dark:bg-[#121212] font-mono text-[10px] text-[#18181b] dark:text-[#d6d6ce] overflow-x-auto max-w-full whitespace-nowrap">
+                      $ horos verify --tracks manifold,impulse,probe-1,aeroprobe-1
                     </div>
-
-                    <Link
-                      href="/research"
-                      className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase text-[#FFFFFF]/85 hover:text-[#FFFFFF]"
-                    >
-                      <span>Read</span>
-                      <ArrowRight size={10} />
-                    </Link>
-                  </div>
-
-                  <div className="lg:col-span-6 relative min-h-[240px] sm:min-h-[280px] overflow-hidden bg-[#0e0e0e]">
-                    <img
-                      src="/images/horos-research-card-bg.jpg"
-                      alt="HOROS Research Programs"
-                      className="absolute inset-0 w-full h-full object-cover object-center"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/25"
-                    />
-                    <div className="relative z-10 h-full w-full p-6 flex flex-col items-center justify-center text-center gap-2">
-                      <span className="font-sans text-[22px] sm:text-[26px] tracking-[0.12em] uppercase text-[#FFFFFF] font-normal">
-                        HOROS LAB
-                      </span>
-                      <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-white/80">
-                        SPATIAL · EMBODIED · PHYSICAL WORLD MODELS
-                      </span>
+                    {/* Compact 4-model + shared infrastructure pill ribbon */}
+                    <div className="mt-1 flex flex-wrap justify-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.08em]">
+                      {[
+                        { label: "Manifold", color: HEATMAP_COLORS[0] },
+                        { label: "Impulse", color: HEATMAP_COLORS[1] },
+                        { label: "Probe-1", color: HEATMAP_COLORS[2] },
+                        { label: "AeroProbe-1", color: HEATMAP_COLORS[5] },
+                        { label: "Shared Infra · Verifier & Provenance", color: HEATMAP_COLORS[6] },
+                      ].map((pill) => (
+                        <span
+                          key={pill.label}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/12 dark:border-white/15 bg-white/90 dark:bg-[#121212]/90 text-[#18181b] dark:text-[#e5e5dc]"
+                        >
+                          <span className="w-1.5 h-1.5" style={{ backgroundColor: pill.color }} aria-hidden="true" />
+                          <span>{pill.label}</span>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-2">
+                      <SplitPixelButton
+                        href="/models"
+                        label="Browse Model Catalogue"
+                        variant="edge-bar"
+                      />
                     </div>
                   </div>
                 </div>
 
-                {/* 3 Secondary Highlight Row */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#151515]">
-                  {[
-                    {
-                      tag: "MANIFOLD-001",
-                      title:
-                        "Consistent 3D Reconstruction Across Held-Out Environments",
-                      href: "/research#manifold",
-                    },
-                    {
-                      tag: "PROBE-1-001",
-                      title:
-                        "Predicting Humanoid Contact Failure Before Action Execution",
-                      href: "/research#probe-1",
-                    },
-                    {
-                      tag: "AEROPROBE-1-001",
-                      title:
-                        "Generalizing Aerodynamic Flow Fields Across Held-Out Airfoils",
-                      href: "/research#aeroprobe-1",
-                    },
-                  ].map((item) => (
-                    <Link
-                      key={item.tag}
-                      href={item.href}
-                      className="p-5 bg-[#0b0b0b] flex flex-col justify-between gap-6 hover:bg-[#111111] transition-colors group"
-                    >
-                      <div className="flex flex-col gap-2">
-                        <span className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#6f6f68]">
-                          {item.tag}
-                        </span>
-                        <p className="font-sans text-[13px] leading-[1.45] text-[#FFFFFF]">
-                          {item.title}
+                {/* Compact 4-Principle Research Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/10 border-b border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#0f0f0f]">
+                  {RESEARCH_PRINCIPLES.map((principle) => (
+                    <div key={principle.title} className="px-5 py-4 flex items-start gap-3">
+                      <span
+                        className="mt-1.5 w-1.5 h-1.5 shrink-0"
+                        style={{ backgroundColor: principle.color }}
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#111111] dark:text-[#FFFFFF]">
+                          {principle.title}
+                        </div>
+                        <p className="mt-0.5 text-[11.5px] leading-[1.45] text-[#52525b] dark:text-[#8e8e86]">
+                          {principle.description}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.06em] uppercase text-[#888] group-hover:text-[#FFFFFF] transition-colors">
-                        <span>Read</span>
-                        <ArrowRight size={10} />
-                      </span>
-                    </Link>
+                    </div>
                   ))}
+                </div>
+
+                {/* 4 Flagship Model Columns with Hover Slide-Down Index Bars, Accurate Statuses & Research Questions */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/10 bg-white dark:bg-[#101010]">
+                  {/* /01 MANIFOLD-001 */}
+                  <div className="group/card relative flex flex-col justify-between overflow-hidden">
+                    <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 h-8 bg-[#050505] border-b border-white/10 font-mono text-[9.5px] tracking-[0.1em] -translate-y-full opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                      <span className="horos-on-dark-text" style={{ color: "#FFFFFF" }}>/01</span>
+                      <span className="w-2 h-2" style={{ backgroundColor: HEATMAP_COLORS[0] }} aria-hidden="true" />
+                    </div>
+                    <div className="relative h-[205px] p-5 flex flex-col items-center justify-center gap-3 overflow-hidden bg-[#fafafa] dark:bg-[#0c0c0c]">
+                      <PixelMatrixBackdrop tone="auto" className="opacity-65" />
+                      <div className="relative z-10 w-full max-w-[195px] transition-transform duration-300 group-hover/card:-translate-y-1">
+                        <CornerNodeBox label="MANIFOLD" badge="RESEARCH" accentColor={HEATMAP_COLORS[0]}>
+                          <div className="px-3 py-2.5 text-center font-mono text-[10.5px] text-[#111111] dark:text-[#FFFFFF]">
+                            3D World Model
+                          </div>
+                        </CornerNodeBox>
+                      </div>
+                      <div className="relative z-10 flex flex-wrap justify-center gap-1 font-mono text-[8px] uppercase">
+                        {["Camera", "Points", "Splats", "Mesh"].map((t, i) => (
+                          <span
+                            key={t}
+                            className="px-1.5 py-0.5 border border-black/12 dark:border-white/15 bg-white dark:bg-[#121212] text-[#52525b] dark:text-[#a8a89f]"
+                            style={{ borderTopColor: HEATMAP_COLORS[i % HEATMAP_COLORS.length], borderTopWidth: 2 }}
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="p-5 border-t border-black/10 dark:border-white/10 flex flex-col justify-between gap-4 flex-1">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase" style={{ color: HEATMAP_COLORS[0] }}>
+                            MANIFOLD-001
+                          </span>
+                          <span className="font-mono text-[8.5px] tracking-[0.08em] uppercase px-1.5 py-0.5 border border-black/12 dark:border-white/15 text-[#52525b] dark:text-[#a8a89f]">
+                            Research
+                          </span>
+                        </div>
+                        <h4 className="mt-2 font-serif text-[18px] font-normal leading-[1.28] text-[#111111] dark:text-[#FFFFFF]">
+                          Spatial Intelligence
+                        </h4>
+                        <p className="mt-1.5 text-[12px] leading-[1.55] text-[#52525b] dark:text-[#9a9a92]">
+                          Can we construct persistent, spatially consistent and explorable 3D worlds?
+                        </p>
+                      </div>
+                      <SplitPixelButton href="/models/manifold-001" label="Explore Model" variant="chevron" />
+                    </div>
+                  </div>
+
+                  {/* /02 IMPULSE-001 */}
+                  <div className="group/card relative flex flex-col justify-between overflow-hidden">
+                    <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 h-8 bg-[#050505] border-b border-white/10 font-mono text-[9.5px] tracking-[0.1em] -translate-y-full opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                      <span className="horos-on-dark-text" style={{ color: "#FFFFFF" }}>/02</span>
+                      <span className="w-2 h-2" style={{ backgroundColor: HEATMAP_COLORS[1] }} aria-hidden="true" />
+                    </div>
+                    <div className="relative h-[205px] p-5 flex flex-col items-center justify-center gap-3 overflow-hidden bg-[#fafafa] dark:bg-[#0c0c0c]">
+                      <PixelMatrixBackdrop tone="auto" className="opacity-65" />
+                      <div className="relative z-10 w-full max-w-[205px] transition-transform duration-300 group-hover/card:-translate-y-1">
+                        <CornerNodeBox label="IMPULSE" badge="RESEARCH" accentColor={HEATMAP_COLORS[1]}>
+                          <div className="p-2.5 flex flex-col gap-1.5 font-mono text-[9.5px]">
+                            {[
+                              { k: "Input", v: "Vision + Text" },
+                              { k: "Plan", v: "Multi-Step" },
+                              { k: "Action", v: "Robot Adapter" },
+                            ].map((r) => (
+                              <div key={r.k} className="flex items-center justify-between text-[#27272a] dark:text-[#d6d6ce]">
+                                <span>{r.k}</span>
+                                <span style={{ color: HEATMAP_COLORS[1] }}>{r.v}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </CornerNodeBox>
+                      </div>
+                    </div>
+                    <div className="p-5 border-t border-black/10 dark:border-white/10 flex flex-col justify-between gap-4 flex-1">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase" style={{ color: HEATMAP_COLORS[1] }}>
+                            IMPULSE-001
+                          </span>
+                          <span className="font-mono text-[8.5px] tracking-[0.08em] uppercase px-1.5 py-0.5 border border-black/12 dark:border-white/15 text-[#52525b] dark:text-[#a8a89f]">
+                            Research
+                          </span>
+                        </div>
+                        <h4 className="mt-2 font-serif text-[18px] font-normal leading-[1.28] text-[#111111] dark:text-[#FFFFFF]">
+                          Robot Intelligence
+                        </h4>
+                        <p className="mt-1.5 text-[12px] leading-[1.55] text-[#52525b] dark:text-[#9a9a92]">
+                          Can robots understand, plan and execute complex physical tasks?
+                        </p>
+                      </div>
+                      <SplitPixelButton href="/models/impulse-001" label="Explore Model" variant="chevron" />
+                    </div>
+                  </div>
+
+                  {/* /03 PROBE-1-001 */}
+                  <div className="group/card relative flex flex-col justify-between overflow-hidden">
+                    <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 h-8 bg-[#050505] border-b border-white/10 font-mono text-[9.5px] tracking-[0.1em] -translate-y-full opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                      <span className="horos-on-dark-text" style={{ color: "#FFFFFF" }}>/03</span>
+                      <span className="w-2 h-2" style={{ backgroundColor: HEATMAP_COLORS[2] }} aria-hidden="true" />
+                    </div>
+                    <div className="relative h-[205px] p-5 flex items-center justify-center overflow-hidden bg-[#fafafa] dark:bg-[#0c0c0c]">
+                      <PixelMatrixBackdrop tone="auto" className="opacity-65" />
+                      <div className="relative z-10 w-full max-w-[205px] transition-transform duration-300 group-hover/card:-translate-y-1">
+                        <CornerNodeBox label="PROBE-1" badge="SIMULATION" accentColor={HEATMAP_COLORS[2]}>
+                          <div className="p-2.5 flex flex-col gap-1.5 font-mono text-[9.5px]">
+                            {[
+                              { k: "Predict", v: "Next State" },
+                              { k: "Detect", v: "Failure Risk" },
+                              { k: "Recover", v: "Closed-Loop" },
+                            ].map((r) => (
+                              <div key={r.k} className="flex items-center justify-between text-[#27272a] dark:text-[#d6d6ce]">
+                                <span>{r.k}</span>
+                                <span style={{ color: HEATMAP_COLORS[2] }}>{r.v}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </CornerNodeBox>
+                      </div>
+                    </div>
+                    <div className="p-5 border-t border-black/10 dark:border-white/10 flex flex-col justify-between gap-4 flex-1">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase" style={{ color: HEATMAP_COLORS[2] }}>
+                            PROBE-1-001
+                          </span>
+                          <span className="font-mono text-[8.5px] tracking-[0.08em] uppercase px-1.5 py-0.5 border border-[#75bf00]/40 text-[#4d7c0f] dark:text-[#a3e635]">
+                            Simulation
+                          </span>
+                        </div>
+                        <h4 className="mt-2 font-serif text-[18px] font-normal leading-[1.28] text-[#111111] dark:text-[#FFFFFF]">
+                          Humanoid Intelligence
+                        </h4>
+                        <p className="mt-1.5 text-[12px] leading-[1.55] text-[#52525b] dark:text-[#9a9a92]">
+                          Can humanoid robots predict physical failures and recover from them?
+                        </p>
+                      </div>
+                      <SplitPixelButton href="/models/probe-1-001" label="Read Research" variant="chevron" />
+                    </div>
+                  </div>
+
+                  {/* /04 AEROPROBE-1-001 */}
+                  <div className="group/card relative flex flex-col justify-between overflow-hidden">
+                    <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 h-8 bg-[#050505] border-b border-white/10 font-mono text-[9.5px] tracking-[0.1em] -translate-y-full opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                      <span className="horos-on-dark-text" style={{ color: "#FFFFFF" }}>/04</span>
+                      <span className="w-2 h-2" style={{ backgroundColor: HEATMAP_COLORS[5] }} aria-hidden="true" />
+                    </div>
+                    <div className="relative h-[205px] p-5 flex flex-col items-center justify-center gap-2 overflow-hidden bg-[#fafafa] dark:bg-[#0c0c0c]">
+                      <PixelMatrixBackdrop tone="auto" className="opacity-65" />
+                      <div className="relative z-10 w-full max-w-[205px] transition-transform duration-300 group-hover/card:-translate-y-1">
+                        <CornerNodeBox label="AEROPROBE-1" badge="RESEARCH" accentColor={HEATMAP_COLORS[5]}>
+                          <div className="p-2.5 flex flex-col gap-1.5 font-mono text-[9.5px]">
+                            {[
+                              { k: "Flow", v: "Velocity" },
+                              { k: "Surface", v: "Pressure" },
+                              { k: "Target", v: "Unseen Shapes" },
+                            ].map((r) => (
+                              <div key={r.k} className="flex items-center justify-between text-[#27272a] dark:text-[#d6d6ce]">
+                                <span>{r.k}</span>
+                                <span style={{ color: HEATMAP_COLORS[5] }}>{r.v}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </CornerNodeBox>
+                      </div>
+                    </div>
+                    <div className="p-5 border-t border-black/10 dark:border-white/10 flex flex-col justify-between gap-4 flex-1">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase" style={{ color: HEATMAP_COLORS[5] }}>
+                            AEROPROBE-1-001
+                          </span>
+                          <span className="font-mono text-[8.5px] tracking-[0.08em] uppercase px-1.5 py-0.5 border border-black/12 dark:border-white/15 text-[#52525b] dark:text-[#a8a89f]">
+                            Research
+                          </span>
+                        </div>
+                        <h4 className="mt-2 font-serif text-[18px] font-normal leading-[1.28] text-[#111111] dark:text-[#FFFFFF]">
+                          Aerospace Intelligence
+                        </h4>
+                        <p className="mt-1.5 text-[12px] leading-[1.55] text-[#52525b] dark:text-[#9a9a92]">
+                          Can aerodynamic models generalise across unseen aircraft geometries?
+                        </p>
+                      </div>
+                      <SplitPixelButton href="/models/aeroprobe-1-001" label="Explore Model" variant="chevron" />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -447,42 +460,44 @@ export function ResearchShowcaseSection() {
                ============================================================ */}
             <div
               id="research-latest"
-              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-8"
+              className="scroll-mt-24 lg:px-10 py-14 lg:py-20 flex flex-col gap-7"
             >
-              <div className="flex items-center justify-between gap-4">
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase text-[#9e9e94]">
-                  <span className="inline-flex items-center justify-center w-4 h-4 bg-[#FFFFFF] text-[#151515] font-semibold text-[9px]">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase text-[#71717a] dark:text-[#9e9e94]">
+                  <span className="inline-flex items-center justify-center w-4 h-4 horos-heatmap-line text-[#0a0a0a] font-semibold text-[9px]">
                     2
                   </span>
                   <span>LATEST</span>
                 </div>
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     disabled={!canPrev}
                     onClick={() => setPageOffset((p) => Math.max(0, p - 1))}
                     aria-label="Previous research notes"
-                    className="w-7 h-7 bg-[#0b0b0b] flex items-center justify-center text-[#FFFFFF] disabled:opacity-30 hover:bg-[#1e1e1e] transition-colors cursor-pointer disabled:cursor-default"
+                    className="w-8 h-8 border border-black/15 dark:border-white/15 bg-white dark:bg-[#0d0d0d] flex items-center justify-center text-[#111111] dark:text-[#FFFFFF] disabled:opacity-30 hover:border-black/40 dark:hover:border-white/40 transition-colors cursor-pointer disabled:cursor-default"
                   >
-                    <ChevronLeft size={12} />
+                    <ChevronLeft size={13} />
                   </button>
                   <button
                     type="button"
                     disabled={!canNext}
                     onClick={() => setPageOffset((p) => p + 1)}
                     aria-label="Next research notes"
-                    className="w-7 h-7 bg-[#FFFFFF] text-[#151515] flex items-center justify-center disabled:opacity-30 hover:bg-[#e5e5e5] transition-colors cursor-pointer disabled:cursor-default"
+                    className="w-8 h-8 border border-black/15 dark:border-white/15 bg-[#050505] flex items-center justify-center horos-on-dark-text disabled:opacity-30 hover:border-[#06b6d4] transition-colors cursor-pointer disabled:cursor-default"
+                    style={{ color: "#FFFFFF" }}
                   >
-                    <ChevronRight size={12} />
+                    <ChevronRight size={13} />
                   </button>
                 </div>
               </div>
 
-              {/* Filter Bar */}
-              <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] tracking-[0.08em] uppercase">
-                {CATEGORIES.map((cat) => {
+              {/* Filter Bar with HOROS Heatmap Category Dots */}
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase border-b border-black/10 dark:border-white/10 pb-3">
+                {CATEGORIES.map((cat, i) => {
                   const isActive = activeCategory === cat;
+                  const dotColor = HEATMAP_COLORS[i % HEATMAP_COLORS.length];
                   return (
                     <button
                       key={cat}
@@ -491,52 +506,99 @@ export function ResearchShowcaseSection() {
                         setActiveCategory(cat);
                         setPageOffset(0);
                       }}
-                      className={`transition-colors cursor-pointer ${
-                        isActive
-                          ? "text-[#FFFFFF]"
-                          : "text-[#6f6f68] hover:text-[#b5b5ac]"
-                      }`}
+                      className={`relative inline-flex items-center gap-2 px-3 py-1.5 border transition-colors cursor-pointer ${isActive
+                        ? "border-black/25 dark:border-white/30 bg-[#fafafa] dark:bg-[#141414] text-[#111111] dark:text-[#FFFFFF]"
+                        : "border-transparent text-[#71717a] dark:text-[#7e7e76] hover:text-[#111111] dark:hover:text-[#FFFFFF] hover:border-black/10 dark:hover:border-white/10"
+                        }`}
                     >
-                      {cat}
+                      <span
+                        className="w-1.5 h-1.5 shrink-0"
+                        style={{ backgroundColor: dotColor, opacity: isActive ? 1 : 0.45 }}
+                        aria-hidden="true"
+                      />
+                      <span>{cat}</span>
+                      {isActive && (
+                        <span
+                          className="absolute bottom-0 left-0 right-0 h-[2px] horos-heatmap-line"
+                          aria-hidden="true"
+                        />
+                      )}
                     </button>
                   );
                 })}
               </div>
 
-              {/* 4-Card Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {visibleNotes.map((note, idx) => (
-                  <Link
-                    key={note.id}
-                    href={note.href}
-                    className="group flex flex-col gap-3"
-                  >
-                    <FlippingCollageThumb
-                      images={note.images}
-                      overlayLabel={note.overlayLabel}
-                      cardIndex={idx}
-                    />
+              {/* 4-Card Framed Blog Posts Grid (real posts from RESEARCH_NOTES) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-black/10 dark:border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/10 bg-white dark:bg-[#0f0f0f]">
+                {visibleNotes.map((post, idx) => {
+                  const accent = HEATMAP_COLORS[(idx + pageOffset) % HEATMAP_COLORS.length];
+                  return (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className="group/note relative flex flex-col justify-between overflow-hidden bg-white dark:bg-[#0f0f0f] hover:bg-[#fafafa] dark:hover:bg-[#141414] transition-colors"
+                    >
+                      {/* Hover slide-down index bar scoped to this card only */}
+                      <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-3.5 h-7 bg-[#050505] border-b border-white/10 font-mono text-[9px] tracking-[0.1em] -translate-y-full opacity-0 group-hover/note:translate-y-0 group-hover/note:opacity-100 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                        <span className="horos-on-dark-text" style={{ color: "#FFFFFF" }}>
+                          /{String(pageOffset + idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="w-1.5 h-1.5" style={{ backgroundColor: accent }} aria-hidden="true" />
+                      </div>
 
-                    <div className="flex flex-col gap-1">
-                      <span className="font-mono text-[10px] tracking-[0.06em] uppercase text-[#6f6f68]">
-                        {note.tag}
-                      </span>
-                      <p className="font-sans text-[13px] leading-[1.45] text-[#FFFFFF] group-hover:text-white/80 transition-colors">
-                        {note.title}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+                      <div className="relative border-b border-black/10 dark:border-white/10">
+                        <div className="h-[2px] w-full" style={{ backgroundColor: accent }} aria-hidden="true" />
+                        <BlogCover
+                          variant={post.coverVariant}
+                          title={post.coverTitle}
+                          subtitle={post.coverSubtitle}
+                        />
+                      </div>
+
+                      <div className="p-4 sm:p-5 flex flex-col justify-between gap-4 flex-1">
+                        <div className="flex flex-col gap-2">
+                          <span
+                            className="inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.08em] uppercase"
+                            style={{ color: accent }}
+                          >
+                            <span className="w-1.5 h-1.5 shrink-0" style={{ backgroundColor: accent }} aria-hidden="true" />
+                            <span>{post.category}</span>
+                            <span className="text-[#71717a] dark:text-[#6f6f68]">· {post.date}</span>
+                          </span>
+                          <p className="font-serif text-[16.5px] leading-[1.32] text-[#111111] dark:text-[#FFFFFF]">
+                            {post.title}
+                          </p>
+                          <p className="text-[12px] leading-[1.55] text-[#52525b] dark:text-[#8e8e86] line-clamp-2">
+                            {post.summary}
+                          </p>
+                        </div>
+
+                        <div className="inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.08em] uppercase text-[#71717a] dark:text-[#8e8e86] group-hover/note:text-[#111111] dark:group-hover/note:text-[#FFFFFF] transition-colors">
+                          <span>Read Post</span>
+                          <ArrowRight size={10} className="transition-transform duration-200 group-hover/note:translate-x-0.5" />
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
 
-              <div>
-                <Link
-                  href="/research"
-                  className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase text-[#888] hover:text-[#FFFFFF] transition-colors"
-                >
-                  <span>See All</span>
-                  <ArrowRight size={10} />
-                </Link>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <SplitPixelButton
+                    href="/blog"
+                    label="See All Blogs"
+                    variant="chevron"
+                  />
+                  <SplitPixelButton
+                    href="/changelog"
+                    label="View Changelog"
+                    variant="edge-bar"
+                  />
+                </div>
+                <span className="font-mono text-[9.5px] tracking-[0.08em] uppercase text-[#71717a] dark:text-[#6f6f68]">
+                  Showing {visibleNotes.length} of {filteredNotes.length} Posts
+                </span>
               </div>
             </div>
           </div>

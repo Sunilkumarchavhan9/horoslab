@@ -8,6 +8,10 @@ import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { BlogCover } from "@/components/blog/blog-cover";
 import {
+  HeatmapPixelStrip,
+  PixelMatrixBackdrop,
+} from "@/components/editorial/heatmap-primitives";
+import {
   HCTT_STAGE3_BENCHMARKS,
   LAB_LOG_ENTRIES,
   RESEARCH_NOTES,
@@ -75,9 +79,9 @@ export default function BlogPostPage({
   };
 
   return (
-    <div className="horos-landing-root min-h-screen bg-[#151515] text-[#F0EFE2] font-sans selection:bg-white selection:text-[#151515] flex flex-col">
+    <div className="horos-landing-root min-h-screen bg-white text-[#151515] dark:bg-[#151515] dark:text-[#F0EFE2] font-sans selection:bg-[#151515] selection:text-white dark:selection:bg-white dark:selection:text-[#151515] flex flex-col">
       <div className="relative z-[100]">
-        <LandingNavbar dark />
+        <LandingNavbar />
       </div>
 
       <main className="horos-research-article flex-grow w-full pt-28 sm:pt-32 pb-24">
@@ -86,23 +90,29 @@ export default function BlogPostPage({
             <div className="lg:px-10">
               {/* Centered Header & Cover aligned with article column */}
           <div className="max-w-[680px] mx-auto">
-            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#6f6f68] mb-3">
-              BLOG / {note.category}
+            <div className="relative border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#101010] px-5 py-6 overflow-hidden">
+              <PixelMatrixBackdrop tone="auto" className="opacity-65" />
+              <div className="relative z-10">
+                <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#71717a] dark:text-[#888] mb-3">
+                  BLOG / {note.category}
+                </div>
+
+                <h1 className="text-2xl sm:text-4xl font-serif font-normal tracking-tight text-[#111111] dark:text-[#FFFFFF] leading-[1.18]">
+                  {note.title}
+                </h1>
+
+                <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#71717a] dark:text-[#888]">
+                  <span>{note.date}</span>
+                  <span>·</span>
+                  <span>SUNIL KUMAR CHAVHAN</span>
+                  <span>·</span>
+                  <span>HOROS LAB</span>
+                </div>
+              </div>
             </div>
+            <HeatmapPixelStrip segments={36} height={6} />
 
-            <h1 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#FFFFFF] leading-[1.18]">
-              {note.title}
-            </h1>
-
-            <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono text-[10.5px] tracking-[0.06em] uppercase text-[#6f6f68]">
-              <span>{note.date}</span>
-              <span>·</span>
-              <span>SUNIL KUMAR CHAVHAN</span>
-              <span>·</span>
-              <span>HOROS LAB</span>
-            </div>
-
-            <div className="mt-7 mb-12">
+            <div className="mt-6 mb-12">
               <BlogCover
                 variant={note.coverVariant}
                 title={note.coverTitle}

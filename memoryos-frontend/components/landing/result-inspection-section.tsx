@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { SplitPixelButton } from "@/components/editorial/heatmap-primitives";
 
 interface ResultInspectionSectionProps {
   onOpenSignIn?: () => void;
@@ -49,34 +49,25 @@ export function ResultInspectionSection({
               shared research infrastructure.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                aria-disabled="true"
-                onClick={(e) => e.preventDefault()}
-                className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] text-[#151515] font-mono font-semibold px-4 h-9 rounded-none transition-colors cursor-default text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
-              >
-                <span>Explore Models</span>
-                <ArrowRight size={12} strokeWidth={2.2} />
-              </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <SplitPixelButton
+                href="/research/probe-1"
+                label="Explore Models"
+                variant="chevron"
+              />
 
               {handleEarlyAccess ? (
-                <button
-                  type="button"
+                <SplitPixelButton
                   onClick={handleEarlyAccess}
-                  className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
-                >
-                  <span>Early Access</span>
-                </button>
+                  label="Early Access"
+                  variant="edge-bar"
+                />
               ) : (
-                <a
+                <SplitPixelButton
                   href="https://cal.com/vegito"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FFFFFF] font-mono font-medium px-4 h-9 rounded-none transition-colors text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
-                >
-                  <span>Book Demo</span>
-                </a>
+                  label="Book Demo"
+                  variant="edge-bar"
+                />
               )}
             </div>
           </div>

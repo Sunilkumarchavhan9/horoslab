@@ -22,11 +22,20 @@ import {
   BookOpen,
   Calendar,
   Mail,
+  Moon,
+  Sun,
 } from "lucide-react";
+import { useThemePreferenceContext } from "@/components/memoryos/theme-preference-provider";
+import {
+  applyThemeToDocument,
+  saveLabPreferences,
+  type ThemePreference,
+} from "@/lib/continuity-lab/lab-preferences-storage";
 import HorosLogo from "@/components/horos/primitives/horos-logo";
 import { AuthModal } from "@/components/horos/modals/auth-modal";
 import { SignUpModal } from "@/components/auth/sign-up-modal";
 import { HorosLaunchSequence } from "@/components/horos/horos-launch-sequence";
+import { PixelMatrixBackdrop } from "@/components/editorial/heatmap-primitives";
 
 interface LandingNavbarProps {
   onOpenDashboard?: () => void;
@@ -147,6 +156,30 @@ export function LandingNavbar({
   const [internalAuthMode, setInternalAuthMode] = useState<"sign-in" | "sign-up">("sign-up");
   const [signUpModalOpen, setSignUpModalOpen] = useState(false);
   const [launchSequenceOpen, setLaunchSequenceOpen] = useState(false);
+  const themeCtx = useThemePreferenceContext();
+  const [themeMounted, setThemeMounted] = useState(false);
+
+  useEffect(() => {
+    setThemeMounted(true);
+  }, []);
+
+  const currentTheme: ThemePreference = themeMounted
+    ? (themeCtx?.preference ?? "dark")
+    : "dark";
+
+  const isLightTheme =
+    themeMounted &&
+    (currentTheme === "light" ||
+      (currentTheme === "system" &&
+        typeof document !== "undefined" &&
+        document.documentElement.getAttribute("data-theme") === "light"));
+
+  const toggleTheme = () => {
+    const next: ThemePreference = isLightTheme ? "dark" : "light";
+    applyThemeToDocument(next);
+    saveLabPreferences({ theme: next });
+    themeCtx?.setThemePreference(next);
+  };
 
   const handleSignUpClick = () => {
     if (onOpenSignUp) {
@@ -273,23 +306,86 @@ export function LandingNavbar({
               color: transparent;
               animation: horos-heatmap-flow 3s linear infinite;
             }
+            @keyframes horos-dropdown-enter {
+              0% {
+                opacity: 0;
+                transform: translateY(-6px);
+              }
+              100% {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+            @keyframes horos-col-stagger {
+              0% {
+                opacity: 0;
+                transform: translateY(6px);
+              }
+              100% {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+            .horos-dropdown-panel {
+              animation: horos-dropdown-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+              overflow: hidden;
+            }
+            .horos-dropdown-panel > div:first-of-type > div {
+              animation: horos-col-stagger 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+            .horos-dropdown-panel > div:first-of-type > div:nth-child(2) { animation-delay: 30ms; }
+            .horos-dropdown-panel > div:first-of-type > div:nth-child(3) { animation-delay: 60ms; }
+            .horos-dropdown-panel > div:first-of-type > div:nth-child(4) { animation-delay: 90ms; }
+            .horos-dropdown-panel img {
+              transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .horos-dropdown-panel .group:hover img {
+              transform: scale(1.03);
+            }
+            .horos-dropdown-panel a {
+              position: relative;
+              transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+            }
+            .horos-dropdown-panel a:hover {
+              transform: translateX(4px);
+            }
+            @keyframes horos-nav-bar-pulse {
+              0%, 100% { filter: brightness(1); transform: scaleX(1); }
+              50% { filter: brightness(1.45); transform: scaleX(1.2); }
+            }
+            @keyframes horos-nav-chevron-lead {
+              0% { transform: translateX(0); }
+              42% { transform: translateX(1.2px); }
+              100% { transform: translateX(0); }
+            }
+            @keyframes horos-nav-chevron-trail {
+              0% { transform: translateX(0); }
+              42% { transform: translateX(-1.2px); }
+              100% { transform: translateX(0); }
+            }
           `,
         }}
       />
 
-      {/* Top Research Announcement Banner (fixed above navbar) */}
+      {/* Top Research Announcement Banner (inverted vs navbar: white in dark mode, gray-black in light mode) */}
       {!bannerDismissed && (
-        <div className="fixed top-0 left-0 right-0 z-[101] bg-white text-[#151515]">
-          <div className="relative h-[28px] px-10 flex items-center justify-center">
-            <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] uppercase text-[#151515] truncate">
-              <span className="font-normal truncate">
-                Introducing HOROS PROBE-1.
+        <div className="horos-announcement-banner fixed top-0 left-0 right-0 z-[101] border-b">
+          <div className="relative h-[28px] pl-4 pr-10 flex items-center justify-center">
+            <div className="inline-flex items-center gap-3 font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.06em] uppercase min-w-0">
+              <span className="horos-announcement-muted font-normal truncate">
+                Introducing HOROS PROBE-1
               </span>
               <Link
                 href="/research/probe-1"
-                className="underline underline-offset-4 font-medium hover:opacity-75 transition-opacity shrink-0"
+                className="group/ann horos-announcement-link inline-flex items-center gap-1 font-medium hover:opacity-75 transition-opacity shrink-0"
               >
-                Read the Announcement
+                <span className="underline underline-offset-4">
+                  Read Paper
+                </span>
+                <ArrowUpRight
+                  size={11}
+                  className="transition-transform duration-200 group-hover/ann:translate-x-[1px] group-hover/ann:-translate-y-[1px]"
+                />
               </Link>
             </div>
 
@@ -297,7 +393,7 @@ export function LandingNavbar({
               type="button"
               onClick={() => setBannerDismissed(true)}
               aria-label="Dismiss announcement"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#666] hover:text-[#151515] transition-colors cursor-pointer"
+              className="horos-announcement-close absolute right-2.5 top-1/2 -translate-y-1/2 p-1 transition-opacity hover:opacity-100 opacity-75 cursor-pointer"
             >
               <X size={13} />
             </button>
@@ -305,30 +401,44 @@ export function LandingNavbar({
         </div>
       )}
 
+      {/* Full-viewport page blur backdrop when any mega dropdown is open */}
+      <div
+        aria-hidden="true"
+        onClick={() => {
+          setActiveDropdown(null);
+          setIsPinned(false);
+        }}
+        className={`horos-dropdown-backdrop fixed inset-0 z-[98] transition-opacity duration-200 backdrop-blur-md ${
+          activeDropdown
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      />
+
       <header
         ref={navbarRef}
-        className={`fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-colors duration-200 ${
-          bannerDismissed ? "top-0" : "top-[28px]"
-        } ${
-          isScrolled && !mobileMenuOpen
+        className={`horos-main-navbar fixed left-0 right-0 w-full z-[100] font-sans antialiased tracking-tight text-sm text-[#F0EFE2] transition-colors duration-200 ${bannerDismissed ? "top-0" : "top-[28px]"
+          } ${isScrolled && !mobileMenuOpen
             ? "bg-[#151515]/70 backdrop-blur-md"
             : "bg-[#151515]"
-        }`}
+          }`}
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Left: Brand Logo + Boxed Lab Tabs */}
           <div className="flex items-center gap-5 xl:gap-7 min-w-0">
-            <button
-              type="button"
+            <Link
+              href="/"
               onClick={() => {
                 handleItemClick();
-                setLaunchSequenceOpen(true);
+                if (typeof window !== "undefined" && window.location.pathname === "/") {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
               }}
-              aria-label="Play HOROS launch animation"
+              aria-label="Go to HOROS Lab home"
               className="flex items-center group shrink-0 whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity"
             >
               <HorosLogo variant="wordmark" size="lg" className="text-[#F0EFE2]" />
-            </button>
+            </Link>
 
             {/* Primary Boxed Tabs (Desktop) */}
             <nav className="hidden lg:flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
@@ -366,11 +476,12 @@ export function LandingNavbar({
 
                 {activeDropdown === "models" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
+                    className="horos-dropdown-panel absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("models")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <PixelMatrixBackdrop tone="auto" className="opacity-45" />
+                    <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Featured Visual Card (Left Column) */}
                       <div className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d]">
                         <img
@@ -483,7 +594,7 @@ export function LandingNavbar({
                         </Link>
                       </div>
                     </div>
-                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
+                    <div className="h-px w-full bg-white/10" aria-hidden="true" />
                   </div>
                 )}
               </div>
@@ -522,11 +633,12 @@ export function LandingNavbar({
 
                 {activeDropdown === "infrastructure" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
+                    className="horos-dropdown-panel absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("infrastructure")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <PixelMatrixBackdrop tone="auto" className="opacity-45" />
+                    <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Featured Visual Card (Left Column) */}
                       <div className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d]">
                         <img
@@ -705,7 +817,7 @@ export function LandingNavbar({
                         </div>
                       </div>
                     </div>
-                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
+                    <div className="h-px w-full bg-white/10" aria-hidden="true" />
                   </div>
                 )}
               </div>
@@ -744,11 +856,12 @@ export function LandingNavbar({
 
                 {activeDropdown === "research" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
+                    className="horos-dropdown-panel absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("research")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <PixelMatrixBackdrop tone="auto" className="opacity-45" />
+                    <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[240px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Featured Visual Card (Left Column) */}
                       <div className="group relative h-full min-h-[296px] p-5 flex flex-col justify-end overflow-hidden bg-[#0b110d]">
                         <img
@@ -935,7 +1048,7 @@ export function LandingNavbar({
                         </div>
                       </div>
                     </div>
-                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
+                    <div className="h-px w-full bg-white/10" aria-hidden="true" />
                   </div>
                 )}
               </div>
@@ -999,11 +1112,12 @@ export function LandingNavbar({
 
                 {activeDropdown === "resources" && (
                   <div
-                    className="absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
+                    className="horos-dropdown-panel absolute left-0 right-0 top-full z-[99] bg-[#151515] border-b border-white/10 pointer-events-auto"
                     onMouseEnter={() => handleMouseEnter("resources")}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[260px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
+                    <PixelMatrixBackdrop tone="auto" className="opacity-45" />
+                    <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 grid grid-cols-1 lg:grid-cols-[260px_1fr_1fr_1fr] gap-8 items-start text-left font-sans normal-case tracking-tight whitespace-normal">
                       {/* Column 1: FEATURED (matching reference layout) */}
                       <div className="lg:border-r lg:border-white/10 lg:pr-8">
                         <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#6f6f68] mb-4">
@@ -1280,7 +1394,7 @@ export function LandingNavbar({
                         </div>
                       </div>
                     </div>
-                    <div className="h-[2px] w-full horos-heatmap-line opacity-80" />
+                    <div className="h-px w-full bg-white/10" aria-hidden="true" />
                   </div>
                 )}
               </div>
@@ -1294,22 +1408,163 @@ export function LandingNavbar({
             </div>
 
             <div className="flex items-center gap-2">
+              {/* Theme Toggle — Sun in dark mode, Moon in light mode (matches reference) */}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                title={isLightTheme ? "Switch to the dark theme" : "Switch to the light theme"}
+                aria-label={isLightTheme ? "Switch to the dark theme" : "Switch to the light theme"}
+                className="horos-nav-theme-toggle w-7 h-7 inline-flex items-center justify-center rounded-none text-[#d6d6ce] hover:text-[#FFFFFF] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              >
+                {isLightTheme ? <Moon size={14} strokeWidth={1.75} /> : <Sun size={14} strokeWidth={1.75} />}
+              </button>
+
+              {/* EARLY ACCESS — compact edge-bar heatmap glide animation */}
               <button
                 type="button"
                 onClick={handleSignUpClick}
-                className="hidden sm:flex items-center justify-center border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] px-3 h-7 rounded-none transition-colors cursor-pointer font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
+                className="horos-nav-early group relative hidden sm:inline-flex items-center h-7 border border-[#333] hover:border-white/40 bg-[#080808] rounded-none transition-colors cursor-pointer font-mono text-[10px] tracking-[0.06em] uppercase whitespace-nowrap overflow-hidden select-none"
               >
-                <span>Early Access</span>
+                <span
+                  className="horos-nav-early-beam pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.18) 22%, rgba(6,182,212,0.24) 44%, rgba(117,191,0,0.2) 64%, rgba(236,72,153,0.2) 82%, transparent 100%)",
+                  }}
+                  aria-hidden="true"
+                />
+                <span
+                  className="horos-nav-early-line pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-0 horos-heatmap-line transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="horos-nav-early-bar pointer-events-none absolute top-0 bottom-0 left-0 w-1.5 flex flex-col gap-0 z-20 transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                >
+                  {["#2563eb", "#06b6d4", "#75bf00", "#eab308", "#f97316"].map((c, idx) => (
+                    <span
+                      key={c}
+                      className="horos-nav-early-seg flex-1"
+                      style={{
+                        backgroundColor: c,
+                        animationDelay: `${480 + idx * 140}ms`,
+                      }}
+                    />
+                  ))}
+                </span>
+                <span className="horos-nav-early-label relative z-10 pl-3.5 pr-3 text-[#F0EFE2] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <span className="horos-heatmap-hover-text transition-colors duration-300">
+                    Early Access
+                  </span>
+                </span>
+                <style jsx>{`
+                  .horos-nav-early:hover .horos-nav-early-bar {
+                    left: calc(100% - 6px);
+                  }
+                  .horos-nav-early:hover .horos-nav-early-line {
+                    width: calc(100% - 6px);
+                  }
+                  .horos-nav-early:hover .horos-nav-early-beam {
+                    opacity: 1;
+                    left: 120%;
+                  }
+                  .horos-nav-early:hover .horos-nav-early-label {
+                    transform: translateX(-0.375rem);
+                  }
+                  .horos-nav-early:hover .horos-nav-early-seg {
+                    animation: horos-nav-early-waterfall 1.6s ease-in-out infinite;
+                  }
+                  @keyframes horos-nav-early-waterfall {
+                    0%,
+                    100% {
+                      opacity: 0.72;
+                      filter: brightness(0.95);
+                    }
+                    38% {
+                      opacity: 1;
+                      filter: brightness(1.45);
+                    }
+                  }
+                `}</style>
               </button>
 
+              {/* BOOK DEMO — compact chevron arrow glide + conveyor fade */}
               <a
                 href="https://cal.com/vegito"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold px-3.5 h-7 rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap"
+                className="horos-nav-book group relative inline-flex items-center h-7 border border-[#F0EFE2]/35 bg-[#F0EFE2] text-[#151515] font-mono font-semibold rounded-none transition-colors cursor-pointer text-[10px] tracking-[0.06em] uppercase whitespace-nowrap overflow-hidden select-none"
               >
-                <span>Book Demo</span>
-                <ArrowRight size={11} strokeWidth={2.2} />
+                <span
+                  className="horos-nav-book-rail pointer-events-none absolute top-0 left-0 h-[2px] w-0 horos-heatmap-line z-10 transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="horos-nav-book-tile pointer-events-none absolute top-0 bottom-0 left-0 w-7 bg-[#050505] flex items-center justify-center z-20 overflow-hidden transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                >
+                  <svg width="13" height="12" viewBox="0 0 9 8" className="overflow-visible">
+                    <g className="horos-nav-chevron-trail">
+                      <rect x="0" y="0" width="1" height="1" fill="#f97316" />
+                      <rect x="1" y="1" width="1" height="1" fill="#eab308" />
+                      <rect x="2" y="2" width="1" height="1" fill="#75bf00" />
+                      <rect x="3" y="3" width="1" height="1" fill="#06b6d4" />
+                      <rect x="3" y="4" width="1" height="1" fill="#2563eb" />
+                      <rect x="2" y="5" width="1" height="1" fill="#8b5cf6" />
+                      <rect x="1" y="6" width="1" height="1" fill="#ec4899" />
+                      <rect x="0" y="7" width="1" height="1" fill="#f97316" />
+                    </g>
+                    <g className="horos-nav-chevron-lead">
+                      <rect x="4" y="0" width="1" height="1" fill="#ec4899" />
+                      <rect x="5" y="1" width="1" height="1" fill="#8b5cf6" />
+                      <rect x="6" y="2" width="1" height="1" fill="#2563eb" />
+                      <rect x="7" y="3" width="1" height="1" fill="#06b6d4" />
+                      <rect x="7" y="4" width="1" height="1" fill="#75bf00" />
+                      <rect x="6" y="5" width="1" height="1" fill="#eab308" />
+                      <rect x="5" y="6" width="1" height="1" fill="#f97316" />
+                      <rect x="4" y="7" width="1" height="1" fill="#ec4899" />
+                    </g>
+                  </svg>
+                </span>
+                <span className="horos-nav-book-label pl-9 pr-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Book Demo
+                </span>
+                <style jsx>{`
+                  .horos-nav-book:hover .horos-nav-book-tile {
+                    left: calc(100% - 28px);
+                  }
+                  .horos-nav-book:hover .horos-nav-book-rail {
+                    width: calc(100% - 28px);
+                  }
+                  .horos-nav-book:hover .horos-nav-book-label {
+                    transform: translateX(-1.5rem);
+                  }
+                  .horos-nav-book:hover .horos-nav-chevron-trail {
+                    animation: horos-nav-conveyor 1.4s cubic-bezier(0.22, 1, 0.36, 1) 480ms infinite;
+                  }
+                  .horos-nav-book:hover .horos-nav-chevron-lead {
+                    animation: horos-nav-conveyor 1.4s cubic-bezier(0.22, 1, 0.36, 1) 700ms infinite;
+                  }
+                  @keyframes horos-nav-conveyor {
+                    0% {
+                      opacity: 0;
+                      transform: translateX(-4.5px);
+                    }
+                    25% {
+                      opacity: 1;
+                      transform: translateX(0);
+                    }
+                    55% {
+                      opacity: 1;
+                      transform: translateX(0);
+                    }
+                    85%,
+                    100% {
+                      opacity: 0;
+                      transform: translateX(4.5px);
+                    }
+                  }
+                `}</style>
               </a>
 
               {/* Mobile Hamburger Menu Button */}
@@ -1328,9 +1583,8 @@ export function LandingNavbar({
         {/* Mobile Full-Screen Drawer Menu */}
         {mobileMenuOpen && (
           <div
-            className={`lg:hidden fixed inset-x-0 bottom-0 z-[99] bg-[#151515] flex flex-col ${
-              bannerDismissed ? "top-[56px]" : "top-[84px]"
-            }`}
+            className={`lg:hidden fixed inset-x-0 bottom-0 z-[99] bg-[#151515] flex flex-col ${bannerDismissed ? "top-[56px]" : "top-[84px]"
+              }`}
           >
             <div className="flex-1 overflow-y-auto px-6 py-6 space-y-8">
               <div>
@@ -1451,19 +1705,72 @@ export function LandingNavbar({
                   handleItemClick();
                   handleSignUpClick();
                 }}
-                className="h-10 border border-[#333] bg-transparent hover:bg-[#222222] text-[#F0EFE2] font-mono text-[10.5px] tracking-[0.06em] uppercase cursor-pointer flex items-center justify-center"
+                className="horos-nav-early relative h-10 w-full border border-[#333] hover:border-white/40 bg-[#080808] rounded-none transition-colors cursor-pointer font-mono text-[10.5px] tracking-[0.06em] uppercase flex items-center justify-center overflow-hidden select-none"
               >
-                Early Access
+                <span
+                  className="horos-nav-early-line pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-0 horos-heatmap-line transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="horos-nav-early-bar pointer-events-none absolute top-0 bottom-0 left-0 w-1.5 flex flex-col gap-0 z-20 transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                >
+                  {["#2563eb", "#06b6d4", "#75bf00", "#eab308", "#f97316"].map((c, idx) => (
+                    <span
+                      key={c}
+                      className="horos-nav-early-seg flex-1"
+                      style={{
+                        backgroundColor: c,
+                        animationDelay: `${480 + idx * 140}ms`,
+                      }}
+                    />
+                  ))}
+                </span>
+                <span className="horos-nav-early-label relative z-10 text-[#F0EFE2] horos-heatmap-hover-text transition-colors duration-300">
+                  Early Access
+                </span>
               </button>
               <a
                 href="https://cal.com/vegito"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleItemClick}
-                className="h-10 bg-[#F0EFE2] hover:bg-white text-[#151515] font-mono font-semibold text-[10.5px] tracking-[0.06em] uppercase cursor-pointer flex items-center justify-center gap-1.5"
+                className="horos-nav-book relative h-10 w-full border border-[#F0EFE2]/35 bg-[#F0EFE2] text-[#151515] font-mono font-semibold text-[10.5px] tracking-[0.06em] uppercase cursor-pointer flex items-center justify-center overflow-hidden select-none"
               >
-                <span>Book Demo</span>
-                <ArrowRight size={11} strokeWidth={2.2} />
+                <span
+                  className="horos-nav-book-rail pointer-events-none absolute top-0 left-0 h-[2px] w-0 horos-heatmap-line z-10 transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="horos-nav-book-tile pointer-events-none absolute top-0 bottom-0 left-0 w-7 bg-[#050505] flex items-center justify-center z-20 overflow-hidden transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  aria-hidden="true"
+                >
+                  <svg width="13" height="12" viewBox="0 0 9 8" className="overflow-visible">
+                    <g className="horos-nav-chevron-trail">
+                      <rect x="0" y="0" width="1" height="1" fill="#f97316" />
+                      <rect x="1" y="1" width="1" height="1" fill="#eab308" />
+                      <rect x="2" y="2" width="1" height="1" fill="#75bf00" />
+                      <rect x="3" y="3" width="1" height="1" fill="#06b6d4" />
+                      <rect x="3" y="4" width="1" height="1" fill="#2563eb" />
+                      <rect x="2" y="5" width="1" height="1" fill="#8b5cf6" />
+                      <rect x="1" y="6" width="1" height="1" fill="#ec4899" />
+                      <rect x="0" y="7" width="1" height="1" fill="#f97316" />
+                    </g>
+                    <g className="horos-nav-chevron-lead">
+                      <rect x="4" y="0" width="1" height="1" fill="#ec4899" />
+                      <rect x="5" y="1" width="1" height="1" fill="#8b5cf6" />
+                      <rect x="6" y="2" width="1" height="1" fill="#2563eb" />
+                      <rect x="7" y="3" width="1" height="1" fill="#06b6d4" />
+                      <rect x="7" y="4" width="1" height="1" fill="#75bf00" />
+                      <rect x="6" y="5" width="1" height="1" fill="#eab308" />
+                      <rect x="5" y="6" width="1" height="1" fill="#f97316" />
+                      <rect x="4" y="7" width="1" height="1" fill="#ec4899" />
+                    </g>
+                  </svg>
+                </span>
+                <span className="horos-nav-book-label pl-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Book Demo
+                </span>
               </a>
             </div>
           </div>
