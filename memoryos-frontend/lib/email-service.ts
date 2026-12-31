@@ -124,7 +124,7 @@ export async function sendEarlyAccessConfirmationEmail({
   const smtpPort = Number(process.env.SMTP_PORT || 587);
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
-  const fromAddress = process.env.SMTP_FROM || '"HOROS Access Group" <access@horoslab.io>';
+  const fromAddress = process.env.SMTP_FROM || '"HOROS Access Group" <sunil@horoslab.org>';
   const resendApiKey = process.env.RESEND_API_KEY;
 
   const subject = "HOROS Early Access: Registration Confirmed";
@@ -172,7 +172,7 @@ export async function sendEarlyAccessConfirmationEmail({
       </div>
       <div class="footer">
         HOROS INC. &middot; Autonomous Organization Infrastructure<br>
-        Web: <a href="https://horoslab.io" style="color: #888888; text-decoration: none;">https://horoslab.io</a> &middot; Contact: <a href="mailto:contact@horoslab.io" style="color: #888888; text-decoration: none;">contact@horoslab.io</a><br>
+        Web: <a href="https://horoslab.org" style="color: #888888; text-decoration: none;">https://horoslab.org</a> &middot; Contact: <a href="mailto:sunil@horoslab.org" style="color: #888888; text-decoration: none;">sunil@horoslab.org</a><br>
         This priority notification was sent directly to ${normalizedEmail}.
       </div>
     </div>
@@ -198,7 +198,7 @@ https://cal.com/vegito
 
 --
 HOROS Infrastructure Group
-https://horoslab.io`;
+https://horoslab.org`;
 
   return dispatchEmail({
     to: normalizedEmail,
@@ -222,7 +222,7 @@ async function dispatchEmail(params: {
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
   const fromAddress =
-    process.env.SMTP_FROM || '"HOROS Access Group" <access@horoslab.io>';
+    process.env.SMTP_FROM || '"HOROS Access Group" <sunil@horoslab.org>';
   const resendApiKey = process.env.RESEND_API_KEY;
 
   if (resendApiKey) {
