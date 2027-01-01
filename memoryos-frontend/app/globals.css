@@ -2603,7 +2603,7 @@ html.is-scrollbar-hover {
   scrollbar-color: #333 transparent;
 }
 
-/* USER REQUESTED GLOBAL COLOR OVERRIDES FOR HEADINGS & DESCRIPTIONS */
+/* GLOBAL NEUTRAL TEXT SYSTEM — dark & light modes (zero yellow tint) */
 h1,
 h2,
 h3,
@@ -2611,7 +2611,7 @@ h4,
 h5,
 h6,
 .text-white {
-  color: #F0EFE2 !important;
+  color: #ffffff !important;
 }
 
 p,
@@ -2622,9 +2622,94 @@ p,
 .text-\[\#999\],
 .text-\[\#555\],
 .text-\[\#aaa\],
+.text-\[\#d4d4d8\],
+.text-\[\#d6d6ce\],
 .text-gray-400,
 .text-gray-500 {
-  color: #F0EFC1 !important;
+  color: #a1a1aa !important;
+}
+
+.text-\[\#737373\],
+.text-\[\#6b6b6b\],
+.text-\[\#6f6f68\] {
+  color: #737373 !important;
+}
+
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] h5,
+html[data-theme="light"] h6 {
+  color: #111111 !important;
+}
+
+html[data-theme="light"] p,
+html[data-theme="light"] .text-\[\#888888\],
+html[data-theme="light"] .text-\[\#a1a1aa\],
+html[data-theme="light"] .text-\[\#888\],
+html[data-theme="light"] .text-\[\#666\],
+html[data-theme="light"] .text-\[\#999\],
+html[data-theme="light"] .text-\[\#555\],
+html[data-theme="light"] .text-\[\#aaa\],
+html[data-theme="light"] .text-\[\#d4d4d8\],
+html[data-theme="light"] .text-\[\#d6d6ce\],
+html[data-theme="light"] .text-gray-400,
+html[data-theme="light"] .text-gray-500 {
+  color: #3f3f46 !important;
+}
+
+html[data-theme="light"] .text-\[\#737373\],
+html[data-theme="light"] .text-\[\#6b6b6b\],
+html[data-theme="light"] .text-\[\#6f6f68\] {
+  color: #52525b !important;
+}
+
+/* Always keep crisp white/silver text over dark video/photo hero & media banners in BOTH modes */
+.horos-media-banner h1,
+.horos-media-banner h2,
+.horos-media-banner h3,
+.horos-media-banner h4,
+.horos-media-banner h5,
+.horos-media-banner h6,
+.horos-media-banner .text-white,
+.horos-media-banner .text-\[\#FFFFFF\],
+html[data-theme="light"] .horos-media-banner h1,
+html[data-theme="light"] .horos-media-banner h2,
+html[data-theme="light"] .horos-media-banner h3,
+html[data-theme="light"] .horos-media-banner h4,
+html[data-theme="light"] .horos-media-banner h5,
+html[data-theme="light"] .horos-media-banner h6,
+html[data-theme="light"] .horos-media-banner .text-white,
+html[data-theme="light"] .horos-media-banner .text-\[\#FFFFFF\] {
+  color: #ffffff !important;
+}
+
+.horos-media-banner p,
+.horos-media-banner .text-\[\#a1a1aa\],
+.horos-media-banner .text-\[\#d4d4d8\],
+.horos-media-banner .text-\[\#d6d6ce\],
+.horos-media-banner .text-\[\#888\],
+.horos-media-banner .text-\[\#888888\],
+.horos-media-banner .text-gray-400,
+html[data-theme="light"] .horos-media-banner p,
+html[data-theme="light"] .horos-media-banner .text-\[\#a1a1aa\],
+html[data-theme="light"] .horos-media-banner .text-\[\#d4d4d8\],
+html[data-theme="light"] .horos-media-banner .text-\[\#d6d6ce\],
+html[data-theme="light"] .horos-media-banner .text-\[\#888\],
+html[data-theme="light"] .horos-media-banner .text-\[\#888888\],
+html[data-theme="light"] .horos-media-banner .text-gray-400 {
+  color: #e4e4e7 !important;
+}
+
+/* Ensure blog & changelog pages use exact #151515 in dark mode and #f6f6f3 in light mode */
+.horos-landing-root:has(.horos-research-article),
+.horos-research-article {
+  background-color: #151515 !important;
+}
+html[data-theme="light"] .horos-landing-root:has(.horos-research-article),
+html[data-theme="light"] .horos-research-article {
+  background-color: #f6f6f3 !important;
 }
 
 /* Landing page real-time light mode support when footer/system theme is light */
@@ -2906,12 +2991,16 @@ html[data-theme="light"] .horos-main-navbar nav > div > button {
 html[data-theme="light"] .horos-main-navbar nav > div > button:hover {
   background-color: #dfdfd8 !important;
 }
-/* Ensure right-side links (SAFETY, HOROS LAB, RESOURCES, CONTACT) are crisp in light mode */
+/* Ensure right-side links (SAFETY, HOROS LAB, RESOURCES, CONTACT) and chevrons are crisp in light mode */
 html[data-theme="light"] .horos-main-navbar .text-\[\#F0EFE2\],
+html[data-theme="light"] .horos-main-navbar .text-\[\#C8C7BA\],
 html[data-theme="light"] .horos-main-navbar .text-\[\#aaa\],
-html[data-theme="light"] .horos-main-navbar .text-\[\#9e9e94\] {
+html[data-theme="light"] .horos-main-navbar .text-\[\#9e9e94\],
+html[data-theme="light"] .horos-main-navbar .text-\[\#9a9a92\] {
   color: #151515 !important;
 }
+/* Keep light text inside dark pill/CTA buttons in light mode */
+html[data-theme="light"] .horos-main-navbar .bg-\[\#2a2a2a\].text-\[\#F0EFE2\],
 html[data-theme="light"] .horos-main-navbar .horos-nav-early .horos-nav-early-label,
 html[data-theme="light"] .horos-main-navbar .horos-nav-early .horos-heatmap-hover-text {
   color: #f0efe2 !important;

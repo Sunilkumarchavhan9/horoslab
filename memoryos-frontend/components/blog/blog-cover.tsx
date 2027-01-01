@@ -126,6 +126,111 @@ export function BlogCover({
   title: string;
   subtitle?: string;
 }) {
+  if (variant === "r580") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/r580-runtime-gate-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (variant === "world3d") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/world3d-benchmark-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (variant === "exp3b") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/exp3b-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (variant === "benchmarks") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/hctt256-stage3-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (variant === "governance") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/governance-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (variant === "probe1") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/probe1-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (variant === "scaling") {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "#0e0e10" }}
+      >
+        <img
+          src="/research/unit-invariant-cover.jpg"
+          alt={subtitle ? `${title} — ${subtitle}` : title}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   const accent = VARIANT_ACCENT[variant];
 
   return (
