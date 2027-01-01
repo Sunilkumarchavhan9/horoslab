@@ -58,7 +58,7 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="horos-landing-root min-h-screen bg-white text-[#151515] dark:bg-[#111111] dark:text-[#F0EFE2] font-sans selection:bg-[#151515] selection:text-white dark:selection:bg-white dark:selection:text-[#151515] flex flex-col">
+    <div className="horos-landing-root min-h-screen bg-[#f6f6f3] text-[#151515] dark:bg-[#151515] dark:text-[#FFFFFF] font-sans selection:bg-[#151515] selection:text-white dark:selection:bg-white dark:selection:text-[#151515] flex flex-col">
       <div className="relative z-[100]">
         <LandingNavbar />
       </div>
