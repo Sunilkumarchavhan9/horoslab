@@ -50,25 +50,19 @@ export function InfrastructureBannerSection({
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <SplitPixelButton
-                href="/horos"
-                label="Explore Research Systems"
-                variant="chevron"
-              />
-
-              {handleEarlyAccess ? (
+              {handleEarlyAccess && (
                 <SplitPixelButton
                   onClick={handleEarlyAccess}
                   label="Early Access"
                   variant="edge-bar"
                 />
-              ) : (
-                <SplitPixelButton
-                  href="/research#evaluation"
-                  label="Research Architecture"
-                  variant="edge-bar"
-                />
               )}
+
+              <SplitPixelButton
+                href="https://cal.com/vegito"
+                label="Book Demo"
+                variant="chevron"
+              />
             </div>
           </div>
         </div>

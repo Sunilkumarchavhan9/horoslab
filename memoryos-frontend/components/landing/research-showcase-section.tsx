@@ -98,7 +98,7 @@ export function ResearchShowcaseSection() {
             </p>
 
             <SplitPixelButton
-              href="/research"
+              onClick={() => {}}
               label="Discover"
               variant="chevron"
             />
@@ -152,55 +152,6 @@ export function ResearchShowcaseSection() {
                   {/* Subtle rotated pixel-cube mesh */}
                   <PixelMatrixBackdrop tone="auto" className="opacity-70" />
 
-                  {/* Crisp flat discrete pixel arch blocks (no radial blur or glow) */}
-                  <svg
-                    viewBox="0 0 800 420"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-full opacity-90"
-                    preserveAspectRatio="xMidYMax slice"
-                    aria-hidden="true"
-                  >
-                    {Array.from({ length: 42 }).map((_, i) => {
-                      const angle = Math.PI + (i / 41) * Math.PI;
-                      const rx = 265 + ((i * 19) % 34);
-                      const ry = 198 + ((i * 13) % 24);
-                      const px = Number((400 + Math.cos(angle) * rx).toFixed(2));
-                      const py = Number((290 + Math.sin(angle) * ry).toFixed(2));
-                      const color = HEATMAP_COLORS[i % HEATMAP_COLORS.length];
-                      const opacity = Number((0.32 + ((i * 7) % 5) * 0.08).toFixed(2));
-                      return (
-                        <rect
-                          key={i}
-                          x={Number((px - 7).toFixed(2))}
-                          y={Number((py - 7).toFixed(2))}
-                          width="14"
-                          height="14"
-                          fill={color}
-                          fillOpacity={opacity}
-                        />
-                      );
-                    })}
-                    {Array.from({ length: 34 }).map((_, i) => {
-                      const angle = Math.PI + (i / 33) * Math.PI;
-                      const rx = 302 + ((i * 11) % 30);
-                      const ry = 228 + ((i * 17) % 22);
-                      const px = Number((400 + Math.cos(angle) * rx).toFixed(2));
-                      const py = Number((290 + Math.sin(angle) * ry).toFixed(2));
-                      const color = HEATMAP_COLORS[(i + 3) % HEATMAP_COLORS.length];
-                      const opacity = Number((0.26 + ((i * 5) % 4) * 0.08).toFixed(2));
-                      return (
-                        <rect
-                          key={`o-${i}`}
-                          x={Number((px - 5).toFixed(2))}
-                          y={Number((py - 5).toFixed(2))}
-                          width="10"
-                          height="10"
-                          fill={color}
-                          fillOpacity={opacity}
-                        />
-                      );
-                    })}
-                  </svg>
-
                   {/* Centered serene sanctuary typography */}
                   <div className="relative z-10 max-w-[580px] mx-auto text-center flex flex-col items-center gap-4 pt-6 sm:pt-10 pb-2">
                     <span className="font-mono text-[9.5px] tracking-[0.14em] uppercase text-[#71717a] dark:text-[#888]">
@@ -235,7 +186,7 @@ export function ResearchShowcaseSection() {
                     </div>
                     <div className="mt-2">
                       <SplitPixelButton
-                        href="/models"
+                        onClick={() => {}}
                         label="Browse Model Catalogue"
                         variant="edge-bar"
                       />
@@ -310,7 +261,7 @@ export function ResearchShowcaseSection() {
                           Can we construct persistent, spatially consistent and explorable 3D worlds?
                         </p>
                       </div>
-                      <SplitPixelButton href="/models/manifold-001" label="Explore Model" variant="chevron" />
+                      <SplitPixelButton onClick={() => {}} label="Read Research" variant="chevron" />
                     </div>
                   </div>
 
@@ -356,7 +307,7 @@ export function ResearchShowcaseSection() {
                           Can robots understand, plan and execute complex physical tasks?
                         </p>
                       </div>
-                      <SplitPixelButton href="/models/impulse-001" label="Explore Model" variant="chevron" />
+                      <SplitPixelButton onClick={() => {}} label="Read Research" variant="chevron" />
                     </div>
                   </div>
 
@@ -402,7 +353,7 @@ export function ResearchShowcaseSection() {
                           Can humanoid robots predict physical failures and recover from them?
                         </p>
                       </div>
-                      <SplitPixelButton href="/models/probe-1-001" label="Read Research" variant="chevron" />
+                      <SplitPixelButton href="/research/probe-1" label="Read Research" variant="chevron" />
                     </div>
                   </div>
 
@@ -448,7 +399,7 @@ export function ResearchShowcaseSection() {
                           Can aerodynamic models generalise across unseen aircraft geometries?
                         </p>
                       </div>
-                      <SplitPixelButton href="/models/aeroprobe-1-001" label="Explore Model" variant="chevron" />
+                      <SplitPixelButton onClick={() => {}} label="Read Research" variant="chevron" />
                     </div>
                   </div>
                 </div>

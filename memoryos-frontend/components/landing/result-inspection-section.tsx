@@ -50,25 +50,19 @@ export function ResultInspectionSection({
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <SplitPixelButton
-                href="/research/probe-1"
-                label="Explore Models"
-                variant="chevron"
-              />
-
-              {handleEarlyAccess ? (
+              {handleEarlyAccess && (
                 <SplitPixelButton
                   onClick={handleEarlyAccess}
                   label="Early Access"
                   variant="edge-bar"
                 />
-              ) : (
-                <SplitPixelButton
-                  href="https://cal.com/vegito"
-                  label="Book Demo"
-                  variant="edge-bar"
-                />
               )}
+
+              <SplitPixelButton
+                href="https://cal.com/vegito"
+                label="Book Demo"
+                variant="chevron"
+              />
             </div>
           </div>
         </div>
