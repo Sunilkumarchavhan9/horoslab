@@ -527,7 +527,7 @@ env = EnvironmentContract(
                     </p>
                     <div className="mt-2">
                       <SplitPixelButton
-                        href="/research#data"
+                        onClick={() => {}}
                         label="Explore Data Engine"
                         variant="chevron"
                       />
@@ -546,13 +546,14 @@ env = EnvironmentContract(
                         Track base weights, adapters, code commits, and
                         artifact digests per checkpoint.
                       </p>
-                      <Link
-                        href="/horos#training"
-                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.05em] uppercase text-[#0891b2] hover:opacity-75 mt-1"
+                      <button
+                        type="button"
+                        onClick={() => {}}
+                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.05em] uppercase text-[#0891b2] hover:opacity-75 mt-1 cursor-default"
                       >
                         <span>Training Lineage</span>
                         <ArrowRight size={10} />
-                      </Link>
+                      </button>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -566,13 +567,14 @@ env = EnvironmentContract(
                         SFT, LoRA, DPO, GRPO, and reward verification with
                         reward-gaming checks.
                       </p>
-                      <Link
-                        href="/horos#orchestration"
-                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.05em] uppercase text-[#7c3aed] hover:opacity-75 mt-1"
+                      <button
+                        type="button"
+                        onClick={() => {}}
+                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.05em] uppercase text-[#7c3aed] hover:opacity-75 mt-1 cursor-default"
                       >
                         <span>Orchestrator</span>
                         <ArrowRight size={10} />
-                      </Link>
+                      </button>
                     </div>
                   </div>
 
@@ -589,7 +591,7 @@ env = EnvironmentContract(
                     </p>
                     <div className="mt-2">
                       <SplitPixelButton
-                        href="/research#simulation"
+                        onClick={() => {}}
                         label="Explore Environments"
                         variant="edge-bar"
                       />
@@ -705,7 +707,7 @@ env = EnvironmentContract(
                     </p>
                     <div className="mt-2">
                       <SplitPixelButton
-                        href="/economics"
+                        onClick={() => {}}
                         label="Compute & Harness"
                         variant="chevron"
                       />
@@ -747,7 +749,7 @@ env = EnvironmentContract(
                     </p>
                     <div className="mt-2">
                       <SplitPixelButton
-                        href="/horos#deployment"
+                        onClick={() => {}}
                         label="Deployment Controls"
                         variant="edge-bar"
                       />
@@ -888,12 +890,12 @@ env = EnvironmentContract(
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <SplitPixelButton
-                    href="/horos"
+                    onClick={() => {}}
                     label="Explore Architecture"
                     variant="chevron"
                   />
                   <SplitPixelButton
-                    href="/research"
+                    onClick={() => {}}
                     label="Research Specs"
                     variant="edge-bar"
                   />

@@ -6,7 +6,6 @@ import { ProtectedVideo } from "@/components/landing/protected-video";
 import {
   HEATMAP_COLORS,
   PixelMatrixBackdrop,
-  SplitPixelButton,
 } from "@/components/editorial/heatmap-primitives";
 import {
   Activity,
@@ -225,13 +224,6 @@ export function ManifoldShowcaseSection() {
                     poses.
                   </p>
                 </div>
-
-                <SplitPixelButton
-                  href="/models/manifold-001"
-                  label="Explore MANIFOLD"
-                  variant="chevron"
-                  className="shrink-0"
-                />
               </div>
 
               <ModelFrame
@@ -364,13 +356,6 @@ export function ManifoldShowcaseSection() {
                     actions.
                   </p>
                 </div>
-
-                <SplitPixelButton
-                  href="/models/impulse-001"
-                  label="Explore IMPULSE"
-                  variant="edge-bar"
-                  className="shrink-0"
-                />
               </div>
 
               <ModelFrame
@@ -448,13 +433,6 @@ export function ManifoldShowcaseSection() {
                     forces, and failure risk before an action is executed.
                   </p>
                 </div>
-
-                <SplitPixelButton
-                  href="/models/probe-1-001"
-                  label="Explore PROBE-1"
-                  variant="chevron"
-                  className="shrink-0"
-                />
               </div>
 
               <ModelFrame
@@ -534,13 +512,6 @@ export function ManifoldShowcaseSection() {
                     experimental evidence.
                   </p>
                 </div>
-
-                <SplitPixelButton
-                  href="/models/aeroprobe-1-001"
-                  label="Explore AEROPROBE-1"
-                  variant="edge-bar"
-                  className="shrink-0"
-                />
               </div>
 
               <ModelFrame
